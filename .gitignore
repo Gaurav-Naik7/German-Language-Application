@@ -1,0 +1,18 @@
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Copyrighted Goethe model tests (reference only, not needed by the app)
+Model Tests/
+
+# Old app version (git history keeps versions now)
+backup/

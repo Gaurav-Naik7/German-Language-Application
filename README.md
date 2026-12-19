@@ -1,0 +1,77 @@
+# Deutsch Lernen – German A1–B2 Trainer
+
+An offline app that takes you from your first German words to the B2 exam. It runs in any modern browser and needs no installation or server. Your progress is saved in the browser on this PC.
+
+## Start it
+
+- Double-click **`Start Deutsch Lernen.bat`**, or
+- double-click **`index.html`** (opens in Edge, Chrome or Firefox).
+
+Edge or Chrome is recommended. They have the best German voices, and only they support speech recognition, which also needs an internet connection. Everything else works offline.
+
+## What's inside
+
+| Section | What it does |
+|---|---|
+| 🏠 **Start** | Dashboard: daily goal ring, streak, Word of the Day, progress from A1 to B2, 4-week activity heatmap. |
+| ⚡ **Daily Mix** | A short mixed session: weak grammar topics, vocabulary that is due, items from your mistake notebook and a bit of listening. Mixing topics (*interleaving*) makes learning stick. |
+| 📘 **Grammar** | **34 topics** (A1: 11 · A2: 8 · B1: 8 · B2: 7). Each has a **Learn** tab (explanations, tables, ~12 examples with audio and translation), three exercise levels (**🟢 Leicht · 🟡 Mittel · 🔴 Schwer**) and a **game**. |
+| 🃏 **Vocabulary** | 24 themed decks (~340 words with article, plural and example sentence). Modes: flashcards with spaced repetition (Leitner boxes), reverse cards, quiz, spelling dictation, memory and an article sorting game. |
+| 📖 **Stories** | 8 illustrated stories (2 per level), read aloud with sentence highlighting, translation, listen-only mode, word help on click, and a quiz at the end. |
+| 🎧 **Listening** | Numbers, prices, times, phone numbers, timetables, the clock, and dictation of sentences from your level. |
+| 🎤 **Speaking** | Shadowing (listen and repeat) and question-and-answer drills with model answers. Uses speech recognition if available, otherwise you record yourself and compare. |
+| 📒 **Mistakes** | Every wrong answer is saved and can be practised again until you get it right. |
+| 🏆 **Challenges** | A boss fight per level (mixed medium and hard questions, 25 seconds each, 3 lives) and a Blitz round across all topics. |
+| 🎓 **Exam** | Four complete **mock exams A1, A2, B1, B2** with Lesen, Hören, Schreiben and Sprechen, modelled on the structure, task types and difficulty of the Goethe-Zertifikat exams (see `Model Tests/`). The tasks are original. Exam conditions mode adds a countdown timer and limits how often you can play the audio. |
+| 🗺️ **Study guide** | The CEFR levels, how many hours each takes, the learning methods behind the app, and a weekly routine. |
+| ⚙️ **Settings** | Your level, daily goal, speech speed; export and import of your progress (backup or move to another PC); reset. |
+
+### Learning principles used
+
+- **Spaced repetition**: words come back just before you would forget them (Leitner boxes: 0, 1, 3, 7, 16, 35 days).
+- **Retrieval practice**: recalling an answer strengthens memory more than rereading. That is why there are so many short quizzes.
+- **Interleaving**: the Daily Mix and the challenges mix topics.
+- **Comprehensible input**: stories at your level, with audio and word help.
+- **Immediate feedback**: every exercise is explained, and mistakes are collected for review.
+- **Motivation**: XP, levels, a streak, a daily goal, trophies and games.
+
+## Grading
+
+- Every exercise is scored in % and given a German school grade: **1 sehr gut** (≥92%), **2 gut** (≥81%), **3 befriedigend** (≥67%), **4 ausreichend** (≥50%), **5 mangelhaft** (≥30%), **6 ungenügend**.
+- A topic is **mastered ★** when Leicht, Mittel, Schwer and the game are all at 80% or more.
+- An exam module is passed at **60%**, as in the real exam.
+- Reading and listening are checked automatically. **Writing and speaking cannot be judged offline.** The app checks length, greeting and closing, connectors and register (du/Sie). You then compare with the model answer and rate yourself on the four official criteria.
+
+## Files
+
+```
+index.html               app shell
+css/style.css            all styles
+js/core.js               state, storage, XP and streak, speech, helpers
+js/engines.js            exercise session (multiple choice, gaps, word order, dictation) and games
+js/features.js           vocabulary, stories, listening, speaking, daily mix, mistakes, challenges
+js/exam.js               mock exam engine
+js/app.js                navigation, dashboard, topic pages, study guide, settings
+js/data/a1.js … b2.js    grammar topics per level
+js/data/vocab.js         vocabulary decks
+js/data/stories.js       illustrated stories
+js/data/exam_a1.js …     mock exams per level
+backup/v1/               the previous version of the app
+```
+
+## Adding or editing content
+
+All content is plain JavaScript data in `js/data/`. Add an object to a list and it appears in the app automatically. The format of each file is described in a comment at the top of the file:
+
+- **Grammar topic** (`a1.js`): `{ id, level, icon, title, summary, rules (HTML), examples: [[German, English, note]], easy: [], medium: [], hard: [], game }`.
+  Exercise items:
+  - multiple choice: `{ q, o: [correct, wrong…], e }`, where the first option is the correct one;
+  - fill in: `{ q: "… ___ …", a: [gap1, gap2], e }`, with alternatives as an array, e.g. `a: [["wärst", "wärest"]]`;
+  - word order: `{ order: "Sentence.", en, alt: [] }`.
+- **Vocabulary** (`vocab.js`): `{ level, theme, icon, words: [["der Tisch, -e", "table", example, translation]] }`.
+- **Story** (`stories.js`): pages with an emoji scene, text and translation; a glossary; and quiz questions.
+- **Exam** (`exam_*.js`): modules → parts of type `rf`, `yn`, `mc`, `match`, `form`, `write` or `speak`. See the comment at the top of `js/exam.js`.
+
+## Progress and the old version
+
+Progress is stored under the localStorage key `deutschLernen.v2`. Game scores from the first version are taken over automatically. Old fill-in and multiple-choice scores are not, because the exercises are new. The complete previous version is kept in `backup/v1/`.
