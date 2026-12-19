@@ -4,11 +4,12 @@
    ========================================================= */
 window.EXAMS = window.EXAMS || {};
 window.EXAMS.B1 = {
-  title: "Übungstest B1",
+  level: "B1", set: 1,
+  title: "Übungstest B1 · Modellsatz 1",
   pass: 60,
   intro: "Four modules like the real B1 exam: Lesen (65 min), Hören (~40 min), Schreiben (60 min), Sprechen (~15 min, with a partner). Topics: work, education, environment, media, relationships, health, living.",
   tips: [
-    "<b>Lesen Teil 3:</b> 7 situations, 10 ads – one situation has no ad (x). Look at <i>all</i> conditions: price, time, place, age.",
+    "<b>Lesen Teil 3:</b> 7 situations, 10 ads – one situation has no ad (in the real exam you write 0, here you choose x). Look at <i>all</i> conditions: price, time, place, age.",
     "<b>Lesen Teil 4:</b> decide only whether each person is <b>for</b> the idea (Ja) or <b>against</b> it (Nein). Watch for <i>zwar … aber</i>.",
     "<b>Hören Teil 4:</b> you hear a radio discussion twice. Note <i>who</i> says what: moderator or guest.",
     "<b>Schreiben:</b> 3 texts in 60 minutes. Plan 20 / 25 / 15 minutes. Aufgabe 1 is informal (du), Aufgabe 3 formal (Sie).",
@@ -36,11 +37,11 @@ window.EXAMS.B1 = {
         items: [
           { text: `<h4>Wenn der Hund mit ins Büro darf</h4><p>Immer mehr Unternehmen in Deutschland erlauben ihren Mitarbeitenden, den Hund mit zur Arbeit zu bringen. Eine Umfrage unter 500 Firmen zeigt: Bereits jedes fünfte Unternehmen ist „bürohundfreundlich“. Die Firmen erhoffen sich ein besseres Arbeitsklima und weniger Stress. Tatsächlich berichten viele Beschäftigte, dass sie durch die Spaziergänge in der Mittagspause entspannter sind. Allerdings gibt es klare Regeln: Alle Kolleginnen und Kollegen müssen einverstanden sein, und der Hund darf nicht stören. Wer eine Allergie hat, hat immer Vorrang.</p>`,
             q: "In dem Text geht es darum, dass …", o: ["Hunde in Büros immer häufiger erlaubt sind.", "Hunde in Firmen verboten werden.", "Firmen Hunde für ihre Mitarbeiter kaufen."], a: 0 },
-          { q: "Laut der Umfrage …", o: ["erlauben 500 Firmen Hunde.", "erlauben 20 % der Firmen Hunde im Büro.", "haben 20 % der Mitarbeiter einen Hund."], a: 1, e: "jedes fünfte Unternehmen = 20 %" },
+          { q: "Laut der Umfrage …", o: ["erlauben 500 Firmen Hunde.", "haben 20 % der Mitarbeiter einen Hund.", "erlauben 20 % der Firmen Hunde im Büro."], a: 2, e: "jedes fünfte Unternehmen = 20 %" },
           { q: "Wenn ein Kollege allergisch ist, …", o: ["muss er in ein anderes Büro.", "darf der Hund trotzdem kommen.", "hat seine Gesundheit Priorität."], a: 2 },
           { text: `<h4>Schüler retten Lebensmittel</h4><p>An der Gesamtschule Bergheim landen keine Reste mehr im Müll. Eine Gruppe von Schülerinnen und Schülern der neunten Klasse holt seit dem letzten Herbst zweimal pro Woche Lebensmittel von Supermärkten und Bäckereien ab, die nicht mehr verkauft werden können, aber noch gut sind. In der großen Pause werden Brot, Obst und Joghurt kostenlos verteilt. Die Idee entstand im Biologieunterricht beim Thema Lebensmittelverschwendung. Inzwischen machen sechs Geschäfte mit. Die Schulleitung ist begeistert und hat das Projekt für einen Umweltpreis vorgeschlagen.</p>`,
-            q: "Die Schülerinnen und Schüler …", o: ["kaufen Lebensmittel für die Schule.", "verteilen Lebensmittel, die sonst weggeworfen würden.", "verkaufen Brot und Obst in der Pause."], a: 1 },
-          { q: "Die Idee kam …", o: ["von einem Supermarkt.", "aus dem Unterricht.", "von der Schulleitung."], a: 1 },
+            q: "Die Schülerinnen und Schüler …", o: ["verteilen Lebensmittel, die sonst weggeworfen würden.", "kaufen Lebensmittel für die Schule.", "verkaufen Brot und Obst in der Pause."], a: 0 },
+          { q: "Die Idee kam …", o: ["von einem Supermarkt.", "von der Schulleitung.", "aus dem Unterricht."], a: 2 },
           { q: "Die Schulleitung …", o: ["hat das Projekt für einen Preis vorgeschlagen.", "hat einen Preis gewonnen.", "möchte das Projekt beenden."], a: 0 }
         ] },
       { title: "Teil 3 · Anzeigen", type: "match", none: true, start: 13,
@@ -86,8 +87,8 @@ window.EXAMS.B1 = {
           <b>Aufenthalt:</b> Essen ist in den Lesesälen nicht gestattet; Getränke in verschließbaren Flaschen sind erlaubt. Bitte schalten Sie Ihr Handy auf lautlos. Telefonieren ist nur im Eingangsbereich möglich.</div>`,
         items: [
           { q: "Wer muss für den Ausweis bezahlen?", o: ["eine Studentin, 24", "ein Schüler, 16", "eine Lehrerin, 35"], a: 2 },
-          { q: "Eine DVD …", o: ["kann man vier Wochen behalten.", "kann man eine Woche ausleihen.", "kann man nicht verlängern."], a: 1 },
-          { q: "Wenn man ein Buch zu spät zurückbringt, …", o: ["muss man ein neues Buch kaufen.", "zahlt man eine Gebühr pro Tag.", "verliert man den Ausweis."], a: 1 },
+          { q: "Eine DVD …", o: ["kann man eine Woche ausleihen.", "kann man vier Wochen behalten.", "kann man nicht verlängern."], a: 0 },
+          { q: "Wenn man ein Buch zu spät zurückbringt, …", o: ["muss man ein neues Buch kaufen.", "verliert man den Ausweis.", "zahlt man eine Gebühr pro Tag."], a: 2 },
           { q: "Im Lesesaal darf man …", o: ["Wasser aus einer Flasche trinken.", "ein Brötchen essen.", "leise telefonieren."], a: 0 }
         ] }
     ]
@@ -103,7 +104,7 @@ window.EXAMS.B1 = {
           { q: "Text 1: Herr Neumann soll die Werkstatt zurückrufen.", o: ["Richtig", "Falsch"], a: 1,
             audio: [{ who: "F", t: "Guten Tag, Herr Neumann, hier ist das Autohaus Berger. Bei der Inspektion haben wir gesehen, dass die Bremsen erneuert werden müssen. Das kostet ungefähr dreihundertzwanzig Euro. Wenn Sie einverstanden sind, müssen Sie nichts tun, dann machen wir das gleich. Ihr Auto ist dann morgen Nachmittag fertig." }],
             e: "Wenn er einverstanden ist, muss er nichts tun." },
-          { q: "Text 1: Wann ist das Auto fertig?", o: ["heute Nachmittag", "morgen Nachmittag", "übermorgen"], a: 1 },
+          { q: "Text 1: Wann ist das Auto fertig?", o: ["heute Nachmittag", "morgen früh", "morgen Nachmittag"], a: 2 },
           { q: "Text 2: Die Sendung informiert über Verkehrsprobleme.", o: ["Richtig", "Falsch"], a: 0,
             audio: [{ who: "N", t: "Und nun die Verkehrsmeldungen. Auf der A drei zwischen Würzburg und Nürnberg gibt es nach einem Unfall zwölf Kilometer Stau. Die Polizei empfiehlt, die Autobahn bei Kitzingen zu verlassen. Auf der A neun ist die Baustelle bei Ingolstadt seit heute Morgen beendet." }] },
           { q: "Text 2: Was empfiehlt die Polizei?", o: ["auf der A3 zu bleiben", "bei Kitzingen abzufahren", "die A9 zu meiden"], a: 1 },
@@ -158,7 +159,7 @@ window.EXAMS.B1 = {
           { q: "Felix hat seinen Job gekündigt.", a: false, e: "Er nimmt unbezahlten Urlaub." }
         ] },
       { title: "Teil 4 · Radiodiskussion", type: "match", plays: 2, start: 23,
-        instr: "Sie hören eine Diskussion im Radio zum Thema „Vier-Tage-Woche“. Wer sagt was? Ordnen Sie die Aussagen 23–29 zu. Sie hören die Diskussion zweimal.",
+        instr: "Sie hören eine Diskussion im Radio zum Thema „Vier-Tage-Woche“. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen 23–30 zu: Wer sagt was?",
         options: ["die Moderatorin", "Herr Kessler (Unternehmer)", "Frau Doğan (Gewerkschaft)"],
         audio: [
           { who: "N", t: "Willkommen zu unserer Sendung „Pro und Contra“. Unser Thema heute: die Vier-Tage-Woche. Bei mir im Studio sind Herr Kessler, Inhaber einer Softwarefirma, und Frau Doğan von der Gewerkschaft. Herr Kessler, Sie haben die Vier-Tage-Woche in Ihrer Firma vor einem Jahr eingeführt. Warum?" },
@@ -169,7 +170,8 @@ window.EXAMS.B1 = {
           { who: "N", t: "Das ist ein wichtiger Punkt. Wie sehen Sie das, Frau Doğan?" },
           { who: "F", t: "Gerade in der Pflege sind viele Menschen erschöpft. Wenn die Arbeitsbedingungen besser werden, kommen vielleicht auch Leute zurück, die den Beruf verlassen haben." },
           { who: "N", t: "Zum Schluss: Wird die Vier-Tage-Woche in zehn Jahren normal sein?" },
-          { who: "M", t: "In meiner Branche bestimmt. Insgesamt glaube ich aber, es wird viele verschiedene Modelle geben." }
+          { who: "M", t: "In meiner Branche bestimmt. Insgesamt glaube ich aber, es wird viele verschiedene Modelle geben." },
+          { who: "F", t: "Ich hoffe es. Wer ausgeruht ist, wird seltener krank. Davon profitieren am Ende auch die Arbeitgeber." }
         ],
         items: [
           { q: "Die Gewerkschaften verlangen seit Langem kürzere Arbeitszeiten.", a: "a", e: "Die Moderatorin sagt: „Die Gewerkschaften fordern ja schon lange kürzere Arbeitszeiten.“" },
@@ -178,7 +180,8 @@ window.EXAMS.B1 = {
           { q: "Der Lohn soll bei kürzerer Arbeitszeit gleich bleiben.", a: "c" },
           { q: "Nicht alle Branchen können die Vier-Tage-Woche einführen.", a: "b" },
           { q: "Bessere Bedingungen könnten Pflegekräfte zurückholen.", a: "c" },
-          { q: "Es wird in Zukunft unterschiedliche Arbeitszeitmodelle geben.", a: "b" }
+          { q: "Es wird in Zukunft unterschiedliche Arbeitszeitmodelle geben.", a: "b" },
+          { q: "Auch die Unternehmen haben Vorteile, wenn die Beschäftigten erholt sind.", a: "c" }
         ]
         }
     ]
@@ -206,18 +209,18 @@ window.EXAMS.B1 = {
     intro: "Three parts: plan something with a partner, give a short presentation, and react to feedback and questions.",
     parts: [
       { title: "Teil 1 · Gemeinsam etwas planen", type: "speak", prep: 2, talk: 3,
-        task: "Ein Kollege aus Ihrer Firma geht in Rente. Sie möchten mit Ihrem Gesprächspartner / Ihrer Gesprächspartnerin eine Abschiedsfeier organisieren. Sprechen Sie über die Punkte unten, machen Sie Vorschläge und reagieren Sie auf die Vorschläge Ihres Partners. Planen Sie gemeinsam.",
-        points: ["Wann und wo feiern?", "Wen einladen?", "Essen und Getränke?", "Geschenk?", "Wer übernimmt welche Aufgaben?"],
+        task: "Ein Kollege aus Ihrer Firma, Herr Albers, geht in Rente. Sie möchten mit Ihrem Gesprächspartner / Ihrer Gesprächspartnerin eine Abschiedsfeier organisieren. Sprechen Sie über die Punkte unten, machen Sie Vorschläge und reagieren Sie auf die Vorschläge Ihres Partners. Planen und entscheiden Sie gemeinsam, was Sie tun möchten.",
+        points: ["Wann und wo feiern?", "Wen einladen?", "Essen und Getränke?", "Geschenk?"],
         phrases: ["Was hältst du davon, wenn wir …?", "Ich schlage vor, dass …", "Das ist eine gute Idee, aber …", "Wie wäre es, wenn …?", "Ich bin nicht sicher, ob …", "Einverstanden! Dann kümmere ich mich um …", "Und du könntest …"],
         examiner: [{ who: "M", t: "Also, wir müssen die Feier für Herrn Albers planen. Ich dachte, wir könnten im Büro feiern. Was meinst du?" }],
         model: "– Ich finde, das Büro ist ein bisschen langweilig. Was hältst du davon, wenn wir in das italienische Restaurant um die Ecke gehen?\n– Gute Idee, aber das ist vielleicht zu teuer für alle. Wie wäre es mit einem Buffet im Besprechungsraum?\n– Einverstanden. Dann laden wir die ganze Abteilung und seine Frau ein.\n– Und als Geschenk? Herr Albers wandert doch gern. Vielleicht ein Gutschein für ein Wanderhotel?\n– Super! Ich sammle das Geld und kümmere mich um den Gutschein. Kannst du das Buffet bestellen?\n– Ja, mache ich. Dann feiern wir am Freitag, den 30., um 15 Uhr." },
       { title: "Teil 2 · Ein Thema präsentieren", type: "speak", prep: 3, talk: 4,
-        task: "Halten Sie eine kurze Präsentation zum Thema <b>„Leben auf dem Land oder in der Stadt?“</b>. Ihre Präsentation hat fünf Folien:",
+        task: "Wählen Sie ein Thema (A oder B) und halten Sie eine kurze Präsentation (ca. 3 Minuten). Thema A: <b>„Leben auf dem Land oder in der Stadt?“</b> · Thema B: <b>„Arbeiten im Homeoffice – ja oder nein?“</b>. Ihre Präsentation hat fünf Folien (das Modell unten ist zu Thema A):",
         points: ["Folie 1: Thema vorstellen und Struktur nennen", "Folie 2: Ihre persönlichen Erfahrungen", "Folie 3: Die Situation in Ihrem Heimatland", "Folie 4: Vor- und Nachteile, Ihre Meinung", "Folie 5: Abschluss und Dank"],
         phrases: ["Ich möchte euch heute etwas über … erzählen.", "Meine Präsentation besteht aus vier Teilen: Zuerst …, dann …", "Ich habe selbst … erlebt.", "In meinem Heimatland ist es so, dass …", "Ein Vorteil ist …, ein Nachteil ist …", "Meiner Meinung nach …", "Zum Schluss möchte ich sagen, dass …", "Vielen Dank für eure Aufmerksamkeit. Habt ihr Fragen?"],
         model: "Ich möchte heute über das Thema „Leben auf dem Land oder in der Stadt?“ sprechen. Zuerst erzähle ich von meinen Erfahrungen, dann beschreibe ich die Situation in Brasilien, und am Ende nenne ich Vor- und Nachteile.\nIch bin in einem kleinen Dorf aufgewachsen und wohne jetzt in Hamburg. Am Anfang war die Stadt für mich sehr laut und hektisch.\nIn Brasilien ziehen viele junge Menschen in die großen Städte, weil es dort mehr Arbeit gibt. Deshalb sind die Städte sehr voll und die Mieten hoch.\nDie Stadt hat viele Vorteile: Man hat mehr Jobs, Kultur und öffentliche Verkehrsmittel. Ein Nachteil ist aber, dass das Leben teuer ist. Auf dem Land ist die Natur schöner und es ist ruhiger, aber man braucht ein Auto. Meiner Meinung nach ist eine kleine Stadt die beste Lösung.\nZum Schluss: Wo man glücklich ist, hängt von der Lebensphase ab. Vielen Dank fürs Zuhören!" },
       { title: "Teil 3 · Über ein Thema sprechen (Fragen und Feedback)", type: "speak", prep: 0, talk: 2,
-        task: "Ihr Partner / Ihre Partnerin hat eine Präsentation gehalten. Geben Sie eine Rückmeldung und stellen Sie eine Frage. Beantworten Sie dann die Frage des Prüfers zu Ihrer eigenen Präsentation.",
+        task: "Ihr Partner / Ihre Partnerin hat eine Präsentation zu Thema B („Arbeiten im Homeoffice“) gehalten. Geben Sie eine Rückmeldung und stellen Sie eine Frage. Beantworten Sie dann die Frage der Prüferin zu Ihrer eigenen Präsentation (Thema A).",
         points: ["Rückmeldung zur Präsentation geben", "eine Frage stellen", "auf eine Frage antworten"],
         phrases: ["Vielen Dank für deine interessante Präsentation.", "Besonders interessant fand ich …", "Ich hätte eine Frage: …", "Das ist eine gute Frage. Ich denke, …", "Da bin ich nicht ganz sicher, aber …"],
         examiner: [{ who: "F", t: "Sie haben gesagt, auf dem Land braucht man ein Auto. Könnten Sie sich vorstellen, ohne Auto auf dem Land zu leben?" }],

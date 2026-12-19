@@ -4,7 +4,8 @@
    ========================================================= */
 window.EXAMS = window.EXAMS || {};
 window.EXAMS.A2 = {
-  title: "Übungstest A2",
+  level: "A2", set: 1,
+  title: "Übungstest A2 · Modellsatz 1",
   pass: 60,
   intro: "Four modules like the real A2 exam: Lesen (30 min), Hören (~30 min), Schreiben (30 min), Sprechen (~15 min, with a partner). Topics: work, free time, health, travel, living, media.",
   tips: [
@@ -24,12 +25,12 @@ window.EXAMS.A2 = {
         text: `<h4>Ein Café, in dem Senioren backen</h4><p>Seit einem Jahr gibt es in Freiburg ein besonderes Café: Im „Café Großmutter“ backen nicht Konditoren, sondern Rentnerinnen und Rentner. Die Idee hatte die 34-jährige Sozialarbeiterin Nina Brandt. „Viele ältere Menschen sind allein und langweilen sich. Gleichzeitig haben sie tolle Rezepte, die niemand mehr kennt“, erzählt sie.</p><p>Heute arbeiten zwölf Seniorinnen und drei Senioren im Café. Jeden Tag backen zwei von ihnen Kuchen nach ihren eigenen Rezepten. Sie bekommen dafür kein Gehalt, aber einen kleinen Betrag für die Fahrtkosten. Der älteste Bäcker ist der 87-jährige Heinrich Vogt. Seine Apfeltorte ist inzwischen in der ganzen Stadt bekannt.</p><p>Das Café ist von Dienstag bis Sonntag geöffnet. Am Montag ist Ruhetag, dann treffen sich alle zum gemeinsamen Frühstück und planen die nächste Woche. Nina Brandt möchte bald ein zweites Café in Stuttgart eröffnen.</p>`,
         items: [
           { q: "Im „Café Großmutter“ …", o: ["backen ältere Menschen die Kuchen.", "arbeiten nur junge Konditoren.", "gibt es nur Kaffee."], a: 0 },
-          { q: "Nina Brandt hatte die Idee, weil …", o: ["sie selbst gern backt.", "viele ältere Menschen allein sind.", "sie Konditorin ist."], a: 1 },
+          { q: "Nina Brandt hatte die Idee, weil …", o: ["viele ältere Menschen allein sind.", "sie selbst gern backt.", "sie Konditorin ist."], a: 0 },
           { q: "Die Seniorinnen und Senioren …", o: ["bekommen ein gutes Gehalt.", "arbeiten jeden Tag alle zusammen.", "bekommen Geld für die Fahrt."], a: 2 },
           { q: "Heinrich Vogt …", o: ["ist der Chef des Cafés.", "ist für seinen Apfelkuchen bekannt.", "arbeitet seit 87 Jahren als Bäcker."], a: 1 },
           { q: "Am Montag …", o: ["ist das Café für Gäste geschlossen.", "gibt es ein Frühstück für Gäste.", "öffnet ein Café in Stuttgart."], a: 0 }
         ] },
-      { title: "Teil 2 · Informationstafel", type: "mc",
+      { title: "Teil 2 · Informationstafel", type: "mc", start: 6,
         instr: "Sie sind im Kaufhaus. Lesen Sie die Informationstafel und die Aufgaben 6–10. In welches Stockwerk gehen Sie? Wählen Sie a, b oder c.",
         text: `<div class="sign"><b>Kaufhaus Zentral</b><br>
           <b>4. Stock</b>: Restaurant mit Dachterrasse · Kundenservice · Fundbüro<br>
@@ -95,11 +96,11 @@ window.EXAMS.A2 = {
             audio: [{ who: "F", t: "Hallo Frau Ahmadi, hier spricht Frau Lehmann, die Klassenlehrerin von Leyla. Der Elternabend ist nicht wie geplant am Dienstag, sondern am Donnerstag um neunzehn Uhr. Ich hoffe, Sie haben Zeit." }] }
         ] },
       { title: "Teil 2 · Ein Gespräch", type: "match", plays: 1, start: 6,
-        instr: "Sie hören ein Gespräch. Was macht Marie an welchem Tag? Wählen Sie für die Aufgaben 6–10 ein passendes Bild a–h. Sie hören den Text einmal.",
-        options: ["🏊 Schwimmen", "🎂 Geburtstagsfeier", "🦷 Zahnarzt", "📚 Bibliothek", "🎬 Kino", "🛒 Einkaufen", "🎻 Musikunterricht", "🏠 Oma besuchen"],
+        instr: "Sie hören ein Gespräch. Sie hören den Text einmal. Was macht Marie in dieser Woche? Wählen Sie für die Aufgaben 6–10 ein passendes Bild aus a–i. Wählen Sie jeden Buchstaben nur einmal.",
+        options: ["🏊 Schwimmen", "🎂 Geburtstagsfeier", "🦷 Zahnarzt", "📚 Bibliothek", "🎬 Kino", "🛒 Einkaufen", "🎻 Musikunterricht", "🏠 Oma besuchen", "🎨 Malkurs"],
         audio: [
           { who: "M", t: "Marie, wollen wir diese Woche mal zusammen ins Kino gehen?" },
-          { who: "F", t: "Gern, aber meine Woche ist total voll. Am Montag habe ich einen Termin beim Zahnarzt, das kann lange dauern." },
+          { who: "F", t: "Gern, aber meine Woche ist total voll. Am Montag habe ich einen Termin beim Zahnarzt, das kann lange dauern. Und danach muss ich noch einkaufen – nein, warte, das mache ich am Sonntag." },
           { who: "M", t: "Und am Dienstag?" },
           { who: "F", t: "Dienstags habe ich immer Geigenunterricht. Am Mittwoch muss ich in die Bibliothek, ich schreibe doch eine Hausarbeit." },
           { who: "M", t: "Donnerstag vielleicht?" },
@@ -171,22 +172,23 @@ window.EXAMS.A2 = {
     title: "Sprechen", time: 15,
     intro: "In the real exam you speak with a partner. Here you practise both roles: prepare, speak, record and compare.",
     parts: [
-      { title: "Teil 1 · Fragen stellen und beantworten", type: "speak", prep: 1, talk: 2,
-        task: "Sie bekommen vier Karten mit Wörtern. Stellen Sie mit jeder Karte eine Frage und beantworten Sie die Fragen Ihres Partners. Thema: <b>Freizeit</b>.",
-        points: ["Wochenende?", "Lieblingsfilm?", "Urlaub?", "Sport?"],
-        phrases: ["Was machst du am Wochenende?", "Was ist dein Lieblingsfilm?", "Wohin fährst du gern in Urlaub?", "Welchen Sport machst du?", "Am Wochenende … ich meistens …", "Ich fahre am liebsten …"],
-        model: "Was machst du am Wochenende? – Am Wochenende schlafe ich lange und treffe mich mit Freunden.\nWas ist dein Lieblingsfilm? – Mein Lieblingsfilm ist „Good Bye, Lenin!“. Er ist lustig und auch ein bisschen traurig.\nWohin fährst du gern in Urlaub? – Ich fahre am liebsten ans Meer, zum Beispiel nach Spanien.\nWelchen Sport machst du? – Ich gehe zweimal pro Woche schwimmen." },
+      { title: "Teil 1 · Fragen zur Person", type: "speak", prep: 1, talk: 2,
+        task: "Sie bekommen vier Karten <b>„Fragen zur Person“</b> und stellen mit diesen Karten vier Fragen. Ihr Partner / Ihre Partnerin antwortet. Dann stellt Ihr Partner / Ihre Partnerin vier Fragen und Sie antworten.",
+        points: ["Geschwister?", "Sprachen?", "Wohnung?", "Lieblingsessen?"],
+        phrases: ["Hast du Geschwister?", "Welche Sprachen sprichst du?", "Wie ist deine Wohnung?", "Was ist dein Lieblingsessen?", "Ich habe einen Bruder und eine Schwester.", "Ich wohne in einer Zweizimmerwohnung im Zentrum."],
+        examiner: [{ who: "M", t: "Hast du Geschwister?" }, { who: "M", t: "Welche Sprachen sprichst du?" }, { who: "M", t: "Wie ist deine Wohnung?" }, { who: "M", t: "Was ist dein Lieblingsessen?" }],
+        model: "Hast du Geschwister? – Ja, ich habe einen Bruder. Er ist 25 und wohnt in Lissabon.\nWelche Sprachen sprichst du? – Ich spreche Portugiesisch, Englisch und ein bisschen Deutsch.\nWie ist deine Wohnung? – Sie ist klein, aber hell. Sie hat zwei Zimmer und einen Balkon.\nWas ist dein Lieblingsessen? – Mein Lieblingsessen ist Fisch mit Reis. Das hat meine Mutter oft gekocht." },
       { title: "Teil 2 · Über sich sprechen", type: "speak", prep: 1, talk: 2,
         task: "Erzählen Sie etwas über Ihr Leben. Thema: <b>Was machen Sie gern in Ihrer Freizeit?</b> Die Karte hilft Ihnen.",
         points: ["Wann haben Sie Freizeit?", "Mit wem?", "Was machen Sie gern?", "Was haben Sie letztes Wochenende gemacht?"],
         phrases: ["Ich habe meistens am Abend / am Wochenende Freizeit.", "Ich verbringe meine Freizeit am liebsten mit …", "Besonders gern …", "Letztes Wochenende habe ich …", "Das hat mir sehr gut gefallen, weil …"],
         model: "Ich arbeite von Montag bis Freitag, deshalb habe ich meistens am Abend und am Wochenende Freizeit. Am liebsten bin ich mit meiner Familie oder mit Freunden zusammen. Ich koche gern und ich spiele Fußball in einem Verein. Letztes Wochenende habe ich mit meinen Freunden einen Ausflug an einen See gemacht. Wir sind geschwommen und haben gegrillt. Das hat mir sehr gut gefallen, weil das Wetter so schön war." },
       { title: "Teil 3 · Gemeinsam etwas planen", type: "speak", prep: 1, talk: 3,
-        task: "Ein Freund aus dem Deutschkurs zieht um. Sie möchten ihm am Samstag helfen. Finden Sie einen Termin, an dem Sie beide Zeit haben. Hier ist Ihr Kalender:",
+        task: "Ihr Freund Tim aus dem Deutschkurs zieht am Samstag um. Sie möchten ihm zusammen mit Ihrem Partner / Ihrer Partnerin zwei Stunden helfen. Finden Sie einen Termin, an dem Sie beide Zeit haben. Hier ist Ihr Kalender (Samstag). Ihr Partner hat einen anderen Kalender – hören Sie ihm zu.",
         points: ["8:00 – 10:00 Frühstück mit Eltern", "10:00 – 12:00 frei", "12:00 – 14:00 Fußballtraining", "14:00 – 18:00 frei", "ab 19:00 Kino mit Lisa"],
         phrases: ["Wann hast du Zeit?", "Kannst du um … Uhr?", "Um … Uhr geht es bei mir leider nicht, da …", "Wie wäre es mit …?", "Ja, das passt mir gut.", "Gut, dann treffen wir uns um … Uhr bei …", "Sollen wir noch etwas mitbringen?"],
-        examiner: [{ who: "M", t: "Hallo! Wann wollen wir am Samstag beim Umzug helfen? Ich kann am Vormittag, aber nur bis elf Uhr." }],
-        model: "– Wann hast du am Samstag Zeit?\n– Am Vormittag bis elf Uhr.\n– Um acht kann ich leider nicht, da frühstücke ich mit meinen Eltern. Aber ab zehn habe ich Zeit.\n– Dann helfen wir von zehn bis elf?\n– Das ist zu kurz. Wie wäre es am Nachmittag? Ab zwei Uhr bin ich frei.\n– Nachmittags kann ich auch ab drei.\n– Gut, dann treffen wir uns um drei Uhr bei Tim. Ich bringe Kuchen mit!" }
+        examiner: [{ who: "M", t: "Hallo! Wann wollen wir am Samstag bei Tim helfen? Ich habe am Vormittag nur von neun bis elf Zeit, dann muss ich zur Arbeit. Ab drei Uhr bin ich wieder frei, aber um sechs gehe ich zu einer Party." }],
+        model: "– Wann hast du am Samstag Zeit?\n– Am Vormittag von neun bis elf.\n– Das passt leider nicht so gut. Bis zehn frühstücke ich mit meinen Eltern. Dann hätten wir nur eine Stunde.\n– Das ist zu kurz. Wie wäre es am Nachmittag? Ab drei Uhr bin ich frei.\n– Am Nachmittag habe ich von zwei bis sechs Zeit. Um drei passt mir gut.\n– Super, dann helfen wir von drei bis fünf. Danach habe ich noch eine Stunde bis zur Party.\n– Gut, dann treffen wir uns um drei Uhr bei Tim. Ich bringe Kuchen mit!" }
     ]
   }
   }

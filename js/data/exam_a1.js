@@ -4,7 +4,8 @@
    ========================================================= */
 window.EXAMS = window.EXAMS || {};
 window.EXAMS.A1 = {
-  title: "Übungstest A1 · Start Deutsch 1",
+  level: "A1", set: 1,
+  title: "Übungstest A1 · Modellsatz 1",
   pass: 60,
   intro: "Four modules like the real A1 exam: Hören (~20 min), Lesen (25 min), Schreiben (20 min), Sprechen (~15 min, in a group). Topics: everyday life, family, shopping, time, travel, housing.",
   tips: [
@@ -20,9 +21,9 @@ window.EXAMS.A1 = {
     intro: "Three parts. Read the questions first. Teil 1 and 3: you hear each text twice. Teil 2: you hear each text once.",
     parts: [
       { title: "Teil 1 · Kurze Gespräche", type: "mc", plays: 2,
-        instr: "Sie hören sechs kurze Gespräche. Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
+        instr: "Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
         items: [
-          { q: "Wie viel kostet der Pullover?", o: ["19 Euro", "29 Euro", "39 Euro"], a: 1,
+          { q: "Wie viel kostet der Pullover?", o: ["19 Euro", "39 Euro", "29 Euro"], a: 2,
             audio: [{ who: "F", t: "Entschuldigung, was kostet dieser Pullover?" }, { who: "M", t: "Der blaue? Der kostet neununddreißig Euro. Aber heute ist alles zehn Euro billiger." }, { who: "F", t: "Oh, dann kostet er nur neunundzwanzig Euro. Den nehme ich!" }],
             e: "39 € minus 10 € = 29 €." },
           { q: "Wann beginnt der Deutschkurs?", o: ["am Montag", "am Dienstag", "am Mittwoch"], a: 2,
@@ -36,8 +37,8 @@ window.EXAMS.A1 = {
           { q: "Welche Telefonnummer hat Herr Schulz?", o: ["34 87 12", "34 78 21", "43 87 12"], a: 0,
             audio: [{ who: "F", t: "Herr Schulz, wie ist Ihre Telefonnummer?" }, { who: "M", t: "Vierunddreißig, siebenundachtzig, zwölf." }, { who: "F", t: "Also drei vier, acht sieben, eins zwei?" }, { who: "M", t: "Ja, richtig." }] }
         ] },
-      { title: "Teil 2 · Durchsagen", type: "rf", plays: 1,
-        instr: "Sie hören vier Durchsagen. Kreuzen Sie an: Richtig oder Falsch. Sie hören jeden Text einmal.",
+      { title: "Teil 2 · Durchsagen", type: "rf", plays: 1, start: 7,
+        instr: "Kreuzen Sie an: Richtig oder Falsch. Sie hören jeden Text einmal.",
         items: [
           { q: "Der Zug nach München fährt heute von Gleis 7.", a: false,
             audio: [{ who: "N", t: "Achtung an Gleis drei. Der ICE nach München fährt heute nicht von Gleis drei, sondern von Gleis acht. Ich wiederhole: Abfahrt heute von Gleis acht." }],
@@ -50,8 +51,8 @@ window.EXAMS.A1 = {
             audio: [{ who: "N", t: "Liebe Badegäste, unser Hallenbad schließt heute schon um achtzehn Uhr. Morgen sind wir wieder von acht bis zweiundzwanzig Uhr für Sie da." }],
             e: "Heute bis 18 Uhr; morgen bis 22 Uhr." }
         ] },
-      { title: "Teil 3 · Telefonansagen", type: "mc", plays: 2,
-        instr: "Sie hören fünf Nachrichten auf dem Anrufbeantworter. Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
+      { title: "Teil 3 · Telefonansagen", type: "mc", plays: 2, start: 11,
+        instr: "Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
         items: [
           { q: "Wann soll Lisa kommen?", o: ["um 7 Uhr", "um halb 8", "um 8 Uhr"], a: 1,
             audio: [{ who: "F", t: "Hallo Lisa, hier ist Mama. Wir essen heute nicht um sieben, sondern erst um halb acht. Papa kommt später von der Arbeit. Bis heute Abend!" }] },
@@ -72,7 +73,7 @@ window.EXAMS.A1 = {
     intro: "Three parts: two short messages, choosing websites/ads, and signs and notices.",
     parts: [
       { title: "Teil 1 · Zwei Nachrichten", type: "rf",
-        instr: "Lesen Sie die zwei Texte. Sind die Sätze richtig oder falsch?",
+        instr: "Lesen Sie die beiden Texte und die Aufgaben 1 bis 5. Kreuzen Sie an: Richtig oder Falsch.",
         text: `<div class="letter"><p>Liebe Carla,</p><p>vielen Dank für deine Einladung! Ich komme sehr gern zu deiner Geburtstagsparty am Samstag. Aber ich kann erst um neun Uhr kommen, denn ich arbeite bis acht. Soll ich etwas mitbringen? Ich kann einen Salat machen. Mein Freund Marco kommt leider nicht mit, er ist krank.</p><p>Bis Samstag!<br>Deine Julia</p></div>
           <div class="letter"><p>Hallo Herr Krause,</p><p>morgen ist das Büro geschlossen, denn wir bekommen neue Computer. Sie können also zu Hause arbeiten. Am Donnerstag treffen wir uns um 8:30 Uhr im Konferenzraum. Bitte bringen Sie die Zahlen vom Mai mit.</p><p>Viele Grüße<br>Birgit Hahn</p></div>`,
         items: [
@@ -82,8 +83,8 @@ window.EXAMS.A1 = {
           { q: "Herr Krause kann morgen nicht im Büro arbeiten.", a: true },
           { q: "Am Donnerstag gibt es eine Besprechung.", a: true }
         ] },
-      { title: "Teil 2 · Anzeigen und Internetseiten", type: "mc",
-        instr: "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+      { title: "Teil 2 · Anzeigen und Internetseiten", type: "mc", start: 6,
+        instr: "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
         items: [
           { q: "Sie möchten am Sonntag einkaufen. Wo können Sie das?",
             text: "<b>a</b> Supermarkt Frischmarkt · Mo–Sa 7–21 Uhr · Sonntag geschlossen<br><b>b</b> Bahnhofs-Shop · täglich 6–23 Uhr · auch an Sonn- und Feiertagen",
@@ -101,8 +102,8 @@ window.EXAMS.A1 = {
             text: "<b>a</b> Volkshochschule · Deutschkurse A1: Mo + Mi 18:30–20:45 Uhr<br><b>b</b> Sprachschule Lingua · Intensivkurs A1: Mo–Fr 9–13 Uhr",
             o: ["Volkshochschule", "Sprachschule Lingua"], a: 0 }
         ] },
-      { title: "Teil 3 · Schilder und Zettel", type: "rf",
-        instr: "Lesen Sie die Texte. Sind die Sätze richtig oder falsch?",
+      { title: "Teil 3 · Schilder und Zettel", type: "rf", start: 11,
+        instr: "Lesen Sie die Texte und die Aufgaben 11 bis 15. Kreuzen Sie an: Richtig oder Falsch.",
         items: [
           { text: "<div class='sign'>Praxis Dr. Meier<br>Sprechzeiten: Mo, Di, Do 8–12 Uhr · Mi 14–18 Uhr<br>Freitag keine Sprechstunde</div>", q: "Sie können am Freitagvormittag zum Arzt gehen.", a: false },
           { text: "<div class='sign'>Liebe Mieter, am Dienstag von 9 bis 13 Uhr gibt es kein Wasser. Wir reparieren die Leitung. Die Hausverwaltung</div>", q: "Am Dienstagnachmittag gibt es wieder Wasser.", a: true },
@@ -118,7 +119,7 @@ window.EXAMS.A1 = {
     intro: "Teil 1: fill in a form with information from a text. Teil 2: write a short message (about 30 words).",
     parts: [
       { title: "Teil 1 · Formular", type: "form",
-        instr: "Ihre Freundin Mei Lin Chen möchte im Sportverein schwimmen. Sie hat wenig Deutsch gelernt. Helfen Sie ihr und füllen Sie das Formular aus.",
+        instr: "Ihre Freundin Mei Lin Chen möchte im Sportverein schwimmen. In dem Formular fehlen fünf Informationen. Helfen Sie Ihrer Freundin und schreiben Sie die fünf fehlenden Informationen in das Formular.",
         text: "<p>Mei Lin Chen ist 29 Jahre alt und kommt aus Taiwan. Sie wohnt jetzt mit ihrem Mann und ihrer Tochter (4 Jahre) in der Gartenstraße 12 in 50667 Köln. Sie möchte nur am Wochenende schwimmen. Sie bezahlt mit Kreditkarte.</p><div class='sign'>Sportverein Blau-Weiß · Anmeldung<br>Name: Chen, Mei Lin · Alter: 29 · Straße: Gartenstraße 12<br>Kurs: ☐ Schwimmen ☐ Tennis ☐ Yoga</div>",
         fields: [
           { label: "Herkunftsland", a: ["Taiwan"] },
@@ -144,11 +145,11 @@ window.EXAMS.A1 = {
         phrases: ["Ich heiße …", "Ich bin … Jahre alt.", "Ich komme aus …", "Ich wohne in …", "Ich spreche … und ein bisschen Deutsch.", "Ich bin … von Beruf.", "Mein Hobby ist …"],
         examiner: [{ who: "F", t: "Wie heißen Sie? Bitte buchstabieren Sie Ihren Namen." }, { who: "F", t: "Und wie ist Ihre Telefonnummer?" }],
         model: "Ich heiße Carlos Silva. Ich bin 31 Jahre alt. Ich komme aus Portugal und wohne jetzt in Frankfurt. Ich spreche Portugiesisch, Englisch und ein bisschen Deutsch. Ich bin Ingenieur von Beruf. Mein Hobby ist Fußball. S-I-L-V-A. Meine Telefonnummer ist 0176 23 45 89." },
-      { title: "Teil 2 · Um Informationen bitten (Thema: Essen und Trinken)", type: "speak", prep: 1, talk: 2,
-        task: "Sie ziehen Karten mit Wörtern zum Thema „Essen und Trinken“. Stellen Sie mit jedem Wort eine Frage. Beantworten Sie dann die Fragen.",
-        points: ["Frühstück", "Lieblingsessen", "Restaurant", "Obst", "Getränke", "Kochen"],
-        phrases: ["Was isst du zum Frühstück?", "Was ist dein Lieblingsessen?", "Gehst du oft ins Restaurant?", "Welches Obst isst du gern?", "Was trinkst du gern?", "Kochst du gern?"],
-        model: "Was isst du zum Frühstück? – Ich esse Brot mit Käse und trinke Kaffee.\nWas ist dein Lieblingsessen? – Mein Lieblingsessen ist Pizza.\nGehst du oft ins Restaurant? – Nein, nur am Wochenende.\nWelches Obst isst du gern? – Ich esse gern Äpfel und Bananen.\nWas trinkst du gern? – Ich trinke gern Tee.\nKochst du gern? – Ja, ich koche jeden Abend." },
+      { title: "Teil 2 · Um Informationen bitten und Informationen geben", type: "speak", prep: 1, talk: 2,
+        task: "Es gibt <b>zwei Themen</b>. Zu jedem Thema ziehen Sie eine Karte mit einem Wort. Stellen Sie mit dem Wort eine Frage an Ihren Partner / Ihre Partnerin. Er / Sie antwortet. Dann fragt er / sie Sie. Beispiel: <i>Essen Sie gern Brot? – Ja, ich esse sehr gern Brot.</i><br><b>Thema 1: Essen und Trinken</b> · <b>Thema 2: Wochenende</b>",
+        points: ["Thema 1: Frühstück", "Thema 1: Lieblingsessen", "Thema 1: Obst", "Thema 1: Getränke", "Thema 2: Kino", "Thema 2: Sport", "Thema 2: Freunde", "Thema 2: Sonntag"],
+        phrases: ["Was isst du zum Frühstück?", "Was ist dein Lieblingsessen?", "Welches Obst isst du gern?", "Was trinkst du gern?", "Gehst du am Wochenende ins Kino?", "Machst du am Wochenende Sport?", "Triffst du am Wochenende Freunde?", "Was machst du am Sonntag?"],
+        model: "Thema 1: Essen und Trinken\nWas isst du zum Frühstück? – Ich esse Brot mit Käse und trinke Kaffee.\nWas ist dein Lieblingsessen? – Mein Lieblingsessen ist Pizza.\nWelches Obst isst du gern? – Ich esse gern Äpfel und Bananen.\nWas trinkst du gern? – Ich trinke gern Tee.\nThema 2: Wochenende\nGehst du am Wochenende ins Kino? – Ja, manchmal am Samstagabend.\nMachst du am Wochenende Sport? – Ja, ich spiele am Samstag Fußball.\nTriffst du am Wochenende Freunde? – Ja, wir kochen oft zusammen.\nWas machst du am Sonntag? – Am Sonntag schlafe ich lange und besuche meine Eltern." },
       { title: "Teil 3 · Bitten formulieren und reagieren", type: "speak", prep: 1, talk: 2,
         task: "Sie sehen Bildkarten. Formulieren Sie eine Bitte und reagieren Sie auf die Bitte Ihres Partners.",
         points: ["🪟 Fenster", "🧂 Salz", "🖊️ Kugelschreiber", "🚬✖ Rauchen", "🔇 leise sein", "☕ Kaffee"],

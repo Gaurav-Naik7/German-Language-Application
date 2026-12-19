@@ -566,6 +566,8 @@ input.blank.bad { border-bottom-color: var(--bad); background: var(--bad-bg); co
   border-top: 6px solid var(--lc); display: flex; flex-direction: column; gap: 6px; transition: transform .12s; }
 .exam-card:hover { transform: translateY(-2px); }
 .exam-lvl { font-size: 2rem; font-weight: 900; color: var(--lc); }
+.exam-lvl small { font-size: 1rem; font-weight: 700; color: var(--muted); }
+.exam-row-h { font-size: 1.1rem; margin: 18px 0 8px; color: var(--lc); border-bottom: 2px solid #edf0f6; padding-bottom: 4px; }
 .exam-mods { display: flex; gap: 10px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
 .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin-bottom: 18px; }
 .mod-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; text-decoration: none; color: var(--ink);

@@ -157,7 +157,7 @@
       <a class="quick" href="#/listen"><span>🎧</span><b>Listening</b><small>numbers, dictation</small></a>
       <a class="quick" href="#/speak"><span>🎤</span><b>Speaking</b><small>shadowing, questions</small></a>
       <a class="quick" href="#/challenges"><span>🏆</span><b>Boss fight</b><small>${S.boss[lvl] == null ? 'beat the ' + lvl + ' boss' : 'best ' + S.boss[lvl] + '%'}</small></a>
-      <a class="quick" href="#/exam/${lvl}"><span>🎓</span><b>${lvl} mock exam</b><small>${DL.examScore(lvl) == null ? 'not started' : DL.examScore(lvl) + '% average'}</small></a>
+      <a class="quick" href="#/exam"><span>🎓</span><b>${lvl} mock exams</b><small>${DL.levelExamScore(lvl) == null ? 'not started' : 'best ' + DL.levelExamScore(lvl) + '%'}</small></a>
     </section>
 
     <section class="dash-row">
@@ -167,13 +167,13 @@
         <div class="wod-ex">„${esc(wod.ex)}“<div class="muted small">${esc(wod.exEn)}</div></div></div>` : ''}
       <div class="card lvl-progress"><h3>Your path A1 → B2</h3>
         ${DL.LEVELS.map(L => {
-          const g = DL.levelScore(L.id), e = DL.examScore(L.id);
+          const g = DL.levelScore(L.id), e = DL.levelExamScore(L.id);
           return `<div class="lp-row"><span class="lp-l" style="--lc:${L.color}">${L.id}</span>
             <div class="lp-bars"><div class="tc-bar"><span class="tc-bar-l">📚</span><span class="mini-bar"><span style="width:${g}%;background:${L.color}"></span></span><span class="tc-bar-v">${g}%</span></div>
             <div class="tc-bar"><span class="tc-bar-l">🎓</span><span class="mini-bar"><span style="width:${e || 0}%;background:${L.color}"></span></span><span class="tc-bar-v">${e == null ? '–' : e + '%'}</span></div></div>
             ${S.boss[L.id] >= 70 ? '<span title="Boss defeated">🏆</span>' : ''}</div>`;
         }).join('')}
-        <div class="muted small">📚 grammar topics · 🎓 mock exam average</div></div>
+        <div class="muted small">📚 grammar topics · 🎓 best mock exam</div></div>
       <div class="card activity"><h3>Last 4 weeks</h3>
         <div class="heat">${days.map(d => { const v = S.days[d] || 0; return `<i title="${d}: ${v} XP" style="--a:${v ? 0.25 + 0.75 * v / maxDay : 0}" class="${v >= goal ? 'goal' : ''}"></i>`; }).join('')}</div>
         <div class="muted small">Each square is a day. Gold = daily goal reached.</div></div>

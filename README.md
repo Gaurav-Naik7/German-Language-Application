@@ -22,7 +22,7 @@ Edge or Chrome is recommended. They have the best German voices, and only they s
 | 🎤 **Speaking** | Shadowing (listen and repeat) and question-and-answer drills with model answers. Uses speech recognition if available, otherwise you record yourself and compare. |
 | 📒 **Mistakes** | Every wrong answer is saved and can be practised again until you get it right. |
 | 🏆 **Challenges** | A boss fight per level (mixed medium and hard questions, 25 seconds each, 3 lives) and a Blitz round across all topics. |
-| 🎓 **Exam** | Four complete **mock exams A1, A2, B1, B2** with Lesen, Hören, Schreiben and Sprechen, modelled on the structure, task types and difficulty of the Goethe-Zertifikat exams (see `Model Tests/`). The tasks are original. Exam conditions mode adds a countdown timer and limits how often you can play the audio. |
+| 🎓 **Exam** | **Two complete mock exams per level (A1, A2, B1, B2 · Modellsatz 1 and 2)**, eight in total, each with Lesen, Hören, Schreiben and Sprechen. They follow the Goethe-Zertifikat model tests (see `Model Tests/`): the same parts, task types, number of items, item numbering, timing and replay rules (e.g. B1 Hören 10/5/7/8 items, B2 Lesen 9/6/6/6/3). The tasks are original. Exam conditions mode adds a countdown timer and limits how often you can play the audio. |
 | 🗺️ **Study guide** | The CEFR levels, how many hours each takes, the learning methods behind the app, and a weekly routine. |
 | ⚙️ **Settings** | Your level, daily goal, speech speed; export and import of your progress (backup or move to another PC); reset. |
 
@@ -56,7 +56,8 @@ js/data/a1.js … b2.js    grammar topics per level
 js/data/explain_*.js     "Understand it first" explanations per topic (window.EXPLAIN)
 js/data/vocab.js         vocabulary decks
 js/data/stories.js       illustrated stories
-js/data/exam_a1.js …     mock exams per level
+js/data/exam_a1.js …     mock exams, Modellsatz 1 per level
+js/data/exam_a1_2.js …   mock exams, Modellsatz 2 per level
 backup/v1/               the previous version of the app
 ```
 
@@ -72,7 +73,7 @@ All content is plain JavaScript data in `js/data/`. Add an object to a list and 
   - word order: `{ order: "Sentence.", en, alt: [] }`.
 - **Vocabulary** (`vocab.js`): `{ level, theme, icon, words: [["der Tisch, -e", "table", example, translation]] }`.
 - **Story** (`stories.js`): pages with an emoji scene, text and translation; a glossary; and quiz questions.
-- **Exam** (`exam_*.js`): modules → parts of type `rf`, `yn`, `mc`, `match`, `form`, `write` or `speak`. See the comment at the top of `js/exam.js`.
+- **Exam** (`exam_*.js`): `EXAMS[key] = { level, set, title, … modules }`; the key is the level for Modellsatz 1 (`A1`) and `level-set` for further ones (`A1-2`). Modules → parts of type `rf`, `yn`, `mc`, `match`, `form`, `write` or `speak`. See the comment at the top of `js/exam.js`. To add a Modellsatz 3, create `exam_a1_3.js` with key `A1-3` and add its `<script>` tag to `index.html`.
 
 ## Progress and the old version
 
