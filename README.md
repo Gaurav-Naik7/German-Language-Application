@@ -15,7 +15,7 @@ Edge or Chrome is recommended. They have the best German voices, and only they s
 |---|---|
 | 🏠 **Start** | Dashboard: daily goal ring, streak, Word of the Day, progress from A1 to B2, 4-week activity heatmap. |
 | ⚡ **Daily Mix** | A short mixed session: weak grammar topics, vocabulary that is due, items from your mistake notebook and a bit of listening. Mixing topics (*interleaving*) makes learning stick. |
-| 📘 **Grammar** | **34 topics** (A1: 11 · A2: 8 · B1: 8 · B2: 7). Each has a **Learn** tab (explanations, tables, ~12 examples with audio and translation), three exercise levels (**🟢 Leicht · 🟡 Mittel · 🔴 Schwer**) and a **game**. |
+| 📘 **Grammar** | **36 topics** (A1: 11 · A2: 9 · B1: 9 · B2: 7), including **Die vier Fälle** (when to use which case: lists of the case prepositions and verbs) and **Satzbau** (sentence construction: verb positions, the Mittelfeld order, combining clauses). Each **Learn** tab starts with **🧭 Understand it first**: the core idea, *when* the rule applies (with examples you can listen to), the word lists you need (prepositions, verbs …), a step-by-step method and typical mistakes. Then come the tables and ~12 examples with audio and translation, three exercise levels (**🟢 Leicht · 🟡 Mittel · 🔴 Schwer**) and a **game**. |
 | 🃏 **Vocabulary** | 24 themed decks (~340 words with article, plural and example sentence). Modes: flashcards with spaced repetition (Leitner boxes), reverse cards, quiz, spelling dictation, memory and an article sorting game. |
 | 📖 **Stories** | 8 illustrated stories (2 per level), read aloud with sentence highlighting, translation, listen-only mode, word help on click, and a quiz at the end. |
 | 🎧 **Listening** | Numbers, prices, times, phone numbers, timetables, the clock, and dictation of sentences from your level. |
@@ -53,6 +53,7 @@ js/features.js           vocabulary, stories, listening, speaking, daily mix, mi
 js/exam.js               mock exam engine
 js/app.js                navigation, dashboard, topic pages, study guide, settings
 js/data/a1.js … b2.js    grammar topics per level
+js/data/explain_*.js     "Understand it first" explanations per topic (window.EXPLAIN)
 js/data/vocab.js         vocabulary decks
 js/data/stories.js       illustrated stories
 js/data/exam_a1.js …     mock exams per level
@@ -64,6 +65,7 @@ backup/v1/               the previous version of the app
 All content is plain JavaScript data in `js/data/`. Add an object to a list and it appears in the app automatically. The format of each file is described in a comment at the top of the file:
 
 - **Grammar topic** (`a1.js`): `{ id, level, icon, title, summary, rules (HTML), examples: [[German, English, note]], easy: [], medium: [], hard: [], game }`.
+- **Explanation** (`explain_a1.js`): `EXPLAIN[topicId] = { idea, when: [[heading, text, example]], lists: [{title, note, items}], how: [steps], mistakes: [[wrong, right, why]] }`. Optional; topics without one show only the tables.
   Exercise items:
   - multiple choice: `{ q, o: [correct, wrong…], e }`, where the first option is the correct one;
   - fill in: `{ q: "… ___ …", a: [gap1, gap2], e }`, with alternatives as an array, e.g. `a: [["wärst", "wärest"]]`;

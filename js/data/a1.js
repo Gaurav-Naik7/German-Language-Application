@@ -66,7 +66,7 @@ window.TOPICS.push(
 <tr><td>die Kinder + der Garten</td><td><b>der</b> Kindergarten</td><td>kindergarten</td></tr>
 <tr><td>der Apfel + der Saft</td><td><b>der</b> Apfelsaft</td><td>apple juice</td></tr>
 <tr><td>die Hand + der Schuh</td><td><b>der</b> Handschuh</td><td>glove</td></tr>
-<tr><td>der Bahn + der Hof</td><td><b>der</b> Bahnhof</td><td>station</td></tr>
+<tr><td>die Bahn + der Hof</td><td><b>der</b> Bahnhof</td><td>station</td></tr>
 <tr><td>die Stadt + der Plan</td><td><b>der</b> Stadtplan</td><td>city map</td></tr>
 </table>
 <div class="tip warn"><b>Watch out:</b> <i>das Mädchen</i> (girl) is neuter because of <i>-chen</i>, but you can say <i>sie</i> when you talk about her. Some nouns ending in <i>-e</i> are masculine: <i>der Junge, der Name, der Käse, der Kunde</i>. Words with two genders change meaning: <i>der See</i> (lake) – <i>die See</i> (sea).</div>
@@ -155,7 +155,7 @@ window.TOPICS.push(
 <tr><td>ihr</td><td>-t</td><td>macht</td><td>wohnt</td><td>arbeit<b>e</b>t</td><td>heißt</td></tr>
 <tr><td>sie/Sie</td><td>-en</td><td>machen</td><td>wohnen</td><td>arbeiten</td><td>heißen</td></tr>
 </table>
-<p class="small">* Stems ending in <b>-t, -d</b> or consonant + <b>m/n</b> add an extra <b>-e-</b>: du arbeitest, er findet, es regnet, du öffnest.<br>
+<p class="small">* Stems ending in <b>-t, -d</b> or consonant + <b>m/n</b> add an extra <b>-e-</b>: du arbeitest, er findet, es regnet, du öffnest (but not after l/r: du lernst, du filmst).<br>
 ** Stems ending in <b>-s, -ß, -z, -x</b> only add <b>-t</b> for du: du heißt, du tanzt, du reist.<br>
 Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wandern; ich samm<b>le</b> (the e drops).</p>
 
@@ -175,7 +175,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 <tr><td>laufen (run) au → äu</td><td>laufe</td><td>läufst</td><td>läuft</td><td>laufen</td></tr>
 </table>
 
-<h3>The three most important irregular verbs</h3>
+<h3>Four important irregular verbs</h3>
 <table>
 <tr><th></th><th>sein (to be)</th><th>haben (to have)</th><th>werden (to become)</th><th>wissen (to know)</th></tr>
 <tr><td>ich</td><td>bin</td><td>habe</td><td>werde</td><td>weiß</td></tr>

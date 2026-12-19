@@ -650,3 +650,24 @@ input.blank.bad { border-bottom-color: var(--bad); background: var(--bad-bg); co
 .etext .sign[style] { display: block; font-weight: 400; }
 .etext .sign[style] p { margin: 0 0 8px; }
 .etask blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--ok, #2a9d63); background: #f6faf7; font-style: italic; border-radius: 6px; }
+
+/* "Understand it first" explanation block on the Learn tab */
+.explain { background: #f7fafd; border: 1px solid #d9e6f2; border-radius: 12px; padding: 16px 20px; margin-bottom: 18px; }
+.explain h2 { margin: 0 0 8px; }
+.explain h3 { margin: 18px 0 8px; }
+.x-idea { font-size: 1.02rem; line-height: 1.65; }
+.x-idea p { margin: 0 0 8px; }
+.x-when, .x-how { margin: 0; padding-left: 1.6em; }
+.x-when li, .x-how li { margin: 0 0 10px; line-height: 1.6; }
+.x-when li > b { display: block; }
+.explain .ex { display: inline-block; background: #fff; border-left: 3px solid #4a90d9; border-radius: 4px; padding: 3px 10px; margin-top: 4px; cursor: pointer; font-style: italic; }
+.explain .ex:hover { background: #eef5fc; }
+.x-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.x-list span { background: #fff; border: 1px solid #d9e6f2; border-radius: 16px; padding: 3px 10px; font-size: .93rem; }
+.x-mist { display: grid; gap: 8px; }
+.x-m { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 10px; background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 8px 12px; align-items: start; }
+.x-wrong { color: #b3261e; text-decoration: line-through; text-decoration-color: rgba(179,38,30,.45); }
+.x-right { color: var(--ok); font-weight: 600; }
+.x-why { color: #555; font-size: .92rem; }
+.ref-head { margin: 22px 0 6px; padding-top: 12px; border-top: 2px dashed #e3e3e3; }
+@media (max-width: 700px) { .x-m { grid-template-columns: 1fr; gap: 2px; } }

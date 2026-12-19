@@ -6,6 +6,132 @@ window.TOPICS = window.TOPICS || [];
 window.TOPICS.push(
 /* ================================================================ */
 {
+  id: "satzbau", level: "B1", icon: "🏗️",
+  title: "Sentence Construction (Satzbau)",
+  summary: "The German sentence model: Vorfeld, verb bracket, Mittelfeld, Nachfeld – build any sentence step by step.",
+  rules: `
+<h3>The frame of every German clause</h3>
+<table>
+<tr><th>Vorfeld<br><small>(position 1)</small></th><th>Left bracket<br><small>(position 2)</small></th><th>Mittelfeld<br><small>(middle)</small></th><th>Right bracket<br><small>(end)</small></th><th>Nachfeld<br><small>(after)</small></th></tr>
+<tr><td>Ich</td><td><b>komme</b></td><td>morgen</td><td></td><td></td></tr>
+<tr><td>Morgen</td><td><b>muss</b></td><td>ich früh</td><td><b>aufstehen</b></td><td></td></tr>
+<tr><td>Wir</td><td><b>haben</b></td><td>gestern den ganzen Tag</td><td><b>gearbeitet</b></td><td></td></tr>
+<tr><td>Er</td><td><b>ruft</b></td><td>seine Mutter jeden Sonntag</td><td><b>an</b></td><td></td></tr>
+<tr><td>–</td><td><b>Hast</b></td><td>du den Brief schon</td><td><b>gelesen</b>?</td><td></td></tr>
+<tr><td>Ich</td><td><b>habe</b></td><td>leider</td><td><b>vergessen</b>,</td><td>dich anzurufen.</td></tr>
+<tr class="hl"><td>(…,)</td><td><b>weil</b></td><td>ich morgen früh</td><td><b>aufstehen muss</b>.</td><td></td></tr>
+</table>
+<p>The <b>left and right bracket</b> hold the verbs (in a subordinate clause the left bracket holds the conjunction). They form the <b>Satzklammer</b> – the most typical feature of German.</p>
+
+<h3>What goes into the brackets?</h3>
+<table>
+<tr><th>Verb form</th><th>Left bracket (main clause)</th><th>Right bracket</th></tr>
+<tr><td>simple verb</td><td>Er <b>arbeitet</b> viel.</td><td>–</td></tr>
+<tr><td>separable verb</td><td>Er <b>steht</b> früh</td><td><b>auf</b>.</td></tr>
+<tr><td>modal verb + infinitive</td><td>Er <b>muss</b> früh</td><td><b>aufstehen</b>.</td></tr>
+<tr><td>Perfekt</td><td>Er <b>ist</b> früh</td><td><b>aufgestanden</b>.</td></tr>
+<tr><td>Futur</td><td>Er <b>wird</b> früh</td><td><b>aufstehen</b>.</td></tr>
+<tr><td>Passiv</td><td>Das Haus <b>wird</b> jetzt</td><td><b>gebaut</b>.</td></tr>
+<tr><td>Passiv + modal</td><td>Das Haus <b>muss</b> bald</td><td><b>gebaut werden</b>.</td></tr>
+<tr><td>Perfekt + modal (B2)</td><td>Er <b>hat</b> früh</td><td><b>aufstehen müssen</b>.</td></tr>
+</table>
+<p>In the right bracket the verb that „governs“ the others stands last: <i>gebaut <b>werden</b>, aufstehen <b>müssen</b></i>. In a subordinate clause the conjugated verb joins them at the very end: <i>…, weil das Haus gebaut werden <b>muss</b>.</i> (Exception: Perfekt of modal verbs: <i>…, weil er früh <b>hat</b> aufstehen müssen.</i>)</p>
+
+<h3>The Mittelfeld – order of the parts</h3>
+<table>
+<tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td>subject<br><small>(if not in pos. 1)</small></td><td>pronouns<br><small>Nom. – Akk. – Dat.</small></td><td>dative object<br><small>(noun)</small></td><td>time<br><small>wann?</small></td><td>reason / manner<br><small>warum? wie?</small></td><td>accusative object<br><small>(noun)</small></td><td>place, direction,<br>prepositional object</td></tr>
+</table>
+<p class="formula">Gestern hat <u>er</u> <u>es</u> <u>seiner Schwester</u> <u>nach dem Essen</u> <u>ganz ruhig</u> erklärt.</p>
+<p class="formula">Ich habe <u>meinem Bruder</u> <u>gestern</u> <u>wegen seines Geburtstags</u> <u>ein Buch</u> <u>in die Hand</u> gedrückt.</p>
+<div class="tip">This is a tendency, not a law. The general principle: <b>known and short</b> information first, <b>new and important</b> information towards the end – just before the right bracket. <b>nicht</b> stands before the part it negates, for whole-sentence negation as late as possible but before the right bracket and before place/direction.</div>
+
+<h3>The Vorfeld – what you put first</h3>
+<table>
+<tr><th>Vorfeld</th><th>Effect</th><th>Example</th></tr>
+<tr><td>subject</td><td>neutral</td><td><b>Ich</b> habe heute keine Zeit.</td></tr>
+<tr><td>time / place</td><td>sets the scene, links to the context</td><td><b>Heute</b> habe ich keine Zeit.</td></tr>
+<tr><td>object</td><td>stress, contrast</td><td><b>Den Film</b> habe ich schon gesehen.</td></tr>
+<tr><td>adverb (deshalb, trotzdem …)</td><td>logical connection</td><td><b>Deshalb</b> habe ich keine Zeit.</td></tr>
+<tr><td>subordinate clause</td><td>background first</td><td><b>Weil ich arbeiten muss,</b> habe ich keine Zeit.</td></tr>
+</table>
+
+<h3>Combining clauses</h3>
+<table>
+<tr><th>Type</th><th>Connector</th><th>Order after it</th><th>Example</th></tr>
+<tr><td>two main clauses</td><td>und, aber, oder, denn, sondern</td><td>normal (position 0)</td><td>Ich koche, <b>und</b> du deckst den Tisch.</td></tr>
+<tr><td>main clause + adverb</td><td>deshalb, trotzdem, dann …</td><td>adverb – verb – subject</td><td>Ich bin müde, <b>deshalb gehe ich</b> ins Bett.</td></tr>
+<tr><td>main + subordinate clause</td><td>weil, dass, wenn, obwohl …</td><td>verb at the end</td><td>Ich gehe ins Bett, <b>weil</b> ich müde <b>bin</b>.</td></tr>
+<tr><td>subordinate clause first</td><td>weil, wenn …</td><td>verb – comma – verb</td><td>Weil ich müde <b>bin</b>, <b>gehe</b> ich ins Bett.</td></tr>
+<tr><td>relative clause</td><td>der, die, das …</td><td>right after the noun, verb at the end</td><td>Der Film, <b>den</b> ich gesehen <b>habe</b>, war gut.</td></tr>
+<tr><td>infinitive clause</td><td>zu, um … zu</td><td>zu + infinitive at the end</td><td>Ich versuche, jeden Tag <b>zu lesen</b>.</td></tr>
+</table>
+`,
+  examples: [
+    ["Morgen <b>muss</b> ich früh <b>aufstehen</b>.", "Tomorrow I have to get up early.", "bracket: muss … aufstehen"],
+    ["Ich <b>habe</b> es meiner Schwester gestern <b>gegeben</b>.", "I gave it to my sister yesterday.", "pronoun before the noun"],
+    ["Gestern <b>habe</b> ich meiner Schwester das Buch <b>gegeben</b>.", "Yesterday I gave my sister the book.", "dative noun before accusative noun"],
+    ["Den Film <b>habe</b> ich leider noch nicht <b>gesehen</b>.", "Unfortunately I haven't seen the film yet.", "object in the Vorfeld = stress"],
+    ["Ich fahre morgen wegen der Konferenz mit dem Zug nach Wien.", "Tomorrow I'm going to Vienna by train because of the conference.", "time – reason – manner – place"],
+    ["Weil es regnet, <b>bleiben</b> wir heute zu Hause.", "Because it's raining, we're staying at home today.", "subordinate clause in the Vorfeld"],
+    ["Ich weiß nicht, ob er heute <b>kommen kann</b>.", "I don't know if he can come today.", "all verbs at the end"],
+    ["Das Fenster <b>muss</b> sofort <b>repariert werden</b>.", "The window must be repaired immediately."],
+    ["Ich habe ihm versprochen, ihn morgen <b>anzurufen</b>.", "I promised him to call him tomorrow.", "infinitive clause in the Nachfeld"],
+    ["Die Frau, die neben mir <b>wohnt</b>, ist Ärztin.", "The woman who lives next to me is a doctor."],
+    ["<b>Hast</b> du ihr die Nachricht schon <b>geschickt</b>?", "Have you already sent her the message?", "yes/no question: Vorfeld empty"],
+    ["Ich bin müde, aber ich <b>muss</b> noch die E-Mails <b>beantworten</b>.", "I'm tired, but I still have to answer the e-mails."]
+  ],
+  easy: [
+    { q: "In a main clause the conjugated verb is in position …", o: ["2", "1", "the end", "3"] },
+    { q: "In a subordinate clause (weil, dass …) the conjugated verb is …", o: ["at the end", "in position 2", "in position 1", "after the subject"] },
+    { q: "Which sentence is correct?", o: ["Heute habe ich keine Zeit.", "Heute ich habe keine Zeit.", "Heute keine Zeit ich habe.", "Ich heute habe keine Zeit."] },
+    { q: "Which sentence is correct?", o: ["Ich habe gestern Pizza gegessen.", "Ich habe gegessen gestern Pizza.", "Ich gestern habe Pizza gegessen.", "Ich habe gestern gegessen Pizza."] },
+    { q: "Which sentence puts the infinitive in the right place?", o: ["Ich muss heute arbeiten.", "Ich muss arbeiten heute.", "Arbeiten ich muss heute.", "Ich arbeiten muss heute."] },
+    { q: "What can NOT stand alone in position 1 (Vorfeld)?", o: ["und", "gestern", "den Film", "deshalb"], e: "und, aber, oder, denn, sondern are position 0." },
+    { order: "Morgen fahre ich nach Berlin.", en: "Tomorrow I'm going to Berlin.", alt: ["Ich fahre morgen nach Berlin."] },
+    { order: "Ich kann heute nicht kommen.", en: "I can't come today.", alt: ["Heute kann ich nicht kommen."] }
+  ],
+  medium: [
+    { q: "Where does the pronoun „es“ go?", o: ["Ich gebe es meinem Bruder.", "Ich gebe meinem Bruder es.", "Ich es gebe meinem Bruder.", "Es ich gebe meinem Bruder."], e: "Pronouns come before nouns in the Mittelfeld." },
+    { q: "Which order is best? (time – manner – place)", o: ["Ich fahre morgen mit dem Bus zur Arbeit.", "Ich fahre zur Arbeit mit dem Bus morgen.", "Ich fahre mit dem Bus zur Arbeit morgen.", "Ich fahre zur Arbeit morgen mit dem Bus."] },
+    { q: "…, weil ich morgen früh ___ ___. (aufstehen / müssen)", a: ["aufstehen", "muss"] },
+    { q: "…, dass das Auto repariert ___ ___. (werden / müssen)", a: ["werden", "muss"] },
+    { q: "Wenn ich Zeit habe, ___ ich dich. (besuchen)", a: ["besuche"], e: "Subordinate clause first → main clause starts with its verb." },
+    { q: "Den Brief ___ ich gestern ___. (schreiben – Perfekt)", a: ["habe", "geschrieben"] },
+    { order: "Ich habe meiner Mutter gestern Blumen geschenkt.", en: "I gave my mother flowers yesterday.", alt: ["Ich habe gestern meiner Mutter Blumen geschenkt.", "Gestern habe ich meiner Mutter Blumen geschenkt."] },
+    { order: "Weil der Zug Verspätung hatte, kam ich zu spät.", en: "Because the train was delayed, I was late.", alt: ["Ich kam zu spät, weil der Zug Verspätung hatte."] },
+    { order: "Hast du ihm die Nachricht schon geschickt?", en: "Have you already sent him the message?" }
+  ],
+  hard: [
+    { q: "…, weil er gestern nicht ___ ___ ___. (kommen / können – Perfekt)", a: ["hat", "kommen", "können"], e: "Perfekt of a modal in a subordinate clause: hat + infinitive + modal infinitive." },
+    { q: "Which subordinate clause has the correct word order?", o: ["Er sagt, dass er es mir morgen gibt.", "Er sagt, dass er mir es morgen gibt.", "Er sagt, dass er morgen gibt es mir.", "Er sagt, dass es er mir morgen gibt."] },
+    { q: "„I haven't seen the film.“ – where does nicht go?", o: ["Ich habe den Film nicht gesehen.", "Ich habe nicht gesehen den Film.", "Ich nicht habe den Film gesehen.", "Ich habe den Film gesehen nicht."] },
+    { q: "Which sentence has the infinitive clause in the Nachfeld?", o: ["Ich habe vergessen, die Tür abzuschließen.", "Ich habe, die Tür abzuschließen, vergessen.", "Die Tür abzuschließen vergessen ich habe.", "Ich vergessen habe, die Tür abzuschließen."] },
+    { q: "Das Gebäude ___ nächstes Jahr renoviert ___. (passive + müssen)", a: ["muss", "werden"] },
+    { order: "Gestern hat sie es ihrem Chef nach der Besprechung erklärt.", en: "Yesterday she explained it to her boss after the meeting.", alt: ["Sie hat es ihrem Chef gestern nach der Besprechung erklärt.", "Sie hat es gestern ihrem Chef nach der Besprechung erklärt.", "Gestern nach der Besprechung hat sie es ihrem Chef erklärt.", "Nach der Besprechung hat sie es ihrem Chef gestern erklärt."] },
+    { order: "Obwohl es stark regnete, sind wir spazieren gegangen.", en: "Although it was raining heavily, we went for a walk.", alt: ["Wir sind spazieren gegangen, obwohl es stark regnete."] },
+    { order: "Ich weiß nicht, ob ich morgen arbeiten muss.", en: "I don't know whether I have to work tomorrow.", alt: ["Ob ich morgen arbeiten muss, weiß ich nicht."] },
+    { order: "Die Kollegin, mit der ich gestern gesprochen habe, kommt aus Wien.", en: "The colleague I talked to yesterday comes from Vienna." },
+    { order: "Wegen des Streiks konnten wir gestern nicht nach Hause fahren.", en: "Because of the strike we couldn't go home yesterday.", alt: ["Wir konnten gestern wegen des Streiks nicht nach Hause fahren.", "Wir konnten wegen des Streiks gestern nicht nach Hause fahren.", "Gestern konnten wir wegen des Streiks nicht nach Hause fahren."] }
+  ],
+  game: {
+    type: "builder", title: "Sentence architect",
+    instr: "Build the sentences: find the verb bracket first, then fill the middle.",
+    sentences: [
+      { de: "Am Wochenende will ich meine Großeltern besuchen.", en: "At the weekend I want to visit my grandparents.", alt: ["Ich will am Wochenende meine Großeltern besuchen."] },
+      { de: "Er hat mir gestern sein neues Auto gezeigt.", en: "He showed me his new car yesterday.", alt: ["Gestern hat er mir sein neues Auto gezeigt."] },
+      { de: "Ich glaube, dass sie morgen nicht kommen kann.", en: "I think she can't come tomorrow." },
+      { de: "Wenn das Wetter schön ist, gehen wir an den See.", en: "If the weather is nice, we'll go to the lake.", alt: ["Wir gehen an den See, wenn das Wetter schön ist."] },
+      { de: "Der Brief muss heute noch abgeschickt werden.", en: "The letter must be sent off today.", alt: ["Heute muss der Brief noch abgeschickt werden."] },
+      { de: "Kannst du mir bitte das Salz geben?", en: "Can you please pass me the salt?" },
+      { de: "Ich habe keine Lust, heute zu kochen.", en: "I don't feel like cooking today." },
+      { de: "Das ist der Film, den ich dir empfohlen habe.", en: "That's the film I recommended to you." }
+    ]
+  }
+},
+
+/* ================================================================ */
+{
   id: "adjectives", level: "B1", icon: "🎨",
   title: "Adjective Endings",
   summary: "der große Mann, ein großer Mann, großer Hunger: three tables, one simple logic.",

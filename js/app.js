@@ -272,9 +272,24 @@
     return nt ? linkBtn(`Next topic: ${nt.icon} ${esc(nt.title)} →`, `#/topic/${nt.id}`, 'primary') : linkBtn('🏆 Challenges →', '#/challenges', 'primary');
   }
 
+  /* "Understand it first": plain-language explanation from js/data/explain_*.js
+     { idea, when: [[heading, text, example]], lists: [{ title, items, note }], how: [steps], mistakes: [[wrong, right, why]] } */
+  function explainHTML(X) {
+    const ex = e => e ? `<div class="ex">${e}</div>` : '';
+    return `<section class="explain">
+      <h2>🧭 Understand it first</h2>
+      ${X.idea ? `<div class="x-idea">${X.idea}</div>` : ''}
+      ${X.when ? `<h3>📌 ${X.whenTitle || 'When do you need it?'}</h3><ol class="x-when">${X.when.map(w => `<li><b>${w[0]}</b><div>${w[1] || ''}</div>${ex(w[2])}</li>`).join('')}</ol>` : ''}
+      ${(X.lists || []).map(L => `<h3>📚 ${L.title}</h3>${L.note ? `<p class="muted">${L.note}</p>` : ''}<div class="x-list">${L.items.map(i => `<span>${i}</span>`).join('')}</div>`).join('')}
+      ${X.how ? `<h3>🛠️ ${X.howTitle || 'How to build it – step by step'}</h3><ol class="x-how">${X.how.map(s => `<li>${s}</li>`).join('')}</ol>` : ''}
+      ${X.mistakes ? `<h3>⚠️ Typical mistakes</h3><div class="x-mist">${X.mistakes.map(m => `<div class="x-m"><div class="x-wrong">✘ ${m[0]}</div><div class="x-right">✔ ${m[1]}</div><div class="x-why">${m[2] || ''}</div></div>`).join('')}</div>` : ''}
+    </section>`;
+  }
+
   function renderLearn(t, box) {
     const ex = t.examples || [];
-    box.innerHTML = `<div class="rules">${t.rules}</div>
+    const X = (window.EXPLAIN || {})[t.id];
+    box.innerHTML = `${X ? explainHTML(X) + '<h2 class="ref-head">📋 Tables and details</h2>' : ''}<div class="rules">${t.rules}</div>
       ${ex.length ? `<div class="examples"><h3>🗣️ Examples <button class="btn ghost small-btn" id="playAll">▶ Listen to all</button>
         <label class="toggle small"><input type="checkbox" id="hideEn"> hide English (test yourself)</label></h3>
         <ul class="ex-list">${ex.map((x, i) => `<li data-i="${i}"><button class="speak">🔊</button><div><div class="ex-de">${x[0]}</div><div class="ex-en">${esc(x[1])}</div>${x[2] ? `<div class="ex-note">💡 ${x[2]}</div>` : ''}</div></li>`).join('')}</ul></div>` : ''}`;
@@ -298,6 +313,10 @@
     DL.onLeave(() => player && player.stop());
     const he = $('#hideEn', box);
     if (he) he.onchange = () => box.classList.toggle('hide-en', he.checked);
+    $$('.explain .ex', box).forEach(x => {
+      x.title = 'Click to listen';
+      x.addEventListener('click', () => DL.speak(x.textContent.replace(/[✔✘→|]/g, ' ')));
+    });
     $$('.rules td', box).forEach(td => {
       td.title = 'Click to listen';
       td.addEventListener('click', () => DL.speak(td.textContent.replace(/[*→/|]/g, ' ')));

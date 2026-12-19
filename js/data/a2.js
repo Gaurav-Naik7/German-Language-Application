@@ -6,6 +6,110 @@ window.TOPICS = window.TOPICS || [];
 window.TOPICS.push(
 /* ================================================================ */
 {
+  id: "faelle", level: "A2", icon: "🧭",
+  title: "Which Case? Nominativ, Akkusativ, Dativ, Genitiv",
+  summary: "The complete guide: how to decide the case of every noun – subject, preposition, verb or possession.",
+  rules: `
+<h3>The four cases at a glance</h3>
+<table>
+<tr><th>Case</th><th>Question</th><th>Main job</th><th>Example</th></tr>
+<tr><td><b>Nominativ</b></td><td>Wer? Was?</td><td>subject; after sein / werden / bleiben</td><td><b>Der Lehrer</b> erklärt. · Das ist <b>der Lehrer</b>.</td></tr>
+<tr><td><b>Akkusativ</b></td><td>Wen? Was?</td><td>direct object; after durch, für, gegen, ohne, um; Wohin?</td><td>Ich frage <b>den Lehrer</b>.</td></tr>
+<tr class="hl"><td><b>Dativ</b></td><td>Wem?</td><td>indirect object (receiver); dative verbs; after aus, bei, mit, nach, seit, von, zu; Wo?</td><td>Ich helfe <b>dem Lehrer</b>.</td></tr>
+<tr><td><b>Genitiv</b></td><td>Wessen?</td><td>owner / relation between nouns; after wegen, trotz, während …</td><td>das Buch <b>des Lehrers</b></td></tr>
+</table>
+<h3>All article forms</h3>
+<table>
+<tr><th></th><th>Masculine</th><th>Feminine</th><th>Neuter</th><th>Plural</th></tr>
+<tr><td>Nom.</td><td>der / ein</td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr>
+<tr><td>Akk.</td><td><b>den / einen</b></td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr>
+<tr><td>Dat.</td><td><b>dem / einem</b></td><td><b>der / einer</b></td><td><b>dem / einem</b></td><td><b>den / – + n</b></td></tr>
+<tr><td>Gen.</td><td><b>des / eines + (e)s</b></td><td><b>der / einer</b></td><td><b>des / eines + (e)s</b></td><td><b>der / –</b></td></tr>
+</table>
+<p class="small">kein and the possessives (mein, dein …) have the same endings as ein; in the plural: keine / keinen / keiner.</p>
+<h3>Personal pronouns in all cases</h3>
+<table>
+<tr><th>Nom.</th><td>ich</td><td>du</td><td>er</td><td>sie</td><td>es</td><td>wir</td><td>ihr</td><td>sie / Sie</td></tr>
+<tr><th>Akk.</th><td>mich</td><td>dich</td><td>ihn</td><td>sie</td><td>es</td><td>uns</td><td>euch</td><td>sie / Sie</td></tr>
+<tr class="hl"><th>Dat.</th><td>mir</td><td>dir</td><td>ihm</td><td>ihr</td><td>ihm</td><td>uns</td><td>euch</td><td>ihnen / Ihnen</td></tr>
+</table>
+<h3>The decision path – check in this order</h3>
+<table>
+<tr><th>Step</th><th>Question</th><th>If yes …</th></tr>
+<tr><td>1</td><td>Is the noun the <b>subject</b> (who does it?) or after <b>sein / werden / bleiben</b>?</td><td><b>Nominativ</b></td></tr>
+<tr><td>2</td><td>Is there a <b>preposition</b> before it?</td><td>The preposition decides (Akk. / Dat. / two-way / Gen.)</td></tr>
+<tr><td>3</td><td>Does the <b>verb</b> take only a dative (helfen, danken, gefallen …)?</td><td><b>Dativ</b></td></tr>
+<tr><td>4</td><td>Is it the <b>person who receives</b> with geben, zeigen, schenken …?</td><td><b>Dativ</b> (the thing: Akkusativ)</td></tr>
+<tr><td>5</td><td>Is it another <b>object</b> of the verb?</td><td><b>Akkusativ</b></td></tr>
+<tr><td>6</td><td>Does it answer <b>whose?</b> after another noun?</td><td><b>Genitiv</b></td></tr>
+</table>
+<h3>One sentence – four cases</h3>
+<p class="formula"><b>Der Vater</b> (Nom.) gibt <b>dem Sohn</b> (Dat.) <b>den Schlüssel</b> (Akk.) <b>des Autos</b> (Gen.).</p>
+<div class="tip">Because the article shows the case, German word order is flexible: <i><b>Den</b> Schlüssel gibt <b>der</b> Vater <b>dem</b> Sohn.</i> still means the father gives the key to the son. Always read the article, not just the position!</div>
+`,
+  examples: [
+    ["<b>Der</b> Hund (Nom.) sieht <b>den</b> Ball (Akk.).", "The dog sees the ball."],
+    ["<b>Den</b> Ball (Akk.) sieht <b>der</b> Hund (Nom.).", "The dog sees the ball.", "same meaning – the article shows the role"],
+    ["Ich (Nom.) gebe <b>meiner</b> Schwester (Dat.) <b>ein</b> Buch (Akk.).", "I give my sister a book."],
+    ["Er hilft <b>seinem</b> Vater (Dat.) im Garten.", "He helps his father in the garden.", "helfen → dative"],
+    ["Das ist <b>ein</b> guter Freund (Nom.).", "That is a good friend.", "sein → nominative on both sides"],
+    ["Wir fahren <b>mit dem</b> Auto (Dat.) <b>durch den</b> Wald (Akk.).", "We drive through the forest by car.", "mit → Dat., durch → Akk."],
+    ["Ich gehe <b>in den</b> Garten (Akk.). – Ich bin <b>im</b> Garten (Dat.).", "I go into the garden. – I am in the garden.", "Wohin? / Wo?"],
+    ["Das ist das Auto <b>meines</b> Bruders (Gen.).", "That is my brother's car.", "Wessen?"],
+    ["<b>Mir</b> (Dat.) ist kalt.", "I'm cold.", "feeling → dative"],
+    ["Ich arbeite <b>jeden</b> Tag (Akk.).", "I work every day.", "time without preposition → accusative"],
+    ["<b>Wegen des</b> Regens (Gen.) bleiben wir zu Hause.", "Because of the rain we're staying at home."],
+    ["Der Pullover gefällt <b>meiner</b> Mutter (Dat.) nicht.", "My mother doesn't like the sweater.", "gefallen → dative person"]
+  ],
+  easy: [
+    { q: "Which case is the subject?", o: ["Nominativ", "Akkusativ", "Dativ", "Genitiv"] },
+    { q: "Which question word asks for the dative?", o: ["Wem?", "Wen?", "Wer?", "Wessen?"] },
+    { q: "Ich sehe ___ Mann. (der)", o: ["den", "der", "dem", "des"] },
+    { q: "Ich helfe ___ Mann. (der)", o: ["dem", "den", "der", "des"] },
+    { q: "Ich fahre mit ___ Bus. (der)", o: ["dem", "den", "der", "die"] },
+    { q: "Das Geschenk ist für ___ Mutter. (die)", o: ["die", "der", "dem", "den"] },
+    { q: "Das ist ___ Lehrer. (der)", o: ["der", "den", "dem", "des"], e: "sein → nominative." },
+    { q: "Kannst du ___ helfen? (ich)", a: ["mir"] },
+    { q: "Ich liebe ___. (du)", a: ["dich"] },
+    { q: "Das Auto ___ Vaters ist neu. (mein – Genitiv)", a: ["meines"] }
+  ],
+  medium: [
+    { q: "Ich gebe ___ Kind ___ Apfel. (das / ein)", a: ["dem", "einen"], e: "Receiver → dative; thing → accusative." },
+    { q: "Wir gehen durch ___ Park und sitzen dann in ___ Café. (der / das)", a: ["den", "dem"] },
+    { q: "Er wohnt bei ___ Eltern. (sein)", a: ["seinen"], e: "bei + dative plural → seinen (Eltern already ends in -n)." },
+    { q: "Ich stelle die Vase auf ___ Tisch. (der)", a: ["den"], e: "Wohin? → accusative." },
+    { q: "Die Vase steht auf ___ Tisch. (der)", a: ["dem"], e: "Wo? → dative." },
+    { q: "Der Film gefällt ___ nicht. (wir)", a: ["uns"] },
+    { q: "Ohne ___ Hilfe schaffe ich das nicht. (dein)", a: ["deine"] },
+    { q: "Er wird ___ guter Arzt. (ein)", a: ["ein"], e: "werden → nominative: ein guter Arzt." },
+    { q: "Which word is in the DATIVE? „Ich schenke meiner Oma einen Schal.“", o: ["meiner Oma", "Ich", "einen Schal", "schenke"] },
+    { order: "Ich zeige meinem Freund die Stadt.", en: "I'm showing my friend the city." }
+  ],
+  hard: [
+    { q: "___ Hund beißt ___ Briefträger. (the dog bites the postman: der / der)", a: ["Der", "den"] },
+    { q: "___ Briefträger beißt ___ Hund. (the dog bites the postman – object first: der / der)", a: ["Den", "der"], e: "The article shows the roles, even when the object comes first." },
+    { q: "Ich danke ___ für ___ Einladung. (Sie / die)", a: ["Ihnen", "die"] },
+    { q: "Während ___ Unterrichts ist das Handy aus. (der)", a: ["des"] },
+    { q: "Nach ___ Arbeit fahre ich zu ___ Freundin. (die / mein)", a: ["der", "meiner"] },
+    { q: "Das Kleid steht ___ Schwester sehr gut. (mein)", a: ["meiner"], e: "stehen (= to suit) takes the dative: die Schwester → meiner Schwester." },
+    { q: "Seit ___ Woche lernt er mit ___ Kindern. (ein / sein)", a: ["einer", "seinen"] },
+    { q: "Which sentence is correct?", o: ["Ich habe meinem Bruder einen Brief geschrieben.", "Ich habe meinen Bruder einen Brief geschrieben.", "Ich habe meinem Bruder ein Brief geschrieben.", "Ich habe mein Bruder einem Brief geschrieben."] },
+    { q: "Es gibt hier ___ gut___ Bäckerei und ___ Supermarkt. (eine / ein)", a: ["eine", "e", "einen"], e: "es gibt + accusative: eine gute Bäckerei, einen Supermarkt." },
+    { order: "Gestern hat der Lehrer den Schülern die Ergebnisse gezeigt.", en: "Yesterday the teacher showed the pupils the results." }
+  ],
+  game: {
+    type: "sort", title: "Which case?",
+    instr: "Which case is the word in brackets?",
+    buckets: ["Nominativ", "Akkusativ", "Dativ", "Genitiv"],
+    items: [["(Der Mann) arbeitet.", "Nominativ"], ["Ich sehe (den Mann).", "Akkusativ"], ["Ich helfe (dem Mann).", "Dativ"], ["das Auto (des Mannes)", "Genitiv"],
+            ["Das ist (mein Freund).", "Nominativ"], ["für (meinen Freund)", "Akkusativ"], ["mit (meinem Freund)", "Dativ"], ["wegen (des Wetters)", "Genitiv"],
+            ["Ich gehe in (den Park).", "Akkusativ"], ["Ich bin in (dem Park).", "Dativ"], ["(Mir) ist kalt.", "Dativ"], ["(jeden Tag)", "Akkusativ"],
+            ["Das gefällt (ihm).", "Dativ"], ["Er wird (ein guter Arzt).", "Nominativ"], ["die Farbe (der Blumen)", "Genitiv"], ["ohne (dich)", "Akkusativ"]]
+  }
+},
+
+/* ================================================================ */
+{
   id: "dative", level: "A2", icon: "🎁",
   title: "Dative Case (Dativ)",
   summary: "The indirect object: dem, der, den + n – dative verbs, pronouns and the order of two objects.",
