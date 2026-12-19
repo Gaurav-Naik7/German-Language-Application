@@ -1,5 +1,5 @@
 /* =========================================================
-   Mock exam B1 – Modellsatz 2. Original tasks that follow the
+   Mock exam B1 – set 2. Original tasks that follow the
    structure of the Goethe-Zertifikat B1 (Lesen 6/6/7/7/4,
    Hören 10/5/7/8, Schreiben 3 tasks, Sprechen 3 parts).
    Format: see js/exam.js
@@ -7,7 +7,7 @@
 window.EXAMS = window.EXAMS || {};
 window.EXAMS['B1-2'] = {
   level: "B1", set: 2,
-  title: "Übungstest B1 · Modellsatz 2",
+  title: "Übungstest B1 · Satz 2",
   pass: 60,
   intro: "A second complete B1 exam: Lesen (65 min), Hören (~40 min), Schreiben (60 min), Sprechen (~15 min, with a partner). Topics: moving to the country, libraries, canteens, travel, shopping on Sundays, school and media, volunteering.",
   tips: [
@@ -195,7 +195,7 @@ window.EXAMS['B1-2'] = {
     intro: "Three tasks: an informal e-mail (~80 words), an opinion in an online guest book (~80 words), and a short formal message (~40 words).",
     parts: [
       { title: "Aufgabe 1 · E-Mail an eine Freundin (ca. 80 Wörter)", type: "write", words: "80", greeting: true, informal: true,
-        task: "Sie sind vor Kurzem in eine neue Wohnung umgezogen. Ihre Freundin Clara konnte Ihnen beim Umzug nicht helfen, weil sie im Urlaub war. Schreiben Sie Clara eine E-Mail. Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss).",
+        task: "Sie sind vor Kurzem in eine neue Wohnung umgezogen. Ihre Freundin Clara konnte Ihnen beim Umzug nicht helfen, weil sie im Urlaub war. Schreiben Sie Clara eine E-Mail. Schreiben Sie etwas zu allen drei Punkten. Denken Sie an eine passende Begrüßung und einen Gruß am Ende und bringen Sie die drei Punkte in eine sinnvolle Reihenfolge.",
         points: ["Beschreiben Sie: Wie ist die neue Wohnung?", "Begründen Sie: Warum sind Sie umgezogen?", "Machen Sie einen Vorschlag für einen Besuch."],
         model: "Liebe Clara,\nwie war dein Urlaub? Ich hoffe, du hattest schönes Wetter! Ich habe es geschafft: Seit zwei Wochen wohne ich in meiner neuen Wohnung. Sie hat drei Zimmer, eine große Küche und einen Balkon mit Blick auf den Park. Umgezogen bin ich, weil meine alte Wohnung zu klein und zu laut war. Außerdem kann ich jetzt mit dem Fahrrad zur Arbeit fahren. Hast du Lust, mich nächsten Samstag zu besuchen? Dann koche ich für dich und zeige dir mein neues Viertel.\nViele Grüße\nAnna" },
       { title: "Aufgabe 2 · Meinung im Gästebuch (ca. 80 Wörter)", type: "write", words: "80",

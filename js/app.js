@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Lernen – app shell: navigation, router, dashboard,
+   Deutsch Unlocked – app shell: navigation, router, dashboard,
    grammar topics, study guide, settings
    ========================================================= */
 (function () {
@@ -13,7 +13,9 @@
     const pl = DL.playerLevel();
     const today = DL.todayXP(), goal = DL.state.settings.goal;
     const ring = Math.min(100, Math.round(today / goal * 100));
+    const P = DL.state.plan, dl = DL.planDaysLeft();
     $('#overall').innerHTML = `
+      ${P && !P.skipped ? `<a class="hdr-plan" href="#/today" title="Your plan for today">🎯 ${P.level}${dl != null && dl >= 0 ? ` · <b>${dl}</b> d` : ''}</a>` : ''}
       <span class="hdr-streak" title="Daily streak: days in a row with practice">🔥 <b>${DL.currentStreak()}</b></span>
       <span class="hdr-goal" title="Today: ${today} / ${goal} XP"><span class="ring" style="--p:${ring}"><span>${ring >= 100 ? '✓' : ring + '%'}</span></span></span>
       <span class="hdr-lvl" title="${DL.state.xp} XP in total"><b>Lv ${pl.lvl}</b><span class="overall-bar"><span style="width:${Math.round(pl.into / pl.need * 100)}%"></span></span></span>`;
@@ -22,26 +24,34 @@
     const due = DL.dueWords().length;
     const mist = DL.state.mistakes.length;
     const open = DL.state.navOpen || {};
+    const pl = DL.planLevel();
+    const link = (href, r, ico, title, extra) => `<a href="${href}" class="nav-link" data-r="${r}"><span class="nav-ico">${ico}</span><span class="nav-title">${title}</span>${extra || ''}</a>`;
     let html = `
-      <a href="#/" class="nav-link" data-r="home"><span class="nav-ico">🏠</span><span class="nav-title">Start</span></a>
-      <a href="#/daily" class="nav-link" data-r="daily"><span class="nav-ico">⚡</span><span class="nav-title">Daily Mix</span>${DL.state.lastDaily === DL.today() ? '<span class="star">✓</span>' : ''}</a>
-      <a href="#/mistakes" class="nav-link" data-r="mistakes"><span class="nav-ico">📒</span><span class="nav-title">Mistake notebook</span>${mist ? `<span class="count">${mist}</span>` : ''}</a>
+      ${link('#/', 'start', '🧭', 'Overview')}
+      ${link('#/today', 'today', '🗓️', 'Today')}
+      <div class="nav-level">Exam ${pl}</div>
+      ${link('#/prep/' + pl, 'prep', '🎓', 'Exam Center', DL.levelExamScore(pl) == null ? '' : `<span class="nav-sc">${DL.levelExamScore(pl)}%</span>`)}
+      ${link('#/strategy/' + pl, 'strategy', '📋', 'Strategies & phrases')}
+      ${link('#/mistakes', 'mistakes', '📒', 'Mistake notebook', mist ? `<span class="count">${mist}</span>` : '')}
       <div class="nav-level">Learn</div>
-      <a href="#/grammar" class="nav-link" data-r="grammar"><span class="nav-ico">📚</span><span class="nav-title">Grammar</span></a>
-      <a href="#/vocab" class="nav-link" data-r="vocab"><span class="nav-ico">🃏</span><span class="nav-title">Vocabulary</span>${due ? `<span class="count">${due}</span>` : ''}</a>
-      <a href="#/stories" class="nav-link" data-r="stories"><span class="nav-ico">📖</span><span class="nav-title">Stories</span></a>
-      <a href="#/listen" class="nav-link" data-r="listen"><span class="nav-ico">🎧</span><span class="nav-title">Listening</span></a>
-      <a href="#/speak" class="nav-link" data-r="speak"><span class="nav-ico">🎤</span><span class="nav-title">Speaking</span></a>
-      <div class="nav-level">Test yourself</div>
-      <a href="#/challenges" class="nav-link" data-r="challenges"><span class="nav-ico">🏆</span><span class="nav-title">Challenges</span></a>
-      <a href="#/exam" class="nav-link" data-r="exam"><span class="nav-ico">🎓</span><span class="nav-title">Exam prep A1–B2</span></a>
-      <div class="nav-level">Help</div>
-      <a href="#/guide" class="nav-link" data-r="guide"><span class="nav-ico">🗺️</span><span class="nav-title">Study guide</span></a>
-      <a href="#/settings" class="nav-link" data-r="settings"><span class="nav-ico">⚙️</span><span class="nav-title">Settings</span></a>`;
+      ${link('#/grammar', 'grammar', '📚', 'Grammar')}
+      ${link('#/vocab', 'vocab', '🃏', 'Vocabulary', due ? `<span class="count">${due}</span>` : '')}
+      ${link('#/stories', 'stories', '📖', 'Stories')}
+      <div class="nav-level">Practise</div>
+      ${link('#/daily', 'daily', '⚡', 'Daily Mix', DL.state.lastDaily === DL.today() ? '<span class="star">✓</span>' : '')}
+      ${link('#/listen', 'listen', '🎧', 'Listening')}
+      ${link('#/speak', 'speak', '🎤', 'Speaking')}
+      ${link('#/challenges', 'challenges', '🏆', 'Challenges')}
+      <div class="nav-level">More</div>
+      ${link('#/progress', 'progress', '📈', 'Progress')}
+      ${link('#/plan', 'plan', '🎯', 'My goal')}
+      ${link('#/guide', 'guide', '🗺️', 'Study guide')}
+      ${link('#/settings', 'settings', '⚙️', 'Settings')}
+      <div class="nav-level">Grammar topics</div>`;
     DL.LEVELS.forEach(L => {
       const ts = DL.TOPICS.filter(t => t.level === L.id);
       if (!ts.length) return;
-      const isOpen = open[L.id] != null ? open[L.id] : (currentTopic ? currentTopic.level === L.id : L.id === DL.state.settings.level);
+      const isOpen = currentTopic ? currentTopic.level === L.id : !!open[L.id];
       html += `<details class="nav-group" data-l="${L.id}" ${isOpen ? 'open' : ''}><summary class="nav-level">${L.name} <span class="muted">${DL.levelScore(L.id)}%</span></summary>`;
       ts.forEach(t => {
         html += `<a href="#/topic/${t.id}" class="nav-link nav-topic" data-r="${t.id}">
@@ -61,9 +71,15 @@
   }
   function setActiveNav() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
-    const map = { topic: parts[1], story: 'stories', '': 'home' };
+    const map = { topic: parts[1], story: 'stories', '': 'start', exam: 'prep' };
     const key = map[parts[0]] != null ? map[parts[0]] : parts[0];
     $$('#nav .nav-link').forEach(a => a.classList.toggle('active', a.dataset.r === key));
+    const tab = { '': 'home', start: 'home', today: 'today', plan: 'today', progress: 'today', prep: 'exam', exam: 'exam', strategy: 'exam', mistakes: 'exam',
+      grammar: 'learn', topic: 'learn', vocab: 'learn', stories: 'learn', story: 'learn',
+      daily: 'practise', listen: 'practise', speak: 'practise', challenges: 'practise' }[parts[0]];
+    $$('#tabbar a').forEach(a => a.classList.toggle('active', a.dataset.t === tab));
+    const ex = $('#tabbar a[data-t=exam]');
+    if (ex) ex.href = '#/prep/' + DL.planLevel();
   }
   let sideTimer = null;
   DL.onProgress = () => {
@@ -96,25 +112,28 @@
       case 'speak': DL.showSpeaking(lv(p[1])); break;
       case 'challenges': DL.showChallenges(); break;
       case 'exam':
-        if (p[2]) DL.showExamModule(p[1], p[2]);
+        if (p[2]) DL.showExamModule(p[1], p[2], p[3]);
         else if (p[1]) DL.showExamLevel(p[1]);
         else DL.showExamHome();
         break;
+      case 'prep': DL.showExamHome(lv(p[1])); break;
+      case 'strategy': DL.showStrategy(lv(p[1])); break;
+      case 'plan': DL.showPlanEdit(lv(p[1])); break;
+      case 'start': DL.showStart(); break;
+      case 'today': DL.showHome(); break;
+      case 'progress': showDashboard(); break;
       case 'guide': showGuide(); break;
       case 'settings': showSettings(); break;
-      default: showDashboard();
+      default: DL.showStart();
     }
     renderSidebar();
     window.scrollTo(0, 0);
   }
 
-  /* ---------------- dashboard ---------------- */
-  function hashStr(s) { let x = 0; for (const c of s) x = (x * 31 + c.charCodeAt(0)) >>> 0; return x; }
-  function wordOfDay() {
-    const ws = DL.allWords().filter(w => w.level === DL.state.settings.level && w.ex);
-    if (!ws.length) return null;
-    return ws[hashStr(DL.today()) % ws.length];
-  }
+  DL.route = route;
+
+  /* ---------------- progress page (the former dashboard) ---------------- */
+  const wordOfDay = () => DL.wordOfDay(DL.state.settings.level);
   function nextTopic() {
     const lvl = DL.state.settings.level;
     return DL.TOPICS.find(t => t.level === lvl && !DL.isMastered(t.id)) || DL.TOPICS.find(t => !DL.isMastered(t.id)) || DL.TOPICS[0];
@@ -136,9 +155,9 @@
     $('#main').innerHTML = `
     <section class="hero">
       <div class="hero-text">
-        <h1>${greeting()} 👋</h1>
-        <p>Your goal: <select id="lvlSel" class="lvl-sel">${DL.LEVELS.map(L => `<option value="${L.id}" ${L.id === lvl ? 'selected' : ''}>${L.name}</option>`).join('')}</select>
-           · Level <b>${pl.lvl}</b> · ${S.xp} XP</p>
+        <h1>${greeting()} 👋 <span class="h1-sub">Progress &amp; practice</span></h1>
+        <p>Level: <select id="lvlSel" class="lvl-sel">${DL.LEVELS.map(L => `<option value="${L.id}" ${L.id === lvl ? 'selected' : ''}>${L.name}</option>`).join('')}</select>
+           · Player level <b>${pl.lvl}</b> · ${S.xp} XP</p>
         <div class="hero-actions">
           <a class="btn primary big" href="#/daily">${dailyDone ? '⚡ Another Daily Mix' : '⚡ Start today\'s Daily Mix'}</a>
           <a class="btn big hero-2" href="#/topic/${nt.id}">📚 Continue: ${nt.icon} ${esc(nt.title)}</a>
@@ -181,7 +200,7 @@
 
     <h2 class="level-h">${DL.LEVELS.find(L => L.id === lvl).name}: grammar topics <a class="small" href="#/grammar">all levels →</a></h2>
     <section class="topic-grid">${DL.TOPICS.filter(t => t.level === lvl).map(topicCard).join('')}</section>`;
-    $('#lvlSel').onchange = e => { S.settings.level = e.target.value; DL.save(); showDashboard(); renderSidebar(); };
+    $('#lvlSel').onchange = e => { S.settings.level = e.target.value; if (S.plan) S.plan.level = e.target.value; DL.save(); showDashboard(); renderSidebar(); };
     const ws = $('#wodSay');
     if (ws) ws.onclick = () => { DL.speak(DL.bareWord(wod.de)); setTimeout(() => DL.speak(wod.ex, { queue: true }), 50); };
   }
@@ -204,7 +223,7 @@
   function showGrammar(lvl) {
     const levels = lvl ? DL.LEVELS.filter(L => L.id === lvl) : DL.LEVELS;
     let html = DL.pageHead('📚', 'Grammatik · Grammar', 'Every topic has a clear explanation with tables and examples, three difficulty levels of exercises and a game. A topic is <b>mastered ★</b> when every part reaches 80%.', '', 'Grammar') +
-      DL.levelTabs(lvl || 'all', '#/grammar', true);
+      DL.levelTabs(lvl || 'all', '#/grammar', true) + grammarOfDay(lvl || DL.planLevel());
     levels.forEach(L => {
       const ts = DL.TOPICS.filter(t => t.level === L.id);
       if (!ts.length) return;
@@ -212,6 +231,24 @@
         <section class="topic-grid">${ts.map(topicCard).join('')}</section>`;
     });
     $('#main').innerHTML = html;
+    DL.wireSay($('#main'));
+  }
+  /* two small daily cards from the topics' own examples and typical mistakes */
+  function grammarOfDay(lvl) {
+    const ts = DL.TOPICS.filter(t => t.level === lvl);
+    const ex = DL.dayPick(ts.flatMap(t => (t.examples || []).map(e => ({ t, e }))), 'g');
+    const ms = DL.dayPick(ts.flatMap(t => ((window.EXPLAIN || {})[t.id] || {}).mistakes || []).map(m => m), 'm');
+    const mt = ms && ts.find(t => (((window.EXPLAIN || {})[t.id] || {}).mistakes || []).includes(ms));
+    const plain = x => String(x).replace(/<[^>]+>/g, '');
+    return `<div class="today-row">
+      ${ex ? `<div class="card wod"><div class="day-h"><span>✨ Satz des Tages · ${lvl}</span><a href="#/topic/${ex.t.id}">${ex.t.icon} ${esc(ex.t.title)} ›</a></div>
+        <div class="day-de">${ex.e[0]} <button class="speak" data-say="${esc(plain(ex.e[0]))}" title="Listen">🔊</button></div>
+        <div class="day-en">${esc(ex.e[1])}</div>${ex.e[2] ? `<div class="day-note">💡 ${ex.e[2]}</div>` : ''}</div>` : ''}
+      ${ms ? `<div class="card mistake-card"><div class="day-h"><span>⚠️ Typischer Fehler</span>${mt ? `<a href="#/topic/${mt.id}">${mt.icon} ${esc(mt.title)} ›</a>` : ''}</div>
+        <div class="day-de"><span class="mist-wrong">${ms[0]}</span></div>
+        <div class="day-de"><span class="mist-right">✔ ${ms[1]}</span> <button class="speak" data-say="${esc(plain(ms[1]))}" title="Listen">🔊</button></div>
+        <div class="day-note">${ms[2]}</div></div>` : ''}
+    </div>`;
   }
 
   /* ---------------- topic page ---------------- */
@@ -246,7 +283,7 @@
     const s = DL.topicScore(t.id);
     const L = DL.LEVELS.find(x => x.id === t.level);
     box.innerHTML = `
-      <div class="crumbs"><a href="#/">Start</a> › <a href="#/grammar/${t.level}">Grammar ${t.level}</a></div>
+      <div class="crumbs"><a href="#/">Home</a> › <a href="#/grammar/${t.level}">Grammar ${t.level}</a></div>
       <div class="topic-title">
         <span class="topic-ico">${t.icon}</span>
         <div class="topic-title-text"><h1>${esc(t.title)} <span class="lvl-badge" style="--lc:${L.color}">${t.level}</span></h1><p>${esc(t.summary)}</p></div>
@@ -342,9 +379,9 @@
     items.forEach(x => { const k = DL.kindOf(x); kinds[k] = (kinds[k] || 0) + 1; });
     const kindLabel = { mcq: 'multiple choice', fill: 'fill in', order: 'sentence building' };
     DL.runSession(box, shuffle(items), {
-      title: `${D.icon} ${D.de} · ${D.en}`,
+      title: `${D.icon} ${D.de} · ${D.en}`, hints: true,
       intro: `<p>${desc}</p><p class="muted">${items.length} questions: ${Object.entries(kinds).map(([k, n]) => `${n} ${kindLabel[k] || k}`).join(', ')} · ${D.xp} XP per correct answer${best != null ? ` · your best: <b>${best}%</b>` : ''}</p>
-        <p class="muted small">Tip: read the 📘 Learn tab first. Every answer comes with an explanation.</p>`,
+        <p class="muted small">Tip: read the 📘 Learn tab first. Stuck? Use <b>💡 Hint</b> (half XP for that question). After a wrong answer you can open the rule right there.</p>`,
       onFinish(pct, st, res) {
         const info = DL.recordBest('topics', t.id, 'd' + d, pct);
         res.innerHTML = DL.resultHTML(pct, info, `${st.correct} of ${st.total} correct`);
@@ -371,13 +408,12 @@
       <h2>The levels at a glance</h2>
       <p>The levels A1–B2 come from the <i>Common European Framework of Reference for Languages</i> (CEFR). Each level describes what you can <b>do</b> with the language.</p>
       <table class="mini-table guide-table">
-        <tr><th>Level</th><th>You can …</th><th>Typical study time*</th><th>Grammar in this app</th></tr>
-        <tr><td><span class="lvl-badge" style="--lc:#1f9d55">A1</span></td><td>introduce yourself, ask and answer simple questions about people, places and things, understand numbers, prices and times, fill in forms.</td><td>≈ 80–200 hours</td><td>${byLvl('A1')}</td></tr>
-        <tr><td><span class="lvl-badge" style="--lc:#3d68a8">A2</span></td><td>talk about your daily routine, past events, family, work and shopping, write short messages, understand the main point of short, clear announcements.</td><td>≈ 200–350 hours in total</td><td>${byLvl('A2')}</td></tr>
-        <tr><td><span class="lvl-badge" style="--lc:#e08a00">B1</span></td><td>handle most situations while travelling or at work, describe experiences, dreams and plans, give reasons and opinions, understand the main points of clear standard speech.</td><td>≈ 350–650 hours in total</td><td>${byLvl('B1')}</td></tr>
-        <tr><td><span class="lvl-badge" style="--lc:#c92a2a">B2</span></td><td>understand complex texts and discussions, talk fluently and spontaneously with native speakers, write clear, detailed texts and argue for or against a position.</td><td>≈ 600–900 hours in total</td><td>${byLvl('B2')}</td></tr>
+        <tr><th>Level</th><th>You can …</th><th>Grammar in this app</th></tr>
+        <tr><td><span class="lvl-badge" style="--lc:#1f9d55">A1</span></td><td>introduce yourself, ask and answer simple questions about people, places and things, understand numbers, prices and times, fill in forms.</td><td>${byLvl('A1')}</td></tr>
+        <tr><td><span class="lvl-badge" style="--lc:#3d68a8">A2</span></td><td>talk about your daily routine, past events, family, work and shopping, write short messages, understand the main point of short, clear announcements.</td><td>${byLvl('A2')}</td></tr>
+        <tr><td><span class="lvl-badge" style="--lc:#e08a00">B1</span></td><td>handle most situations while travelling or at work, describe experiences, dreams and plans, give reasons and opinions, understand the main points of clear standard speech.</td><td>${byLvl('B1')}</td></tr>
+        <tr><td><span class="lvl-badge" style="--lc:#c92a2a">B2</span></td><td>understand complex texts and discussions, talk fluently and spontaneously with native speakers, write clear, detailed texts and argue for or against a position.</td><td>${byLvl('B2')}</td></tr>
       </table>
-      <p class="muted small">* Rough guide values including self-study; they vary a lot from person to person and depend on your first language.</p>
     </div>
     <div class="card guide">
       <h2>Why the app works the way it does</h2>
@@ -395,19 +431,8 @@
       </table>
     </div>
     <div class="card guide">
-      <h2>A good weekly routine (≈ 30 minutes a day)</h2>
-      <ol class="steps">
-        <li><b>Every day, 5–10 min:</b> ⚡ Daily Mix or 🃏 due flashcards. Keep your 🔥 streak alive. Small and regular beats big and rare.</li>
-        <li><b>3–4 days a week, 15 min:</b> one grammar topic. Read <i>Learn</i>, listen to the examples, then do Leicht → Mittel → Schwer over several days.</li>
-        <li><b>2 days a week, 10–15 min:</b> a 📖 story (read once, then listen once with the text hidden) and a 🎧 dictation.</li>
-        <li><b>2 days a week, 5–10 min:</b> 🎤 shadowing. Speak out loud, even if you feel silly. Your mouth needs training too.</li>
-        <li><b>At the end of a level:</b> 🏆 beat the boss, then do the 🎓 mock exam modules. Repeat weak topics from the 📒 notebook.</li>
-      </ol>
-      <div class="tip">💡 <b>Learn nouns with their article and plural</b> (der Tisch, die Tische), and verbs with their key forms (fahren – fährt – fuhr – ist gefahren). It saves a lot of trouble later.</div>
-    </div>
-    <div class="card guide">
       <h2>Understanding your scores</h2>
-      <p>Each exercise is scored in percent and given a <b>German school grade</b>: Note 1 is the best, 6 the worst. The exams count a module as passed from 60%.</p>
+      <p>Each exercise is scored in percent and given a <b>German school grade</b>: Note 1 is the best, 6 the worst. The mock exams in this app count a module as passed from 60%.</p>
       <div class="grade-scale">${DL.GRADES.map(g => `<div class="gs g${g.n}"><b>${g.n}</b><span>${g.t}</span><small>${g.min}%+</small></div>`).join('')}</div>
       <p>XP: 🟢 5 · 🟡 10 · 🔴 15 per correct answer, plus bonuses for the Daily Mix, stories, challenges and exams.</p>
     </div>`;
@@ -420,7 +445,7 @@
     $('#main').innerHTML = DL.pageHead('⚙️', 'Settings', '', '', 'Settings') + `
     <div class="card settings">
       <label>My target level <select id="sLvl">${DL.LEVELS.map(L => `<option value="${L.id}" ${L.id === S.level ? 'selected' : ''}>${L.name}</option>`).join('')}</select>
-        <small class="muted">Used for the Daily Mix, Word of the Day and suggestions.</small></label>
+        <small class="muted">Used for your plan, the Daily Mix, Word of the Day and suggestions. Purpose and exam date: <a href="#/plan">🎯 Exam goal</a>.</small></label>
       <label>Daily goal <select id="sGoal">${[30, 60, 100, 150, 250].map(v => `<option value="${v}" ${v === S.goal ? 'selected' : ''}>${v} XP ${{ 30: '(casual, ~5 min)', 60: '(regular, ~10 min)', 100: '(serious, ~20 min)', 150: '(intense, ~30 min)', 250: '(insane)' }[v]}</option>`).join('')}</select></label>
       <label>Speech speed <span><input type="range" id="sRate" min="0.5" max="1.2" step="0.05" value="${S.rate}"> <b id="rateV">${S.rate}</b> <button class="btn small-btn" id="sTest">🔊 Test</button></span>
         <small class="muted">${voices.length ? 'German voices: ' + voices.map(v => esc(v.name)).join(', ') : '⚠️ No German voice installed. Windows: Settings → Time & language → Speech → Add voices → Deutsch (Deutschland). Then restart the browser.'}</small></label>
@@ -431,14 +456,14 @@
       <div class="actions"><button class="btn" id="exp">⬇ Export progress</button><label class="btn">⬆ Import progress<input type="file" id="imp" accept=".json" hidden></label>
       <button class="btn ghost danger" id="reset">Reset all progress</button></div>
     </div>`;
-    $('#sLvl').onchange = e => { S.level = e.target.value; DL.save(); renderSidebar(); };
+    $('#sLvl').onchange = e => { S.level = e.target.value; if (DL.state.plan) DL.state.plan.level = e.target.value; DL.save(); renderSidebar(); };
     $('#sGoal').onchange = e => { S.goal = +e.target.value; DL.save(); renderHeader(); };
     $('#sRate').oninput = e => { S.rate = +e.target.value; $('#rateV').textContent = S.rate; DL.save(); };
     $('#sTest').onclick = () => DL.speak('Guten Tag! Ich lerne jeden Tag ein bisschen Deutsch.');
     $('#exp').onclick = () => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(DL.state, null, 1)], { type: 'application/json' }));
-      a.download = 'deutsch-lernen-progress-' + DL.today() + '.json';
+      a.download = 'deutsch-unlocked-progress-' + DL.today() + '.json';
       a.click();
     };
     $('#imp').onchange = e => {
@@ -463,6 +488,7 @@
     if (DL.keyHandler && !(e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'radio' && e.target.type !== 'checkbox')) DL.keyHandler(e);
   });
   $('#menuBtn').onclick = () => document.body.classList.toggle('nav-open');
+  $('#tabMenu').onclick = () => document.body.classList.toggle('nav-open');
   $('#scrim').onclick = () => document.body.classList.remove('nav-open');
   window.addEventListener('hashchange', route);
   route();

@@ -1,5 +1,5 @@
 /* =========================================================
-   Mock exam A1 – Modellsatz 2. Original tasks that follow the
+   Mock exam A1 – set 2. Original tasks that follow the
    structure of the Goethe-Zertifikat A1: Start Deutsch 1
    (Hören 6/4/5 items, Lesen 5/5/5, Schreiben form + message,
    Sprechen 3 parts). Format: see js/exam.js
@@ -7,7 +7,7 @@
 window.EXAMS = window.EXAMS || {};
 window.EXAMS['A1-2'] = {
   level: "A1", set: 2,
-  title: "Übungstest A1 · Modellsatz 2",
+  title: "Übungstest A1 · Satz 2",
   pass: 60,
   intro: "A second complete A1 exam: Hören (~20 min), Lesen (25 min), Schreiben (20 min), Sprechen (~15 min, in a group). Topics: travel, shopping, living, appointments, free time. This time the message in Schreiben Teil 2 is formal (Sie).",
   tips: [
@@ -154,7 +154,7 @@ window.EXAMS['A1-2'] = {
         phrases: ["Wo kaufst du ein?", "Kaufst du gern Kleidung?", "Was schenkst du deiner Mutter zum Geburtstag?", "Gehst du gern auf den Markt?", "Wie viele Zimmer hat deine Wohnung?", "Hast du einen Balkon?", "Kennst du deine Nachbarn?", "Ist deine Miete teuer?"],
         model: "Thema 1: Einkaufen\nWo kaufst du ein? – Ich kaufe meistens im Supermarkt neben meiner Wohnung ein.\nKaufst du gern Kleidung? – Nein, nicht so gern. Ich kaufe Kleidung oft im Internet.\nWas schenkst du deiner Mutter zum Geburtstag? – Ich schenke ihr Blumen und ein Buch.\nGehst du gern auf den Markt? – Ja, am Samstag kaufe ich dort Obst und Gemüse.\nThema 2: Wohnen\nWie viele Zimmer hat deine Wohnung? – Meine Wohnung hat zwei Zimmer, eine Küche und ein Bad.\nHast du einen Balkon? – Ja, aber er ist sehr klein.\nKennst du deine Nachbarn? – Ja, meine Nachbarin ist sehr nett.\nIst deine Miete teuer? – Ja, ich bezahle 700 Euro im Monat." },
       { title: "Teil 3 · Bitten formulieren und darauf reagieren", type: "speak", prep: 1, talk: 2,
-        task: "Sie sehen Bildkarten. Formulieren Sie zu jeder Karte eine Bitte. Ihr Partner / Ihre Partnerin reagiert. Beispiel: <i>Ich habe Durst. Bitte geben Sie mir ein Glas Wasser. – Ja, natürlich. Bitte.</i>",
+        task: "Sie sehen Bildkarten. Formulieren Sie zu jeder Karte eine Bitte. Ihr Partner / Ihre Partnerin reagiert. Zum Beispiel: Karte mit einem Stift → <i>Können Sie mir bitte Ihren Kuli geben? – Ja, gern. Hier, bitte.</i>",
         points: ["📞 Telefon", "🚪 Tür", "📖 Buch", "🎵 Musik", "🍞 Brot", "🚲 Fahrrad"],
         phrases: ["Darf ich bitte kurz Ihr Telefon benutzen?", "Machen Sie bitte die Tür zu.", "Kannst du mir bitte das Buch geben?", "Mach bitte die Musik leiser!", "Ich möchte bitte ein Brot.", "Kann ich bitte dein Fahrrad haben?", "Ja, gern. / Natürlich. / Kein Problem. / Tut mir leid, das geht nicht."],
         model: "Darf ich bitte kurz Ihr Telefon benutzen? – Ja, natürlich. Hier, bitte.\nMachen Sie bitte die Tür zu. Es ist kalt. – Ja, gern.\nKannst du mir bitte das Buch geben? – Hier ist es.\nMach bitte die Musik leiser! Ich lerne. – Oh, Entschuldigung!\nIch möchte bitte ein Brot. – Gern. Das macht 3 Euro 20.\nKann ich morgen dein Fahrrad haben? – Tut mir leid, morgen brauche ich es selbst." }

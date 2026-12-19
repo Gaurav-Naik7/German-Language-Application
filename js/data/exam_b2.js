@@ -5,7 +5,7 @@
 window.EXAMS = window.EXAMS || {};
 window.EXAMS.B2 = {
   level: "B2", set: 1,
-  title: "Übungstest B2 · Modellsatz 1",
+  title: "Übungstest B2 · Satz 1",
   pass: 60,
   intro: "Four modules like the real B2 exam: Lesen (65 min), Hören (~40 min), Schreiben (75 min), Sprechen (~15 min, with a partner). Topics: work and careers, society, science, media, environment, education.",
   tips: [
@@ -213,7 +213,7 @@ window.EXAMS.B2 = {
     intro: "Teil 1 (50 min): an opinion post in a forum, about 150 words. Teil 2 (25 min): a formal message, about 100 words.",
     parts: [
       { title: "Teil 1 · Forumsbeitrag (ca. 150 Wörter)", type: "write", words: "150",
-        task: "Sie schreiben einen Forumsbeitrag zum Thema <b>„Sollten Städte den Autoverkehr in der Innenstadt verbieten?“</b>. Bearbeiten Sie <b>alle vier</b> Punkte. Denken Sie an eine Einleitung und einen Schluss. Bei der Bewertung wird darauf geachtet, wie genau die Inhaltspunkte bearbeitet sind, wie korrekt der Text ist und wie gut die Sätze und Abschnitte miteinander verknüpft sind.",
+        task: "Sie schreiben einen Forumsbeitrag zum Thema <b>„Sollten Städte den Autoverkehr in der Innenstadt verbieten?“</b>. Bearbeiten Sie <b>alle vier</b> Punkte. Beginnen Sie mit einer kurzen Hinführung zum Thema und runden Sie den Beitrag am Ende ab. Wichtig sind: alle Punkte ausführlich behandeln, korrekte Sprache und gut verbundene Sätze und Absätze.",
         points: ["Äußern Sie Ihre Meinung zu autofreien Innenstädten.", "Nennen Sie Gründe, die für ein Verbot sprechen.", "Nennen Sie andere Möglichkeiten, den Verkehr in der Stadt zu reduzieren.", "Beschreiben Sie, welche Folgen ein Verbot für den Einzelhandel haben könnte."],
         model: "Die Frage, ob Innenstädte autofrei werden sollten, wird in vielen Städten heftig diskutiert. Meiner Ansicht nach wäre ein Verbot ein großer Gewinn für die Lebensqualität.\nFür ein Verbot spricht vor allem, dass Lärm und Abgase deutlich zurückgehen würden. Darüber hinaus entstünde Platz für Grünflächen, Spielplätze und Cafés, wo heute Autos parken.\nAllerdings darf man die Sorgen des Einzelhandels nicht ignorieren. Wenn Kunden aus dem Umland nicht mehr bequem in die Stadt kommen, könnten kleine Geschäfte Umsatz verlieren. Daher müssten gute Alternativen geschaffen werden.\nStatt eines sofortigen Verbots könnte man den Verkehr auch schrittweise reduzieren, etwa durch günstigere Tickets für Busse und Bahnen, sichere Radwege und Park-and-Ride-Plätze am Stadtrand.\nZusammenfassend bin ich überzeugt, dass autofreie Innenstädte die Zukunft sind – vorausgesetzt, die Städte investieren gleichzeitig in einen attraktiven öffentlichen Nahverkehr." },
       { title: "Teil 2 · Formelle Nachricht (ca. 100 Wörter)", type: "write", words: "100", greeting: true, formal: true,

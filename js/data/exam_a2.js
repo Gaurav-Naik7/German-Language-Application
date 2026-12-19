@@ -5,7 +5,7 @@
 window.EXAMS = window.EXAMS || {};
 window.EXAMS.A2 = {
   level: "A2", set: 1,
-  title: "Übungstest A2 · Modellsatz 1",
+  title: "Übungstest A2 · Satz 1",
   pass: 60,
   intro: "Four modules like the real A2 exam: Lesen (30 min), Hören (~30 min), Schreiben (30 min), Sprechen (~15 min, with a partner). Topics: work, free time, health, travel, living, media.",
   tips: [

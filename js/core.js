@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Lernen – core: state, helpers, speech, grading, XP
+   Deutsch Unlocked – core: state, helpers, speech, grading, XP
    Plain JavaScript, no build step. Everything is shared
    through the global object window.DL.
    ========================================================= */
@@ -95,7 +95,7 @@
   function freshState() {
     return {
       topics: {}, stories: {}, exams: {}, boss: {}, listen: {}, speak: {},
-      srs: {}, mistakes: [], xp: 0, days: {}, streak: { n: 0, last: null, best: 0 },
+      srs: {}, mistakes: [], xp: 0, parts: {}, act: {}, plan: null, days: {}, streak: { n: 0, last: null, best: 0 },
       settings: { rate: 0.9, goal: 60, level: 'A1' }
     };
   }
@@ -135,6 +135,7 @@
       prev = o[key];
       if (prev == null || pct > prev) o[key] = pct;
     }
+    DL.state.act[bucket] = DL.today(); // what was practised today (for the daily plan)
     DL.save();
     if (DL.onProgress) DL.onProgress();
     return { best: prev == null || pct > prev, prev };

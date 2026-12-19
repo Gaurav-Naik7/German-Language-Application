@@ -1,12 +1,12 @@
 /* =========================================================
-   Mock exam A2 – Modellsatz 2. Original tasks that follow the
+   Mock exam A2 – set 2. Original tasks that follow the
    structure of the Goethe-Zertifikat A2 (Lesen 4×5, Hören 4×5,
    Schreiben SMS + e-mail, Sprechen 3 parts). Format: see js/exam.js
    ========================================================= */
 window.EXAMS = window.EXAMS || {};
 window.EXAMS['A2-2'] = {
   level: "A2", set: 2,
-  title: "Übungstest A2 · Modellsatz 2",
+  title: "Übungstest A2 · Satz 2",
   pass: 60,
   intro: "A second complete A2 exam: Lesen (30 min), Hören (~30 min), Schreiben (30 min), Sprechen (~15 min, with a partner). Topics: village life, city hall, training and work, hobbies, parties, health.",
   tips: [

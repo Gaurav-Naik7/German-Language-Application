@@ -5,7 +5,7 @@
 window.EXAMS = window.EXAMS || {};
 window.EXAMS.A1 = {
   level: "A1", set: 1,
-  title: "Übungstest A1 · Modellsatz 1",
+  title: "Übungstest A1 · Satz 1",
   pass: 60,
   intro: "Four modules like the real A1 exam: Hören (~20 min), Lesen (25 min), Schreiben (20 min), Sprechen (~15 min, in a group). Topics: everyday life, family, shopping, time, travel, housing.",
   tips: [
@@ -146,7 +146,7 @@ window.EXAMS.A1 = {
         examiner: [{ who: "F", t: "Wie heißen Sie? Bitte buchstabieren Sie Ihren Namen." }, { who: "F", t: "Und wie ist Ihre Telefonnummer?" }],
         model: "Ich heiße Carlos Silva. Ich bin 31 Jahre alt. Ich komme aus Portugal und wohne jetzt in Frankfurt. Ich spreche Portugiesisch, Englisch und ein bisschen Deutsch. Ich bin Ingenieur von Beruf. Mein Hobby ist Fußball. S-I-L-V-A. Meine Telefonnummer ist 0176 23 45 89." },
       { title: "Teil 2 · Um Informationen bitten und Informationen geben", type: "speak", prep: 1, talk: 2,
-        task: "Es gibt <b>zwei Themen</b>. Zu jedem Thema ziehen Sie eine Karte mit einem Wort. Stellen Sie mit dem Wort eine Frage an Ihren Partner / Ihre Partnerin. Er / Sie antwortet. Dann fragt er / sie Sie. Beispiel: <i>Essen Sie gern Brot? – Ja, ich esse sehr gern Brot.</i><br><b>Thema 1: Essen und Trinken</b> · <b>Thema 2: Wochenende</b>",
+        task: "Es gibt <b>zwei Themen</b>. Zu jedem Thema ziehen Sie eine Karte mit einem Wort. Stellen Sie mit dem Wort eine Frage an Ihren Partner / Ihre Partnerin. Er / Sie antwortet. Dann fragt er / sie Sie. Zum Beispiel: Karte „Obst“ → <i>Welches Obst kaufen Sie oft? – Ich kaufe oft Äpfel und Bananen.</i><br><b>Thema 1: Essen und Trinken</b> · <b>Thema 2: Wochenende</b>",
         points: ["Thema 1: Frühstück", "Thema 1: Lieblingsessen", "Thema 1: Obst", "Thema 1: Getränke", "Thema 2: Kino", "Thema 2: Sport", "Thema 2: Freunde", "Thema 2: Sonntag"],
         phrases: ["Was isst du zum Frühstück?", "Was ist dein Lieblingsessen?", "Welches Obst isst du gern?", "Was trinkst du gern?", "Gehst du am Wochenende ins Kino?", "Machst du am Wochenende Sport?", "Triffst du am Wochenende Freunde?", "Was machst du am Sonntag?"],
         model: "Thema 1: Essen und Trinken\nWas isst du zum Frühstück? – Ich esse Brot mit Käse und trinke Kaffee.\nWas ist dein Lieblingsessen? – Mein Lieblingsessen ist Pizza.\nWelches Obst isst du gern? – Ich esse gern Äpfel und Bananen.\nWas trinkst du gern? – Ich trinke gern Tee.\nThema 2: Wochenende\nGehst du am Wochenende ins Kino? – Ja, manchmal am Samstagabend.\nMachst du am Wochenende Sport? – Ja, ich spiele am Samstag Fußball.\nTriffst du am Wochenende Freunde? – Ja, wir kochen oft zusammen.\nWas machst du am Sonntag? – Am Sonntag schlafe ich lange und besuche meine Eltern." },

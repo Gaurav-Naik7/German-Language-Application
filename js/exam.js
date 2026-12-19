@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Lernen – exam preparation (A1–B2 mock exams)
+   Deutsch Unlocked – exam preparation (A1–B2 mock exams)
    Data: window.EXAMS[key] = { level, set, title, pass, intro, tips, modules: { lesen, hoeren, schreiben, sprechen } }
      key is the level for the first mock exam ('A1') and level-number for further ones ('A1-2'),
      so old routes (#/exam/A1/lesen) and saved scores keep working.
@@ -37,43 +37,87 @@
   DL.examLevel = key => (DL.EXAMS[key] && DL.EXAMS[key].level) || String(key).split('-')[0];
   DL.examSetNo = key => (DL.EXAMS[key] && DL.EXAMS[key].set) || +(String(key).split('-')[1] || 1);
   DL.examSets = lvl => Object.keys(DL.EXAMS).filter(k => DL.examLevel(k) === lvl).sort((a, b) => DL.examSetNo(a) - DL.examSetNo(b));
-  DL.examLabel = key => `${DL.examLevel(key)} · Modellsatz ${DL.examSetNo(key)}`;
+  DL.examLabel = key => `${DL.examLevel(key)} · Mock exam ${DL.examSetNo(key)}`;
   /* level score for the dashboard: the best mock exam of that level */
   DL.levelExamScore = lvl => {
     const s = DL.examSets(lvl).map(DL.examScore).filter(v => v != null);
     return s.length ? Math.max(...s) : null;
   };
+  /* best result of one module (e.g. Hören) over all mock exams of a level, or null */
+  DL.examModBest = (lvl, modId) => {
+    const s = DL.examSets(lvl).map(k => (DL.state.exams[k] || {})[modId]).filter(v => v != null);
+    return s.length ? Math.max(...s) : null;
+  };
+  /* average of the part-training results of one module, or null */
+  DL.examPartAvg = (lvl, modId) => {
+    const vals = [];
+    DL.examSets(lvl).forEach(k => {
+      const o = DL.state.parts[k] || {};
+      Object.keys(o).forEach(p => { if (p.startsWith(modId + '.')) vals.push(o[p]); });
+    });
+    return vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+  };
+  /* how many "points" a part is: items, form fields or 1 for a writing/speaking task */
+  const partSize = p => (p.items && p.items.length) || (p.fields && p.fields.length) || 1;
+  DL.partMinutes = (mod, pi) => {
+    const total = mod.parts.reduce((a, p) => a + partSize(p), 0);
+    const share = (p => p.type === 'write' || p.type === 'speak' ? 1 / mod.parts.length : partSize(p) / total)(mod.parts[pi]);
+    return Math.max(3, Math.round(mod.time * share));
+  };
+  /* the format of a level, computed from its first mock exam */
+  DL.examFormat = lvl => {
+    const ex = DL.EXAMS[DL.examSets(lvl)[0]];
+    if (!ex) return [];
+    return MODS.filter(m => ex.modules[m.id]).map(m => {
+      const mod = ex.modules[m.id];
+      return { m, parts: mod.parts.length, items: mod.parts.map(partSize).join(' + '), time: mod.time };
+    });
+  };
 
-  /* ---------------- overview ---------------- */
-  DL.showExamHome = () => {
+  /* ---------------- Exam Center: one level at a time ---------------- */
+  DL.showExamHome = lvlArg => {
+    const plan = DL.state.plan;
+    const lvl = lvlArg || (plan && plan.level) || DL.state.settings.level || 'A1';
+    const Lv = DL.LEVELS.find(x => x.id === lvl) || DL.LEVELS[0];
+    const keys = DL.examSets(lvl);
     const main = $('#main');
-    main.innerHTML = DL.pageHead('🎓', 'Prüfungstraining · Exam preparation',
-      'Original mock exams that follow the structure, task types, number of items and timing of the official Goethe-Zertifikat model tests A1–B2. There are two complete mock exams per level. Each has four modules; you pass a module with 60%.', '', 'Exam') +
-      DL.LEVELS.map(Lv => {
-        const keys = DL.examSets(Lv.id);
-        if (!keys.length) return '';
-        return `<h2 class="exam-row-h" style="--lc:${Lv.color}">${Lv.id}</h2><section class="exam-grid">${keys.map(k => {
-          const ex = DL.EXAMS[k];
-          const sc = DL.state.exams[k] || {};
-          return `<a class="exam-card" href="#/exam/${k}" style="--lc:${Lv.color}">
-            <div class="exam-lvl">${Lv.id} <small>· ${DL.examSetNo(k)}</small></div>
-            <div class="tc-title">${esc(ex.title)}</div>
-            <div class="exam-mods">${MODS.map(m => `<span title="${m.en}">${m.icon} ${sc[m.id] == null ? '–' : sc[m.id] + '%'}</span>`).join('')}</div></a>`;
-        }).join('')}</section>`;
-      }).join('') +
-      `<div class="card"><h2>How to use the mock exams</h2>
-      <ol class="steps">
-        <li><b>First learn, then test.</b> Do the grammar topics and vocabulary of a level before its mock exam.</li>
-        <li><b>Practise module by module.</b> Start with untimed practice. Switch on <i>exam conditions</i> (timer, limited replays) when you feel ready.</li>
-        <li><b>Read the solutions.</b> After you submit, every answer is explained, and the Hören transcripts are shown. That is where most of the learning happens.</li>
-        <li><b>Writing and speaking</b> cannot be checked automatically offline. Write or speak, then compare with the model answer and score yourself honestly with the official criteria.</li>
-      </ol>
-      <table class="mini-table"><tr><th>Level</th><th>Lesen</th><th>Hören</th><th>Schreiben</th><th>Sprechen</th></tr>
-        <tr><td>A1</td><td>3 parts · 25 min</td><td>3 parts · ~20 min</td><td>form + short message (~30 words) · 20 min</td><td>introduce yourself, ask & answer, make requests · ~15 min (group)</td></tr>
-        <tr><td>A2</td><td>4 parts · 30 min</td><td>4 parts · ~30 min</td><td>2 messages (20–30 / 30–40 words) · 30 min</td><td>ask & answer, talk about yourself, plan something together · ~15 min</td></tr>
-        <tr><td>B1</td><td>5 parts · 65 min</td><td>4 parts · ~40 min</td><td>2 e-mails + an opinion post (~80 / ~80 / ~40 words) · 60 min</td><td>plan together, presentation, Q&A · ~15 min</td></tr>
-        <tr><td>B2</td><td>5 parts · 65 min</td><td>4 parts · ~40 min</td><td>forum post (~150 words) + formal message (~100 words) · 75 min</td><td>short talk + discussion · ~15 min</td></tr></table>
-      </div>`;
+    const scoreChip = v => v == null ? '<span class="chip">–</span>' : `<span class="chip ${v >= 60 ? 'ok' : 'warn'}">${v}%</span>`;
+    main.innerHTML = DL.pageHead('🎓', 'Exam Center',
+      `Prepares for the Goethe-Zertifikat ${lvl}: original practice material in the same format, timing and scoring.`, '', 'Exam Center') +
+      DL.levelTabs(lvl, '#/prep') +
+      `<div class="ec-layout">
+        <section class="panel">
+          <div class="panel-h"><h2>Full mock exams</h2><span class="muted small">pass mark 60% per module</span></div>
+          ${keys.map(k => {
+            const sc = DL.state.exams[k] || {}, tot = DL.examScore(k);
+            return `<a class="mock-row" href="#/exam/${k}" style="--lc:${Lv.color}">
+              <span class="mock-n">${DL.examSetNo(k)}</span>
+              <span class="mock-t"><b>${esc(DL.examLabel(k))}</b><span class="mock-mods">${MODS.map(m => `<span title="${m.en}">${m.icon} ${sc[m.id] == null ? '–' : sc[m.id] + '%'}</span>`).join('')}</span></span>
+              ${scoreChip(tot)}<span class="go">›</span></a>`;
+          }).join('')}
+          <p class="muted small">Tip: take one mock early as a <b>diagnostic</b>, keep the other for a timed dress rehearsal in the last two weeks.</p>
+        </section>
+        <section class="panel">
+          <div class="panel-h"><h2>Train one part</h2><span class="muted small">10–20 minute focused sessions</span></div>
+          ${MODS.map(m => {
+            const best = DL.examModBest(lvl, m.id);
+            return `<details class="part-acc"><summary><span>${m.icon} <b>${m.de}</b> <span class="muted">· ${m.en}</span></span>${scoreChip(best)}</summary>
+              ${keys.map(k => {
+                const mod = DL.EXAMS[k].modules[m.id];
+                if (!mod) return '';
+                const ps = DL.state.parts[k] || {};
+                return `<div class="part-set"><div class="muted small">${esc(DL.examLabel(k))}</div>${mod.parts.map((p, pi) =>
+                  `<a class="part-link" href="#/exam/${k}/${m.id}/${pi + 1}"><span>${esc(p.title || 'Teil ' + (pi + 1))}</span><span class="muted small">${DL.partMinutes(mod, pi)} min</span>${ps[m.id + '.' + (pi + 1)] == null ? '' : scoreChip(ps[m.id + '.' + (pi + 1)])}</a>`).join('')}</div>`;
+              }).join('')}</details>`;
+          }).join('')}
+        </section>
+      </div>
+      <section class="panel">
+        <div class="panel-h"><h2>${lvl} format at a glance</h2><a class="btn small-btn" href="#/strategy/${lvl}">📋 Strategies & phrases ›</a></div>
+        <table class="mini-table fmt"><tr><th>Module</th><th>Parts</th><th>Items per part</th><th>Time</th></tr>
+          ${DL.examFormat(lvl).map(f => `<tr><td>${f.m.icon} ${f.m.de}</td><td>${f.parts}</td><td>${f.items}</td><td>${f.time} min</td></tr>`).join('')}</table>
+        <p class="muted small">Reading and listening are marked automatically with explanations and transcripts. Writing and speaking come with a model answer, an automatic checklist and a self-assessment with four criteria.</p>
+      </section>`;
   };
 
   DL.showExamLevel = lvl => {
@@ -82,8 +126,9 @@
     const sc = DL.state.exams[lvl] || {};
     const total = DL.examScore(lvl);
     const others = DL.examSets(DL.examLevel(lvl)).filter(k => k !== lvl);
-    $('#main').innerHTML = DL.pageHead('🎓', esc(ex.title), ex.intro || '', `${DL.gradeBadge(total, 'big')}<small>${total == null ? 'not started' : 'average ' + total + '%'}</small>`, '<a href="#/exam">Exam</a>') +
-      (others.length ? `<p class="muted">Also available: ${others.map(k => `<a href="#/exam/${k}">${esc(DL.EXAMS[k].title)}</a>`).join(' · ')}</p>` : '') +
+    const lv = DL.examLevel(lvl);
+    $('#main').innerHTML = DL.pageHead('🎓', esc(DL.examLabel(lvl)), ex.intro || '', `${DL.gradeBadge(total, 'big')}<small>${total == null ? 'not started' : 'average ' + total + '%'}</small>`, `<a href="#/prep/${lv}">Exam Center ${lv}</a>`) +
+      (others.length ? `<p class="muted">Also available: ${others.map(k => `<a href="#/exam/${k}">${esc(DL.examLabel(k))}</a>`).join(' · ')} · <a href="#/strategy/${lv}">Strategies & phrases</a></p>` : '') +
       `<section class="mod-grid">${MODS.map(m => {
         const mod = ex.modules[m.id];
         if (!mod) return '';
@@ -97,31 +142,43 @@
   };
 
   /* ---------------- run a module ---------------- */
-  DL.showExamModule = (lvl, modId) => {
+  /* partNo (1-based) runs a single part of the module: focused "Teil" training */
+  DL.showExamModule = (lvl, modId, partNo) => {
     const ex = DL.EXAMS[lvl];
     const mod = ex && ex.modules[modId];
     if (!mod) return DL.showExamLevel(lvl);
+    const pIdx = partNo ? +partNo - 1 : null;
+    if (pIdx != null && !mod.parts[pIdx]) return DL.showExamModule(lvl, modId);
+    const parts = pIdx == null ? mod.parts : [mod.parts[pIdx]];
+    const time = pIdx == null ? mod.time : DL.partMinutes(mod, pIdx);
+    const realIdx = i => pIdx == null ? i : pIdx;
     const M = MODS.find(m => m.id === modId);
     const main = $('#main');
     const label = DL.examLabel(lvl);
-    main.innerHTML = DL.pageHead(M.icon, `${label} · ${M.de}`, `${M.en} · ${mod.parts.length} part(s) · ${mod.time} minutes`, '', `<a href="#/exam">Exam</a> › <a href="#/exam/${lvl}">${label}</a>`) +
+    const lv = DL.examLevel(lvl);
+    const title = `${label} · ${M.de}` + (pIdx == null ? '' : ' · ' + esc((parts[0].title || 'Teil ' + partNo).split('·')[0].trim()));
+    const crumbs = `<a href="#/prep/${lv}">Exam Center ${lv}</a> › <a href="#/exam/${lvl}">${label}</a>` + (pIdx == null ? '' : ` › <a href="#/exam/${lvl}/${modId}">${M.de}</a>`);
+    main.innerHTML = DL.pageHead(M.icon, title, `${M.en} · ${pIdx == null ? parts.length + ' part(s) · ' : 'part training · '}${time} minutes`, '', crumbs) +
       `<div class="card exam-start">
-        ${mod.intro ? `<p>${mod.intro}</p>` : ''}
+        ${pIdx == null && mod.intro ? `<p>${mod.intro}</p>` : ''}
+        ${pIdx != null ? `<p><b>${esc(parts[0].title || '')}</b></p><p class="muted">Focused training of one part. Your result counts towards your skill readiness, but not as a full mock exam.</p>` : ''}
         <label class="toggle"><input type="checkbox" id="cond"> ⏱️ Exam conditions (countdown timer${modId === 'hoeren' ? ', audio only as often as in the real exam' : ''})</label>
-        <div class="actions"><button class="btn primary big" id="go">▶ Start ${M.de}</button></div></div>`;
+        <div class="actions"><button class="btn primary big" id="go">▶ Start ${pIdx == null ? M.de : 'part'}</button></div>
+        ${pIdx == null && mod.parts.length > 1 ? `<div class="part-pick"><span class="muted small">Or train only one part:</span> ${mod.parts.map((p, i) => `<a class="chip link" href="#/exam/${lvl}/${modId}/${i + 1}">Teil ${i + 1}</a>`).join('')}</div>` : ''}
+      </div>`;
     $('#go').onclick = () => run($('#cond').checked);
 
     function run(strict) {
       const players = [];
-      main.innerHTML = DL.pageHead(M.icon, `${label} · ${M.de}`, '', `<div class="exam-timer" id="etimer">${strict ? fmt(mod.time * 60) : '∞'}</div><small>${strict ? 'time left' : 'practice mode'}</small>`,
-        `<a href="#/exam">Exam</a> › <a href="#/exam/${lvl}">${label}</a>`) + '<div id="parts"></div><div class="actions exam-submit"></div><div id="eres"></div>';
+      main.innerHTML = DL.pageHead(M.icon, title, '', `<div class="exam-timer" id="etimer">${strict ? fmt(time * 60) : '∞'}</div><small>${strict ? 'time left' : 'practice mode'}</small>`,
+        crumbs) + '<div id="parts"></div><div class="actions exam-submit"></div><div id="eres"></div>';
       const wrap = $('#parts', main);
-      mod.parts.forEach((p, pi) => wrap.appendChild(renderPart(p, pi, strict, players)));
+      parts.forEach((p, i) => wrap.appendChild(renderPart(p, realIdx(i), strict, players)));
       const sub = button('✔ Submit and check', 'primary big', () => grade());
       if (modId !== 'schreiben' && modId !== 'sprechen') $('.exam-submit', main).appendChild(sub);
       else $('.exam-submit', main).appendChild(button('✔ Finish and score myself', 'primary big', () => grade()));
       if (strict) {
-        const end = Date.now() + mod.time * 60 * 1000;
+        const end = Date.now() + time * 60 * 1000;
         DL.every(() => {
           const left = Math.max(0, Math.round((end - Date.now()) / 1000));
           const t = $('#etimer');
@@ -145,27 +202,36 @@
           let got = 0, max = 0;
           const rows = results.map((r, pi) => {
             got += r.got; max += r.max;
-            return `<tr><td>${esc(mod.parts[pi].title || 'Teil ' + (pi + 1))}</td><td>${r.got} / ${r.max}</td><td>${DL.gradeBadge(DL.pctOf(r.got, r.max), 'sm')}</td></tr>`;
+            return `<tr><td>${esc(parts[pi].title || 'Teil ' + (realIdx(pi) + 1))}</td><td>${r.got} / ${r.max}</td><td>${DL.gradeBadge(DL.pctOf(r.got, r.max), 'sm')}</td></tr>`;
           });
           const pct = DL.pctOf(got, max);
           let info;
-          if (selfRated) {
+          DL.state.act = DL.state.act || {};
+          DL.state.act.exam = DL.today();
+          if (pIdx != null) {
+            // part training: own bucket, the full-module score stays untouched
+            const pk = modId + '.' + (pIdx + 1);
+            if (selfRated) { const o = DL.state.parts[lvl] = DL.state.parts[lvl] || {}; o[pk] = pct; info = { prev: null, best: false }; DL.save(); }
+            else info = DL.recordBest('parts', lvl, pk, pct);
+          } else if (selfRated) {
             // self-assessment: keep the latest honest rating, not the best one
             const o = DL.state.exams[lvl] = DL.state.exams[lvl] || {};
             info = { prev: null, best: false };
             o[modId] = pct;
             DL.save();
+            if (DL.onProgress) DL.onProgress();
           } else info = DL.recordBest('exams', lvl, modId, pct);
           if (!xpGiven) { xpGiven = true; DL.addXP(Math.round(pct / 4)); }
           const pass = pct >= (ex.pass || 60);
-          res.innerHTML = `<div class="card"><h2>${pass ? '✔ Bestanden – passed!' : '✘ Nicht bestanden – not passed yet'}</h2>
+          res.innerHTML = `<div class="card"><h2>${pIdx != null ? (pass ? '✔ Above the pass line' : '✘ Below the pass line (60%)') : pass ? '✔ Bestanden – passed!' : '✘ Nicht bestanden – not passed yet'}</h2>
             ${DL.resultHTML(pct, info, `${got} of ${max} points · pass mark ${ex.pass || 60}%`)}
             <table class="mini-table"><tr><th>Part</th><th>Points</th><th></th></tr>${rows.join('')}</table>
             <p class="muted">${selfRated ? 'Scroll up to compare with the model answers. Change your self-ratings there and this score updates.' :
               `Scroll up: correct answers are marked green, wrong ones red, with explanations${modId === 'hoeren' ? ' and transcripts' : ''}.`}</p></div>`;
           const a = h('<div class="actions"></div>');
-          a.appendChild(button('↻ Try again', '', () => DL.showExamModule(lvl, modId)));
-          a.appendChild(linkBtn('Back to ' + label, '#/exam/' + lvl, 'primary'));
+          a.appendChild(button('↻ Try again', '', () => DL.showExamModule(lvl, modId, partNo)));
+          if (pIdx != null && mod.parts[pIdx + 1]) a.appendChild(linkBtn('Next part ›', `#/exam/${lvl}/${modId}/${pIdx + 2}`, ''));
+          a.appendChild(linkBtn(pIdx == null ? 'Back to ' + label : 'Back to Exam Center', pIdx == null ? '#/exam/' + lvl : '#/prep/' + lv, 'primary'));
           $('.card', res).appendChild(a);
           return { pct, pass };
         };

@@ -1,5 +1,5 @@
 /* =========================================================
-   Mock exam B2 – Modellsatz 2. Original tasks that follow the
+   Mock exam B2 – set 2. Original tasks that follow the
    structure of the Goethe-Zertifikat B2 (Lesen 9/6/6/6/3,
    Hören 10/6/6/8, Schreiben 2 tasks, Sprechen 2 parts).
    Format: see js/exam.js
@@ -7,7 +7,7 @@
 window.EXAMS = window.EXAMS || {};
 window.EXAMS['B2-2'] = {
   level: "B2", set: 2,
-  title: "Übungstest B2 · Modellsatz 2",
+  title: "Übungstest B2 · Satz 2",
   pass: 60,
   intro: "A second complete B2 exam: Lesen (65 min), Hören (~40 min), Schreiben (75 min), Sprechen (~15 min, with a partner). Topics: sharing economy, boredom and creativity, heat in cities, public transport, AI and work, volunteering, procrastination.",
   tips: [
@@ -219,7 +219,7 @@ window.EXAMS['B2-2'] = {
     intro: "Teil 1 (50 min): a forum post, about 150 words. Teil 2 (25 min): a formal message, about 100 words.",
     parts: [
       { title: "Teil 1 · Forumsbeitrag (ca. 150 Wörter)", type: "write", words: "150",
-        task: "Sie schreiben einen Forumsbeitrag zum Thema <b>Lebensmittelverschwendung</b>. Bearbeiten Sie <b>alle vier</b> Punkte. Denken Sie an eine Einleitung und einen Schluss. Bei der Bewertung wird darauf geachtet, wie genau die Inhaltspunkte bearbeitet sind, wie korrekt der Text ist und wie gut die Sätze und Abschnitte miteinander verknüpft sind.",
+        task: "Sie schreiben einen Forumsbeitrag zum Thema <b>Lebensmittelverschwendung</b>. Bearbeiten Sie <b>alle vier</b> Punkte. Beginnen Sie mit einer kurzen Hinführung zum Thema und runden Sie den Beitrag am Ende ab. Wichtig sind: alle Punkte ausführlich behandeln, korrekte Sprache und gut verbundene Sätze und Absätze.",
         points: ["Äußern Sie Ihre Meinung dazu, dass so viele Lebensmittel weggeworfen werden.", "Nennen Sie Gründe, warum private Haushalte Lebensmittel wegwerfen.", "Nennen Sie Möglichkeiten, weniger Lebensmittel zu verschwenden.", "Nennen Sie Vorteile, die das für Verbraucherinnen und Verbraucher hat."],
         model: "In Deutschland landen jedes Jahr Millionen Tonnen Lebensmittel im Müll – ein großer Teil davon in privaten Haushalten. Ich finde das erschreckend, denn gleichzeitig hungern weltweit viele Menschen, und für jedes weggeworfene Produkt wurden Wasser, Energie und Arbeit verschwendet.\nDie Gründe sind vielfältig. Viele kaufen mehr, als sie brauchen, weil Sonderangebote locken. Außerdem wird das Mindesthaltbarkeitsdatum oft missverstanden: Joghurt ist nach diesem Datum meist noch lange genießbar.\nDabei gibt es einfache Lösungen. Wer vor dem Einkauf einen Plan macht, kauft gezielter ein. Reste lassen sich kreativ weiterverwenden, und über Apps oder Foodsharing-Initiativen kann man überschüssige Lebensmittel an andere weitergeben.\nDavon profitieren Verbraucher auch selbst: Sie sparen Geld, weil sie weniger kaufen, und sie lernen, bewusster zu kochen.\nZusammenfassend bin ich überzeugt, dass jeder Einzelne einen Beitrag leisten kann – oft genügen schon kleine Veränderungen im Alltag." },
       { title: "Teil 2 · Formelle Nachricht (ca. 100 Wörter)", type: "write", words: "100", greeting: true, formal: true,
@@ -240,7 +240,7 @@ window.EXAMS['B2-2'] = {
         examiner: [{ who: "M", t: "Vielen Dank für den Vortrag. Sie haben gesagt, dass Mehrgenerationenhäuser für alle Beteiligten Vorteile haben. Gibt es nicht auch Konflikte zwischen Jung und Alt?" }],
         model: "Ich möchte heute über das Thema „Wohnen im Alter“ sprechen. Mein Vortrag besteht aus drei Teilen: Zuerst stelle ich verschiedene Wohnformen vor, danach gehe ich genauer auf das Mehrgenerationenhaus ein, und zum Schluss wäge ich Vor- und Nachteile ab.\nÄltere Menschen haben heute viele Möglichkeiten. Die meisten möchten so lange wie möglich in der eigenen Wohnung bleiben, oft mit Unterstützung eines Pflegedienstes. Andere ziehen in betreutes Wohnen, wo sie selbstständig leben, aber im Notfall Hilfe bekommen. Daneben gibt es Pflegeheime und immer häufiger Wohngemeinschaften für Senioren.\nGenauer eingehen möchte ich auf das Mehrgenerationenhaus. Dort wohnen Familien, Singles und ältere Menschen unter einem Dach. Jeder hat seine eigene Wohnung, aber es gibt Gemeinschaftsräume, und man hilft sich gegenseitig: Die Jüngeren gehen einkaufen, die Älteren passen auf die Kinder auf.\nEin wesentlicher Vorteil ist, dass ältere Menschen nicht vereinsamen und sich gebraucht fühlen. Allerdings darf man nicht vergessen, dass solche Projekte viel Organisation erfordern und es nicht genügend Plätze gibt. Für Menschen, die intensive Pflege brauchen, sind sie außerdem nicht geeignet.\nAlles in allem halte ich das Mehrgenerationenhaus für ein sehr sinnvolles Modell, das stärker gefördert werden sollte. Vielen Dank für Ihre Aufmerksamkeit. Gibt es Fragen?" },
       { title: "Teil 2 · Diskussion führen", type: "speak", prep: 0, talk: 5,
-        task: "Sie sind Teilnehmende eines Debattierclubs und diskutieren über die Frage: <b>„Sollten Hausaufgaben in der Schule abgeschafft werden?“</b><br>· Tauschen Sie Ihren Standpunkt und Ihre Argumente aus.<br>· Reagieren Sie auf die Argumente Ihres Gesprächspartners / Ihrer Gesprächspartnerin.<br>· Fassen Sie am Ende zusammen: Sind Sie dafür oder dagegen?<br>Sie können diese Stichpunkte zu Hilfe nehmen:",
+        task: "In Ihrem Sprachkurs gibt es eine Gesprächsrunde. Heute geht es um die Frage: <b>„Sollten Hausaufgaben in der Schule abgeschafft werden?“</b><br>· Tauschen Sie Ihren Standpunkt und Ihre Argumente aus.<br>· Reagieren Sie auf die Argumente Ihres Gesprächspartners / Ihrer Gesprächspartnerin.<br>· Fassen Sie am Ende zusammen: Sind Sie dafür oder dagegen?<br>Sie können diese Stichpunkte zu Hilfe nehmen:",
         points: ["Lernerfolg wird größer / kleiner?", "Chancengleichheit?", "Freizeit und Familie?", "Rolle der Lehrkräfte?"],
         phrases: ["Meiner Ansicht nach sollten …, weil …", "Da bin ich anderer Meinung. …", "Das mag sein, aber bedenken Sie, dass …", "Ein wichtiges Argument ist für mich …", "Wie sehen Sie das?", "Da gebe ich Ihnen recht.", "Fassen wir zusammen: …"],
         examiner: [{ who: "F", t: "Ich bin klar dafür, Hausaufgaben abzuschaffen. Kinder, deren Eltern helfen können, haben einen riesigen Vorteil. Die anderen sitzen allein vor Aufgaben, die sie nicht verstehen. Das ist ungerecht. Wie sehen Sie das?" }],

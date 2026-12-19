@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Lernen – learning features
+   Deutsch Unlocked – learning features
    vocabulary (spaced repetition), stories, listening,
    speaking, daily mix, mistake notebook, boss challenges
    ========================================================= */
@@ -9,7 +9,7 @@
   const { $, $$, esc, h, button, linkBtn, shuffle, pick } = DL;
 
   DL.pageHead = (icon, title, sub, right, crumbs) => `
-    <div class="crumbs"><a href="#/">Start</a>${crumbs ? ' › ' + crumbs : ''}</div>
+    <div class="crumbs"><a href="#/">Home</a>${crumbs ? ' › ' + crumbs : ''}</div>
     <div class="topic-title"><span class="topic-ico">${icon}</span>
       <div class="topic-title-text"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
       ${right ? `<div class="topic-grade">${right}</div>` : ''}</div>`;
@@ -29,6 +29,22 @@
     })));
     return (DL._words = out);
   };
+  /* the same pick for everyone on the same day; changes at midnight */
+  const hashStr = x => { let n = 0; for (const c of x) n = (n * 31 + c.charCodeAt(0)) >>> 0; return n; };
+  DL.dayPick = (arr, salt) => arr.length ? arr[hashStr(DL.today() + (salt || '')) % arr.length] : null;
+  DL.wordOfDay = level => DL.dayPick(DL.allWords().filter(w => w.level === level && w.ex), 'w') || DL.dayPick(DL.allWords().filter(w => w.ex), 'w');
+  /* Wort des Tages card; compact = one line (Today page) */
+  DL.wodHTML = (level, compact) => {
+    const w = DL.wordOfDay(level);
+    if (!w) return '';
+    return `<div class="card wod ${compact ? 'compact' : ''}"><div class="wod-h">✨ Wort des Tages · ${w.level}</div>
+      <div class="wod-w">${esc(w.de)} <button class="speak" data-say="${esc(DL.bareWord(w.de) + '. ' + w.ex)}" title="Listen">🔊</button></div>
+      <div class="muted">${esc(w.en)}</div>
+      <div class="wod-ex">„${esc(w.ex)}“<div class="muted small">${esc(w.exEn)}</div></div></div>`;
+  };
+  /* any element with data-say speaks its text */
+  DL.wireSay = root => $$('[data-say]', root).forEach(b => { b.onclick = () => DL.speak(b.dataset.say); });
+
   DL.deckWords = (level, theme) => DL.allWords().filter(w => w.level === level && (!theme || w.theme === theme));
   const srs = w => DL.state.srs[w.key];
   const isDue = w => { const s = srs(w); return s && s.due <= DL.today(); };
@@ -40,6 +56,7 @@
     s.due = DL.addDays(DL.today(), knew ? INTERVALS[s.box] : 0);
     s.seen = (s.seen || 0) + 1;
     DL.state.srs[w.key] = s;
+    DL.state.act.vocab = DL.today();
     DL.save();
   }
   /* the noun's article, if the entry is a noun: "der Tisch, -e" → der */
@@ -58,9 +75,9 @@
       main.innerHTML = DL.pageHead('🃏', 'Wortschatz · Vocabulary',
         'Flashcards with <b>spaced repetition</b>: words you know come back after longer and longer breaks; words you forget come back soon. A few minutes every day beats one long session.',
         `<div class="big-num">${totalLearned}</div><small>words learned<br>(box 3+)</small>`, 'Vocabulary') +
-        `<div class="card due-card">
+        `<div class="today-row">${DL.wodHTML(level)}<div class="card due-card">
           <div><b>🔁 ${dueAll} card${dueAll === 1 ? '' : 's'} due today</b><div class="muted small">Reviewing on time is what moves words into long-term memory.</div></div>
-          <div class="due-actions"></div></div>
+          <div class="due-actions"></div></div></div>
          ${DL.levelTabs(level, '#/vocab')}
          <section class="deck-grid">${decks.map(d => {
           const ws = DL.deckWords(level, d.theme);
@@ -70,6 +87,7 @@
             <div class="muted small">${ws.length} words · ${seen} seen${due ? ` · <b class="due">${due} due</b>` : ''}</div>
             <span class="mini-bar"><span style="width:${DL.pctOf(learned, ws.length)}%"></span></span></a>`;
         }).join('')}</section>`;
+      DL.wireSay(main);
       const da = $('.due-actions', main);
       const rb = button(`▶ Review all due (${dueAll})`, 'primary', () => flashcards(DL.dueWords(), 'All due cards', () => DL.showVocab(level)));
       rb.disabled = !dueAll;
@@ -664,7 +682,7 @@
     const a = h('<div class="actions"></div>');
     a.appendChild(button(`▶ Practise ${Math.min(15, items.length)} mistakes`, 'primary big', () => {
       DL.runSession(panel, shuffle(items).slice(0, 15), {
-        title: '📒 Mistake review', showTopic: true,
+        title: '📒 Mistake review', showTopic: true, hints: true,
         onFinish(pct, st, res) {
           res.innerHTML = DL.resultHTML(pct, null, `${st.correct} fixed · ${DL.state.mistakes.length} still open`);
           const b = h('<div class="actions"></div>');

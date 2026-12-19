@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Lernen – exercise engines
+   Deutsch Unlocked – exercise engines
    runSession: one question at a time, mixed item kinds
    games: sort, match, builder, speed, memory
    ========================================================= */
@@ -68,8 +68,21 @@
   /* =========================================================
      runSession(box, items, opts)
      opts: title, intro (html), lives, timer (seconds), noXP,
+           hints (true: a 💡 Hint button per question; a correct answer after a hint gives half XP),
            onFinish(pct, stats, resBox) → must fill resBox
      ========================================================= */
+  /* the topic's rule section, collapsed: shown in hints and after a wrong answer */
+  const rulePeek = (t, label) => t && t.rules
+    ? `<details class="rule-peek"><summary>📘 ${label} <span class="muted">· ${esc(t.title)}</span></summary><div class="rules rule-peek-body">${t.rules}</div></details>` : '';
+  /* a hint that helps without giving the answer away, built from the answer itself */
+  const gapHint = ans => {
+    const a = String(ans).trim();
+    const words = a.split(/\s+/);
+    return words.length > 1
+      ? `${words.length} words, the first starts with <b>${esc(a[0])}</b>`
+      : `starts with <b>${esc(a[0])}</b> · ${a.length} letters`;
+  };
+
   DL.runSession = (box, items, opts = {}) => {
     let i = 0, correct = 0, lives = opts.lives || 0, streak = 0, bestStreak = 0;
     const wrong = [];
@@ -96,7 +109,21 @@
       const kind = DL.kindOf(it);
       box.innerHTML = header(it) + '<div class="q-body"></div><div class="q-fb"></div>';
       const body = $('.q-body', box);
-      let answered = false;
+      let answered = false, hinted = false;
+      /* insert the 💡 Hint button after the question; onHint returns the hint html */
+      function hintRow(afterEl, onHint) {
+        if (!opts.hints) return;
+        const row = h(`<div class="hint-row"><button class="btn ghost small-btn hint-btn" type="button">💡 Hint</button><div class="hint-box hidden"></div></div>`);
+        const b = $('.hint-btn', row), hb = $('.hint-box', row);
+        b.onclick = () => {
+          if (answered || hinted) return;
+          hinted = true;
+          b.disabled = true;
+          hb.innerHTML = `<div>${onHint()}</div>${rulePeek(it._topic, 'Show the rule')}`;
+          hb.classList.remove('hidden');
+        };
+        afterEl.after(row);
+      }
 
       function finish(ok, fbHTML, sayText) {
         if (answered) return;
@@ -104,7 +131,7 @@
         DL.clearTimers();
         if (ok) {
           correct++; streak++; bestStreak = Math.max(bestStreak, streak);
-          if (!opts.noXP) DL.addXP((DL.DIFFS[(it.d || 1) - 1] || DL.DIFFS[0]).xp);
+          if (!opts.noXP) { const xp = (DL.DIFFS[(it.d || 1) - 1] || DL.DIFFS[0]).xp; DL.addXP(hinted ? Math.ceil(xp / 2) : xp); }
           DL.clearMistake(it._ref);
         } else {
           streak = 0;
@@ -113,7 +140,10 @@
           DL.logMistake(it._ref);
         }
         const fb = $('.q-fb', box);
-        fb.innerHTML = `<div class="fbbox ${ok ? 'ok' : 'bad'}">${fbHTML}${it.e ? `<div class="expl">💡 ${esc(it.e)}</div>` : ''}</div>`;
+        $$('.hint-btn', body).forEach(b => { b.disabled = true; });
+        fb.innerHTML = `<div class="fbbox ${ok ? 'ok' : 'bad'}">${fbHTML}${ok && hinted ? ' <span class="muted small">(with hint · half XP)</span>' : ''}
+          ${it.e ? `<div class="expl">💡 <b>Why:</b> ${esc(it.e)}</div>` : ''}
+          ${!ok && !hinted ? rulePeek(it._topic, 'Review the rule') : ''}</div>`;
         if (sayText) $('.fbbox', fb).appendChild(DL.speakBtn(sayText));
         if (opts.lives) $('.hearts', box).innerHTML = '❤️'.repeat(lives) + '🤍'.repeat(opts.lives - lives);
         const a = h('<div class="actions"></div>');
@@ -155,8 +185,14 @@
           DL.later(() => DL.speak(it.say, { who: it.who }), 300);
         }
         const btns = $$('.opt', body);
+        hintRow($('.mcq-q', body), () => {
+          const wrongIdx = opts2.map((op, j) => op.ok ? -1 : j).filter(j => j >= 0);
+          if (wrongIdx.length < 2) return 'Think about the rule below.';
+          shuffle(wrongIdx).slice(0, wrongIdx.length - 1).forEach(j => { btns[j].disabled = true; btns[j].classList.add('out'); });
+          return `50 : 50: ${wrongIdx.length - 1} wrong answer${wrongIdx.length > 2 ? 's' : ''} removed.`;
+        });
         const choose = k => {
-          if (answered) return;
+          if (answered || btns[k].classList.contains('out')) return;
           btns.forEach((b, j) => { b.disabled = true; if (opts2[j].ok) b.classList.add('ok'); });
           const ok = opts2[k].ok;
           if (!ok) btns[k].classList.add('bad');
@@ -191,6 +227,12 @@
         a.appendChild(chk);
         body.appendChild(a);
         const inputs = $$('input.blank', body);
+        hintRow($('.fill-q', body), () => {
+          const ans = it.a.map(x => String([].concat(x)[0]));
+          inputs.forEach((inp, k) => { if (!inp.value) inp.placeholder = ans[k][0] + '…'; });
+          return ans.length === 1 ? 'The answer ' + gapHint(ans[0]) + '.'
+            : ans.map((x, k) => `Gap ${k + 1}: ${gapHint(x)}`).join('<br>');
+        });
         inputs.forEach((inp, k) => inp.addEventListener('keydown', e => {
           if (e.key === 'Enter') { e.preventDefault(); if (inputs[k + 1] && !inputs[k + 1].value) inputs[k + 1].focus(); else check(); }
         }));
@@ -208,7 +250,8 @@
           const full = fillSentence(it);
           const alts = it.a.some(x => Array.isArray(x) && x.length > 1)
             ? `<div class="muted small">Accepted: ${it.a.map(x => [].concat(x).map(esc).join(' / ')).join(' · ')}</div>` : '';
-          finish(allOk, allOk ? `<b>✔ Richtig!</b> ${esc(full)}` : `<b>✘ Correct:</b> ${esc(full)}${alts}`, full);
+          const typed = inputs.map(x => x.value.trim() || '—').join(' · ');
+          finish(allOk, allOk ? `<b>✔ Richtig!</b> ${esc(full)}` : `<b>✘ Correct:</b> ${esc(full)}${alts}<div class="muted small">You wrote: ${esc(typed)}</div>`, full);
         }
       }
 
@@ -227,6 +270,7 @@
           <div class="tiles"></div>
           <div class="actions"><button class="btn b-reset">↺ Reset</button><button class="btn primary b-check" disabled>Check ✓</button></div>`;
         const ans = $('.answer', body), tiles = $('.tiles', body), chk = $('.b-check', body);
+        hintRow($('.en-prompt', body), () => `The sentence starts with <b>${esc(tokens[0])}</b>${tokens.length > 4 ? ` and ends with <b>${esc(tokens[tokens.length - 1])}</b>` : ''}.`);
         const draw = () => {
           ans.innerHTML = ''; tiles.innerHTML = '';
           answer.forEach((x, idx) => {

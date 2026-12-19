@@ -5,7 +5,7 @@
 window.EXAMS = window.EXAMS || {};
 window.EXAMS.B1 = {
   level: "B1", set: 1,
-  title: "Übungstest B1 · Modellsatz 1",
+  title: "Übungstest B1 · Satz 1",
   pass: 60,
   intro: "Four modules like the real B1 exam: Lesen (65 min), Hören (~40 min), Schreiben (60 min), Sprechen (~15 min, with a partner). Topics: work, education, environment, media, relationships, health, living.",
   tips: [
