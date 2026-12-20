@@ -43,6 +43,18 @@ jobs:
           sed -i "s/__CF_ANALYTICS_TOKEN__/${CF_ANALYTICS_TOKEN}/" _site/index.html
           grep -q "$CF_ANALYTICS_TOKEN" _site/index.html
 
+      - name: Inject contact form key (Web3Forms)
+        env:
+          WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
+        run: |
+          if [ -z "$WEB3FORMS_KEY" ]; then
+            echo "::warning::Repository secret WEB3FORMS_KEY is not set: the contact form on the Overview page will say sending is unavailable"
+          else
+            case "$WEB3FORMS_KEY" in *[!A-Za-z0-9-]*) echo "::error::WEB3FORMS_KEY has unexpected characters"; exit 1;; esac
+            sed -i "s/__WEB3FORMS_KEY__/${WEB3FORMS_KEY}/" _site/index.html
+            grep -q "$WEB3FORMS_KEY" _site/index.html
+          fi
+
       - name: Write Firebase config
         env:
           FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}

@@ -1016,3 +1016,21 @@ h1, h2, h3 { letter-spacing: -.01em; }
   .hdr-acct:not(.in) { padding: 3px 7px; }
   .hdr-out-ico { display: inline; }
 }
+
+/* ---------- contact form on the overview ---------- */
+.ov-contact { margin-top: 28px; padding: 22px 26px; }
+.oc-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.oc-head > div { flex: 1; min-width: 240px; }
+.oc-head h2 { margin: 0 0 4px; font-size: 1.2rem; color: #142640; }
+.oc-head p { margin: 0; color: var(--muted); }
+.oc-form { margin-top: 18px; max-width: 640px; }
+.oc-form label { display: grid; gap: 4px; margin-bottom: 14px; font-weight: 600; }
+.oc-form input[type=email], .oc-form textarea { font: inherit; font-weight: 400; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); resize: vertical; }
+.oc-form input:focus, .oc-form textarea:focus { outline: 2px solid #9cb8e6; outline-offset: 0; border-color: #9cb8e6; }
+.ov-contact [hidden] { display: none !important; }
+.oc-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.oc-status { min-height: 1.2em; font-size: .92rem; margin: 0 0 12px; color: var(--muted); }
+.oc-status.err { color: var(--bad); }
+.oc-status.ok { color: var(--ok); font-weight: 600; }
+.oc-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 560px) { .ov-contact { padding: 18px; } .oc-head .btn { width: 100%; } }

@@ -4,10 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Security: the browser only runs scripts from this site, Firebase (gstatic) and Cloudflare Analytics,
-       and only talks to Firebase/Google APIs. If you add a new external service, add its address here.
+       and only talks to Firebase/Google APIs and Web3Forms (contact form). If you add a new external service, add its address here.
        If the Firebase authDomain becomes your own domain, sign-in still works ('self' covers it). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://cloudflareinsights.com; frame-src 'self' https://*.firebaseapp.com https://*.web.app; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://cloudflareinsights.com https://api.web3forms.com; frame-src 'self' https://*.firebaseapp.com https://*.web.app; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Contact form (Overview page): Web3Forms access key, injected at deploy time from the
+       WEB3FORMS_KEY repository secret. The key only maps to the receiving inbox; that address
+       is kept by Web3Forms and never appears in this site. -->
+  <meta name="contact-key" content="__WEB3FORMS_KEY__">
   <title>Deutsch Unlocked – Learn German A1–B2, with exam preparation</title>
   <meta name="description" content="Learn German from A1 to B2: grammar, vocabulary, stories, listening and speaking, plus a study plan and original mock exams for your exam.">
   <link rel="stylesheet" href="css/style.css">

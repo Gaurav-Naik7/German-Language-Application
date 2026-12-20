@@ -215,11 +215,89 @@
       <div><span class="ov-ico c2">🎓</span><b>Exam ready</b><small>Original mock exams A1–B2 in the real format, single exam parts and readiness per skill.</small></div>
     </section>
 
+    <section class="ov-contact card" id="ovContact">
+      <div class="oc-head">
+        <span class="ov-ico c4">✉️</span>
+        <div><h2>Questions, feedback or found a mistake?</h2>
+          <p>Use this to send feedback, point out an error in the theory or in the app so it can be corrected, make a complaint, or ask for help if you are stuck.</p></div>
+        <button type="button" class="btn primary" id="ocOpen" aria-expanded="false" aria-controls="ocForm">Write a message</button>
+      </div>
+      <form id="ocForm" class="oc-form" hidden novalidate>
+        <label>Your email <small class="muted">(so we can reply)</small>
+          <input id="ocEmail" type="email" autocomplete="email" maxlength="200" required placeholder="you@example.com"></label>
+        <label>Your message
+          <textarea id="ocMsg" rows="6" maxlength="5000" required placeholder="Describe your feedback, the mistake you found (which page or exercise), or what you need help with."></textarea></label>
+        <input type="checkbox" name="botcheck" id="ocBot" class="oc-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="oc-status" id="ocStatus" role="status" aria-live="polite"></p>
+        <div class="oc-actions"><button type="submit" class="btn primary" id="ocSend">Send message</button>
+          <button type="button" class="btn" id="ocCancel">Cancel</button></div>
+      </form>
+    </section>
+
     <section class="ov-close">
       <div><h2>Every day of practice counts.</h2><p>Start with 15 minutes today. Your future self will thank you. Viel Erfolg! 🍀</p></div>
       ${P ? `<a class="btn primary big" href="#/today">▶ Continue my plan</a>` : `<a class="btn primary big" href="#/plan">Start learning →</a>`}
     </section>`;
+    wireContact();
   };
+
+  /* ---------------- contact form (overview) ----------------
+     Messages go through Web3Forms, which forwards them by email. The page only holds the
+     access key (from the WEB3FORMS_KEY secret, see index.html); the inbox address stays private. */
+  const contactKey = () => {
+    const m = document.querySelector('meta[name="contact-key"]');
+    const k = m ? m.content.trim() : '';
+    return k && !k.startsWith('__') ? k : '';
+  };
+  function wireContact() {
+    const form = $('#ocForm'), open = $('#ocOpen');
+    if (!form || !open) return;
+    const status = (t, cls) => { const s = $('#ocStatus'); s.textContent = t; s.className = 'oc-status' + (cls ? ' ' + cls : ''); };
+    const toggle = on => {
+      form.hidden = !on;
+      open.hidden = on;
+      open.setAttribute('aria-expanded', String(on));
+      if (on) { status(''); $('#ocEmail').focus(); }
+    };
+    open.onclick = () => toggle(true);
+    $('#ocCancel').onclick = () => toggle(false);
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const email = $('#ocEmail').value.trim(), message = $('#ocMsg').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return status('Please enter a valid email address.', 'err');
+      if (message.length < 10) return status('Please write a few more words so the message is clear.', 'err');
+      const key = contactKey();
+      if (!key) return status('Sending messages is not available right now. Please try again later.', 'err');
+      const btn = $('#ocSend');
+      btn.disabled = true;
+      status('Sending…');
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 15000);
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', signal: ctrl.signal,
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: key,
+            subject: 'Deutsch Unlocked: new message',
+            from_name: 'Deutsch Unlocked contact form',
+            email, message,
+            page: location.href,
+            botcheck: $('#ocBot').checked
+          })
+        });
+        clearTimeout(t);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error(data.message || 'HTTP ' + res.status);
+        form.reset();
+        status('Thank you! Your message has been sent.', 'ok');
+      } catch (err) {
+        status('Your message could not be sent. Please check your connection and try again.', 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  }
 
   /* ---------------- home ---------------- */
   const ringStyle = v => `--p:${v}`;
