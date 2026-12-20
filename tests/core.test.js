@@ -159,6 +159,33 @@ describe('saved progress (localStorage)', () => {
     assert.deepEqual(plain(DL.state.streak), { n: 0, last: null, best: 0 });
   });
 
+  test('a manipulated backup cannot inject HTML through displayed values', () => {
+    const bad = '<img src=x onerror=alert(1)>';
+    const { DL } = loadApp({ storage: { [KEY]: JSON.stringify({
+      xp: bad, mistakes: 'x', settings: { level: bad, goal: bad, rate: -1 },
+      plan: { level: bad, date: bad, since: bad, mins: bad }
+    }) } });
+    assert.equal(DL.state.settings.level, 'A1');
+    assert.equal(DL.state.settings.goal, 60);
+    assert.equal(DL.state.settings.rate, 0.9);
+    assert.equal(DL.state.xp, 0);
+    assert.deepEqual(plain(DL.state.mistakes), []);
+    assert.equal(DL.state.plan.level, 'A1');
+    assert.equal(DL.state.plan.date, '');
+    assert.match(DL.state.plan.since, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(DL.state.plan.mins, 30);
+  });
+
+  test('valid saved values pass the check unchanged', () => {
+    const plan = { level: 'B2', date: '2027-03-01', since: '2026-12-01', mins: 45 };
+    const { DL } = loadApp({ storage: { [KEY]: JSON.stringify({ xp: 7, settings: { level: 'B1', goal: 150, rate: 1.1 }, plan }) } });
+    assert.equal(DL.state.settings.level, 'B1');
+    assert.equal(DL.state.settings.goal, 150);
+    assert.equal(DL.state.settings.rate, 1.1);
+    assert.equal(DL.state.xp, 7);
+    assert.deepEqual(plain(DL.state.plan), plan);
+  });
+
   test('broken JSON does not crash the app', () => {
     const { DL } = loadApp({ storage: { [KEY]: '{not json' } });
     assert.equal(DL.state.xp, 0);

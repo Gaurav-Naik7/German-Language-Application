@@ -117,6 +117,29 @@
     const f = freshState();
     Object.keys(f).forEach(k => { if (s[k] == null) s[k] = f[k]; });
     s.settings = Object.assign(f.settings, s.settings);
+    return clean(s, freshState());
+  }
+  /* Saved progress can come from an imported backup file, so values that are shown on the page
+     are checked here: a manipulated file must not be able to inject HTML or script. */
+  function clean(s, f) {
+    const lv = x => DL.LEVELS.some(L => L.id === x);
+    const day = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
+    const num = (x, d) => Number.isFinite(+x) && +x > 0 ? +x : d;
+    Object.keys(f).forEach(k => {
+      if (Array.isArray(f[k]) !== Array.isArray(s[k]) || (f[k] && typeof f[k] === 'object' && typeof s[k] !== 'object')) s[k] = f[k];
+    });
+    if (!lv(s.settings.level)) s.settings.level = f.settings.level;
+    s.settings.goal = num(s.settings.goal, f.settings.goal);
+    s.settings.rate = num(s.settings.rate, f.settings.rate);
+    s.xp = num(s.xp, 0);
+    const P = s.plan;
+    if (P != null && typeof P !== 'object') s.plan = null;
+    else if (P) {
+      if (!lv(P.level)) P.level = s.settings.level;
+      if (!day(P.date)) P.date = '';
+      if (P.since != null && !day(P.since)) P.since = DL.today ? DL.today() : '';
+      if (P.mins != null) P.mins = num(P.mins, 30);
+    }
     return s;
   }
   DL.state = load();
