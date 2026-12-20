@@ -346,7 +346,6 @@ window.VOCAB = [
   ["der Datenschutz", "data protection", "Datenschutz ist in Deutschland sehr wichtig.", "Data protection is very important in Germany."],
   ["die Auswirkung, -en", "effect, impact", "Welche Auswirkungen hat das auf die Umwelt?", "What impact does that have on the environment?"],
   ["nachweisen", "to prove, demonstrate", "Der Effekt wurde wissenschaftlich nachgewiesen.", "The effect was scientifically proven."],
-  ["die Ursache, -n", "cause", "Die Ursache ist noch unklar.", "The cause is still unclear."],
   ["zuverlässig", "reliable", "Die Daten sind nicht zuverlässig.", "The data is not reliable."],
   ["der Versuch, -e", "experiment; attempt", "Der Versuch ist gescheitert.", "The experiment failed."]
 ]},

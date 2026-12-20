@@ -62,7 +62,10 @@ js/pro.js                Pro accounts: sign-up / sign-in with Firebase, gate for
 js/firebase-config.example.js  template for js/firebase-config.js (git-ignored; written at deploy time
                          from the FIREBASE_CONFIG repository secret)
 firestore.rules          Firestore security rules for the users collection
-.github/workflows/       deploy to GitHub Pages; injects the analytics token and Firebase config
+.github/workflows/       tests on pull requests; deploy to GitHub Pages after the tests pass
+                         (injects the analytics token and Firebase config)
+tests/                   unit and content tests (npm test)
+package.json             test runner setup only (jsdom); not needed to run the app
 js/data/a1.js … b2.js    grammar topics per level
 js/data/explain_*.js     "Understand it first" explanations per topic (window.EXPLAIN)
 js/data/vocab.js         vocabulary decks
@@ -85,6 +88,22 @@ All content is plain JavaScript data in `js/data/`. Add an object to a list and 
 - **Vocabulary** (`vocab.js`): `{ level, theme, icon, words: [["der Tisch, -e", "table", example, translation]] }`.
 - **Story** (`stories.js`): pages with an emoji scene, text and translation; a glossary; and quiz questions.
 - **Exam** (`exam_*.js`): `EXAMS[key] = { level, set, title, … modules }`; the key is the level for set 1 (`A1`) and `level-set` for further ones (`A1-2`). Modules → parts of type `rf`, `yn`, `mc`, `match`, `form`, `write` or `speak`. See the comment at the top of `js/exam.js`. To add a third set, create `exam_a1_3.js` with key `A1-3` and add its `<script>` tag to `index.html`.
+
+## Tests
+
+Unit tests live in `tests/` and use Node's built-in test runner plus [jsdom](https://github.com/jsdom/jsdom) (a browser window in Node). They need [Node.js](https://nodejs.org) 20 or newer; the site itself still has no build step.
+
+```
+npm install      # once
+npm test
+```
+
+- `tests/core.test.js`: answer checking (`DL.norm`), dates, grades, saved progress, XP and streak, best scores, mistake notebook, topic scores.
+- `tests/logic.test.js`: exercise solutions, German numbers, vocabulary repetition, exam scores, readiness and today's plan.
+- `tests/content.test.js`: checks every file in `js/data/`: unique ids, answer indexes in range, one answer per gap, no duplicate words per level, valid exam part types, and every data file loaded by `index.html`. Run it after adding or editing content.
+- `tests/helpers/load-app.js`: loads the scripts the way `index.html` does (without `pro.js` and `app.js`) into a fresh window for each test.
+
+On GitHub the tests run on every pull request to `master` (workflow `.github/workflows/test.yml`), and the deploy to GitHub Pages runs only after they pass.
 
 ## Progress and the old version
 

@@ -4,6 +4,9 @@ venv/
 __pycache__/
 *.pyc
 
+# Test dependencies (npm install)
+node_modules/
+
 # Local secrets
 .env
 js/firebase-config.js

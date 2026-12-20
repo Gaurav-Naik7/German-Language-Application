@@ -478,7 +478,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
     { q: "Hast du einen Hund? – Nein, ich habe ___ Hund.", a: ["keinen"] },
     { q: "Ist jemand da? – Nein, hier ist ___.", a: ["niemand"] },
     { q: "Bist du schon fertig? – Nein, ___.", o: ["noch nicht", "nicht mehr", "nie", "nichts"], e: "noch nicht = not yet." },
-    { q: "Where does nicht go? „Ich rufe dich ___ an ___.“", o: ["before an: Ich rufe dich nicht an.", "at the very end: Ich rufe dich an nicht.", "after rufe: Ich rufe nicht dich an."], e: "nicht comes before the separable prefix at the end." },
+    { q: "Where does nicht go in „Ich rufe dich an“?", o: ["before an: Ich rufe dich nicht an.", "at the very end: Ich rufe dich an nicht.", "after rufe: Ich rufe nicht dich an."], e: "nicht comes before the separable prefix at the end." },
     { order: "Ich habe heute keine Zeit.", en: "I have no time today.", alt: ["Heute habe ich keine Zeit."] }
   ],
   hard: [

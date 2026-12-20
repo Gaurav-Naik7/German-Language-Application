@@ -1,0 +1,30 @@
+name: Tests
+
+# Runs the unit tests:
+#  - on every pull request to master (make "Unit tests" a required check in the
+#    branch protection rule so a PR can only be merged when the tests pass);
+#  - before every deploy: deploy-pages.yml calls this workflow and deploys only if it passes.
+on:
+  pull_request:
+    branches: [master]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
