@@ -28,6 +28,7 @@ Edge or Chrome is recommended. They have the best German voices, and only they s
 | 🏆 **Challenges** | A boss fight per level (mixed medium and hard questions, 25 seconds each, 3 lives) and a Blitz round across all topics. |
 | 🧪 **Mock exams** | **Two complete mock exams per level (A1, A2, B1, B2)**, eight in total, each with Lesen, Hören, Schreiben and Sprechen. They follow the publicly documented exam format: the same parts, task types, number of items, timing and replay rules (e.g. B1 Hören 10/5/7/8 items, B2 Lesen 9/6/6/6/3). **All texts and tasks are original.** Exam conditions mode adds a countdown timer and limits how often you can play the audio. |
 | 🗺️ **Study guide** | The CEFR levels, the grammar topics of each level and the learning methods behind the app. |
+| ⭐ **Pro** | The **A2, B1 and B2 mock exams** and the **B1 and B2 grammar topics** open with a free account (name, email, contact number, password). Everything else is open without an account. Sign-in works on the website, not when `index.html` is opened as a local file. |
 | ⚙️ **Settings** | Your level, daily goal, speech speed (exam goal and date: 🎯 *Exam goal*); export and import of your progress (backup or move to another PC); reset. |
 
 ### Learning principles used
@@ -57,6 +58,11 @@ js/features.js           vocabulary, stories, listening, speaking, daily mix, mi
 js/exam.js               mock exam engine, Exam Center, single-part training
 js/plan.js               exam goal, readiness, today's plan, home page, strategies & phrases
 js/app.js                navigation, router, progress page, topic pages, study guide, settings
+js/pro.js                Pro accounts: sign-up / sign-in with Firebase, gate for the Pro sections
+js/firebase-config.example.js  template for js/firebase-config.js (git-ignored; written at deploy time
+                         from the FIREBASE_CONFIG repository secret)
+firestore.rules          Firestore security rules for the users collection
+.github/workflows/       deploy to GitHub Pages; injects the analytics token and Firebase config
 js/data/a1.js … b2.js    grammar topics per level
 js/data/explain_*.js     "Understand it first" explanations per topic (window.EXPLAIN)
 js/data/vocab.js         vocabulary decks

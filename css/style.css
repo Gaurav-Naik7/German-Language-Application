@@ -978,3 +978,23 @@ h1, h2, h3 { letter-spacing: -.01em; }
 @media (max-width: 860px) { .today-row { grid-template-columns: 1fr; } }
 .ov-chip { display: inline-flex; align-items: center; gap: 8px; }
 .ov-chip .flag { width: 18px; height: 12px; border-radius: 2px; }
+
+/* ---------------- Pro: account sign-up / sign-in ---------------- */
+.pro-pill { display: inline-block; font-size: .62rem; font-weight: 700; letter-spacing: .05em; padding: 1px 6px; border-radius: 99px; background: #fbf3dc; color: #8a6400; border: 1px solid #ecd9a0; vertical-align: middle; margin: 0 4px; }
+.pro-banner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fffaf0; border: 1px solid #ecd9a0; border-radius: var(--radius); padding: 12px 16px; margin: 12px 0 16px; }
+.pro-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; align-items: start; }
+.pro-wrap .card + .card { margin-top: 0; }
+.pro-what ul { padding-left: 4px; list-style: none; line-height: 1.9; }
+.pro-tabs { display: flex; gap: 4px; background: #f1f3f7; padding: 4px; border-radius: 10px; margin-bottom: 18px; }
+.pro-tabs button { flex: 1; font: inherit; font-weight: 600; border: 0; background: transparent; padding: 8px; border-radius: 8px; cursor: pointer; color: var(--muted); }
+.pro-tabs button.active { background: #fff; color: var(--ink); box-shadow: var(--shadow-2); }
+.pro-form form label { display: grid; gap: 4px; margin-bottom: 14px; font-weight: 600; }
+.pro-form input[type=text], .pro-form input[type=email], .pro-form input[type=tel], .pro-form input[type=password] { font: inherit; font-weight: 400; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); }
+.pro-form input:focus { outline: 2px solid #9cb8e6; outline-offset: 0; border-color: #9cb8e6; }
+.pro-form label.pro-consent { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: .9rem; }
+.pro-consent input { margin-top: 3px; }
+.pro-link { background: none; border: 0; padding: 0; color: var(--primary-2); cursor: pointer; font: inherit; font-size: .9rem; margin-bottom: 10px; }
+.pro-msg { min-height: 1.2em; color: var(--bad); font-size: .92rem; margin: 4px 0 12px; }
+.pro-msg.ok { color: var(--ok); }
+.pro-account .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 860px) { .pro-wrap { grid-template-columns: 1fr; } }

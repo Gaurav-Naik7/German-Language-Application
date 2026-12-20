@@ -6,6 +6,7 @@ __pycache__/
 
 # Local secrets
 .env
+js/firebase-config.js
 
 # Editor and OS files
 .vscode/

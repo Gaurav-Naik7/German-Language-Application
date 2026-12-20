@@ -85,6 +85,7 @@
     main.innerHTML = DL.pageHead('🎓', 'Exam Center',
       `Prepares for the Goethe-Zertifikat ${lvl}: original practice material in the same format, timing and scoring.`, '', 'Exam Center') +
       DL.levelTabs(lvl, '#/prep') +
+      (DL.isProExamLevel(lvl) && !DL.isPro() ? `<div class="pro-banner"><span><b>⭐ Pro:</b> the ${lvl} mock exams open with a free account.</span><a class="btn primary" href="#/pro">Create account or sign in</a></div>` : '') +
       `<div class="ec-layout">
         <section class="panel">
           <div class="panel-h"><h2>Full mock exams</h2><span class="muted small">pass mark 60% per module</span></div>
@@ -92,7 +93,7 @@
             const sc = DL.state.exams[k] || {}, tot = DL.examScore(k);
             return `<a class="mock-row" href="#/exam/${k}" style="--lc:${Lv.color}">
               <span class="mock-n">${DL.examSetNo(k)}</span>
-              <span class="mock-t"><b>${esc(DL.examLabel(k))}</b><span class="mock-mods">${MODS.map(m => `<span title="${m.en}">${m.icon} ${sc[m.id] == null ? '–' : sc[m.id] + '%'}</span>`).join('')}</span></span>
+              <span class="mock-t"><b>${esc(DL.examLabel(k))} ${DL.proPill(DL.isProExam(k))}</b><span class="mock-mods">${MODS.map(m => `<span title="${m.en}">${m.icon} ${sc[m.id] == null ? '–' : sc[m.id] + '%'}</span>`).join('')}</span></span>
               ${scoreChip(tot)}<span class="go">›</span></a>`;
           }).join('')}
           <p class="muted small">Tip: take one mock early as a <b>diagnostic</b>, keep the other for a timed dress rehearsal in the last two weeks.</p>

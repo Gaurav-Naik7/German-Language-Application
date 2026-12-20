@@ -39,6 +39,18 @@ jobs:
           sed -i "s/__CF_ANALYTICS_TOKEN__/${CF_ANALYTICS_TOKEN}/" _site/index.html
           grep -q "$CF_ANALYTICS_TOKEN" _site/index.html
 
+      - name: Write Firebase config
+        env:
+          FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
+        run: |
+          if [ -z "$FIREBASE_CONFIG" ]; then
+            echo "::error::Repository secret FIREBASE_CONFIG is not set"
+            exit 1
+          fi
+          printf 'window.FIREBASE_CONFIG = %s;\n' "$FIREBASE_CONFIG" > _site/js/firebase-config.js
+          node -e "global.window={};require('./_site/js/firebase-config.js');if(!window.FIREBASE_CONFIG||!window.FIREBASE_CONFIG.apiKey)process.exit(1)" \
+            || { echo "::error::FIREBASE_CONFIG is not a valid config object"; exit 1; }
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

@@ -47,6 +47,7 @@
       ${link('#/plan', 'plan', '🎯', 'My goal')}
       ${link('#/guide', 'guide', '🗺️', 'Study guide')}
       ${link('#/settings', 'settings', '⚙️', 'Settings')}
+      ${link('#/pro', 'pro', '⭐', DL.isPro() ? 'Pro account' : 'Sign in · Pro')}
       <div class="nav-level">Grammar topics</div>`;
     DL.LEVELS.forEach(L => {
       const ts = DL.TOPICS.filter(t => t.level === L.id);
@@ -55,7 +56,7 @@
       html += `<details class="nav-group" data-l="${L.id}" ${isOpen ? 'open' : ''}><summary class="nav-level">${L.name} <span class="muted">${DL.levelScore(L.id)}%</span></summary>`;
       ts.forEach(t => {
         html += `<a href="#/topic/${t.id}" class="nav-link nav-topic" data-r="${t.id}">
-          <span class="nav-ico">${t.icon}</span><span class="nav-title">${esc(t.title)}</span>
+          <span class="nav-ico">${t.icon}</span><span class="nav-title">${esc(t.title)}</span>${DL.proPill(DL.isProTopic(t))}
           ${DL.isMastered(t.id) ? '<span class="star" title="Mastered">★</span>' : ''}${DL.gradeBadge(DL.topicScore(t.id), 'sm')}</a>`;
       });
       html += '</details>';
@@ -101,7 +102,13 @@
     const p = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     const lv = x => DL.LEVELS.some(L => L.id === x) ? x : null;
     switch (p[0]) {
-      case 'topic': if (DL.findTopic(p[1])) showTopic(DL.findTopic(p[1]), p[2] || 'learn'); else showGrammar(); break;
+      case 'topic': {
+        const t = DL.findTopic(p[1]);
+        if (!t) showGrammar();
+        else if (DL.isProTopic(t)) DL.proGate(() => showTopic(t, p[2] || 'learn'));
+        else showTopic(t, p[2] || 'learn');
+        break;
+      }
       case 'grammar': showGrammar(lv(p[1])); break;
       case 'daily': DL.showDaily(); break;
       case 'mistakes': DL.showMistakes(); break;
@@ -111,11 +118,13 @@
       case 'listen': DL.showListening(lv(p[1])); break;
       case 'speak': DL.showSpeaking(lv(p[1])); break;
       case 'challenges': DL.showChallenges(); break;
-      case 'exam':
-        if (p[2]) DL.showExamModule(p[1], p[2], p[3]);
-        else if (p[1]) DL.showExamLevel(p[1]);
-        else DL.showExamHome();
+      case 'exam': {
+        const show = () => p[2] ? DL.showExamModule(p[1], p[2], p[3]) : DL.showExamLevel(p[1]);
+        if (!p[1]) DL.showExamHome();
+        else if (DL.EXAMS[p[1]] && DL.isProExam(p[1])) DL.proGate(show);
+        else show();
         break;
+      }
       case 'prep': DL.showExamHome(lv(p[1])); break;
       case 'strategy': DL.showStrategy(lv(p[1])); break;
       case 'plan': DL.showPlanEdit(lv(p[1])); break;
@@ -124,6 +133,7 @@
       case 'progress': showDashboard(); break;
       case 'guide': showGuide(); break;
       case 'settings': showSettings(); break;
+      case 'pro': DL.showPro(); break;
       default: DL.showStart();
     }
     renderSidebar();
@@ -212,7 +222,7 @@
     const p = DL.state.topics[t.id] || {};
     const s = DL.topicScore(t.id);
     return `<a class="topic-card${DL.isMastered(t.id) ? ' mastered' : ''}" href="#/topic/${t.id}">
-      <div class="tc-top"><span class="tc-ico">${t.icon}</span>${DL.gradeBadge(s)}</div>
+      <div class="tc-top"><span class="tc-ico">${t.icon}</span>${DL.proPill(DL.isProTopic(t))}${DL.gradeBadge(s)}</div>
       <div class="tc-title">${esc(t.title)}</div>
       <div class="tc-sum">${esc(t.summary)}</div>
       <div class="tc-dots">${DL.DIFFS.map(D => `<span class="dot ${p['d' + D.d] == null ? '' : DL.gradeOf(p['d' + D.d]).c}" title="${D.de}: ${p['d' + D.d] == null ? '–' : p['d' + D.d] + '%'}">${D.icon}</span>`).join('')}
