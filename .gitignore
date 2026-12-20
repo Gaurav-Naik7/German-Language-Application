@@ -4,6 +4,9 @@ venv/
 __pycache__/
 *.pyc
 
+# Local secrets
+.env
+
 # Editor and OS files
 .vscode/
 .idea/

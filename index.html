@@ -53,8 +53,10 @@
   <script src="js/plan.js"></script>
   <script src="js/app.js"></script>
 
-  <!-- Cloudflare Web Analytics (cookie-free) -->
+  <!-- Cloudflare Web Analytics (cookie-free).
+       The token is injected at deploy time from the CF_ANALYTICS_TOKEN repository secret
+       (see .github/workflows/deploy-pages.yml). Locally the placeholder stays, so local use is not tracked. -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token": "e098d4692d5d427199911c5c9bf08511", "spa": true}'></script>
+          data-cf-beacon='{"token": "__CF_ANALYTICS_TOKEN__", "spa": true}'></script>
 </body>
 </html>
