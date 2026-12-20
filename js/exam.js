@@ -79,6 +79,7 @@
   DL.showExamHome = lvlArg => {
     const plan = DL.state.plan;
     const lvl = lvlArg || (plan && plan.level) || DL.state.settings.level || 'A1';
+    if (DL.proLevelGate(lvl, () => DL.showExamHome(lvlArg))) return;
     const Lv = DL.LEVELS.find(x => x.id === lvl) || DL.LEVELS[0];
     const keys = DL.examSets(lvl);
     const main = $('#main');

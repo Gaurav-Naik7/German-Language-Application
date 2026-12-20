@@ -12,6 +12,14 @@
   DL.STORIES = window.STORIES || [];
   DL.EXAMS = window.EXAMS || {};
 
+  /* B1 and B2 are Pro levels: all their content and pages need a (free) account.
+     A2 mock exams are Pro too (js/pro.js). */
+  DL.PRO_LEVELS = ['B1', 'B2'];
+  DL.isProLevel = lvl => DL.PRO_LEVELS.includes(lvl);
+  /* js/pro.js replaces this: returns true (and shows the sign-in or loading page)
+     when a page of a Pro level is opened without the Pro content */
+  DL.proLevelGate = () => false;
+
   DL.LEVELS = [
     { id: 'A1', name: 'A1 · Anfänger', en: 'Beginner', color: '#1f9d55' },
     { id: 'A2', name: 'A2 · Grundlagen', en: 'Elementary', color: '#3d68a8' },
@@ -443,8 +451,11 @@
      and reference keeps working. resetProContent puts the catalog back (sign-out).
      Only entries that are in the catalog can be filled: loaded data cannot add or
      replace anything else. */
-  const proStubs = { topics: {}, exams: {} };
+  const proStubs = { topics: {}, exams: {}, decks: {}, stories: {} };
+  const deckKey = d => d.level + '|' + d.theme;
   DL.TOPICS.forEach(t => { if (t._pro) proStubs.topics[t.id] = JSON.stringify(t); });
+  DL.VOCAB.forEach(d => { if (d._pro) proStubs.decks[deckKey(d)] = JSON.stringify(d); });
+  DL.STORIES.forEach(s => { if (s._pro) proStubs.stories[s.id] = JSON.stringify(s); });
   Object.keys(DL.EXAMS).forEach(k => { if (DL.EXAMS[k]._pro) proStubs.exams[k] = JSON.stringify(DL.EXAMS[k]); });
   const fill = (obj, src) => { Object.keys(obj).forEach(k => delete obj[k]); Object.assign(obj, src); };
   let proExplain = [];
@@ -454,13 +465,19 @@
       (d.topics || []).forEach(t => { const s = DL.findTopic(t.id); if (s && proStubs.topics[t.id]) fill(s, t); });
       Object.keys(d.exams || {}).forEach(k => { if (proStubs.exams[k]) fill(DL.EXAMS[k], d.exams[k]); });
       Object.keys(d.explain || {}).forEach(k => { if (proStubs.topics[k]) { X[k] = d.explain[k]; proExplain.push(k); } });
+      (d.vocab || []).forEach(v => { const s = DL.VOCAB.find(x => x._pro && deckKey(x) === deckKey(v)); if (s) fill(s, v); });
+      (d.stories || []).forEach(v => { const s = DL.STORIES.find(x => x.id === v.id); if (s && proStubs.stories[v.id]) fill(s, v); });
     });
+    DL._words = null; // word list cache (features.js)
   };
   DL.resetProContent = () => {
     DL.TOPICS.forEach(t => { if (proStubs.topics[t.id]) fill(t, JSON.parse(proStubs.topics[t.id])); });
     Object.keys(proStubs.exams).forEach(k => fill(DL.EXAMS[k], JSON.parse(proStubs.exams[k])));
+    DL.VOCAB.forEach(d => { const k = deckKey(d); if (proStubs.decks[k]) fill(d, JSON.parse(proStubs.decks[k])); });
+    DL.STORIES.forEach(s => { if (proStubs.stories[s.id]) fill(s, JSON.parse(proStubs.stories[s.id])); });
     proExplain.forEach(k => { delete window.EXPLAIN[k]; });
     proExplain = [];
+    DL._words = null;
   };
 
   /* ---------------- confetti ---------------- */

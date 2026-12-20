@@ -28,7 +28,7 @@ Edge or Chrome is recommended. They have the best German voices, and only they s
 | 🏆 **Challenges** | A boss fight per level (mixed medium and hard questions, 25 seconds each, 3 lives) and a Blitz round across all topics. |
 | 🧪 **Mock exams** | **Two complete mock exams per level (A1, A2, B1, B2)**, eight in total, each with Lesen, Hören, Schreiben and Sprechen. They follow the publicly documented exam format: the same parts, task types, number of items, timing and replay rules (e.g. B1 Hören 10/5/7/8 items, B2 Lesen 9/6/6/6/3). **All texts and tasks are original.** Exam conditions mode adds a countdown timer and limits how often you can play the audio. |
 | 🗺️ **Study guide** | The CEFR levels, the grammar topics of each level and the learning methods behind the app. |
-| ⭐ **Pro** | The **A2, B1 and B2 mock exams** and the **B1 and B2 grammar topics** open with a free account (name, email, contact number, password). Everything else is open without an account. Sign-in works on the website, not when `index.html` is opened as a local file. |
+| ⭐ **Pro** | **Everything for B1 and B2** (grammar, vocabulary, stories, listening, speaking, study plan, Exam Center, strategies, mock exams) and the **A2 mock exams** open with a free account (name, email, contact number, password). A1, and A2 apart from its mock exams, is open without an account. Sign-in works on the website, not when `index.html` is opened as a local file. |
 | ⚙️ **Settings** | Your level, daily goal, speech speed (exam goal and date: 🎯 *Exam goal*); export and import of your progress (backup or move to another PC); reset. |
 
 ### Learning principles used
@@ -63,18 +63,20 @@ js/pro.js                Pro accounts: sign-up / sign-in with Firebase, App Chec
 js/firebase-config.example.js  template for js/firebase-config.js (git-ignored; written at deploy time
                          from the FIREBASE_CONFIG repository secret)
 firestore.rules          Firestore security rules (users; proContent readable only when signed in)
-pro-content/             Pro content (B1–B2 grammar and explanations, A2–B2 mock exams). NOT deployed:
+pro-content/             Pro content (B1–B2 grammar, explanations, vocabulary and stories; A2–B2 mock
+                         exams). NOT deployed:
                          uploaded to Firestore by the deploy workflow
-js/data/pro_catalog.js   generated list of the Pro topics and exams (titles, structure; no content)
+js/data/pro_catalog.js   generated list of the Pro topics, decks, stories and exams (titles, counts,
+                         structure; no content)
 scripts/                 build-pro-catalog.js (regenerates the catalog), upload-pro-content.js
 .github/workflows/       tests on pull requests; deploy to GitHub Pages after the tests pass
                          (uploads the Pro content, injects the analytics token and Firebase config)
 tests/                   unit and content tests (npm test)
 package.json             test runner setup only (jsdom); not needed to run the app
-js/data/a1.js … b2.js    grammar topics per level
+js/data/a1.js, a2.js     grammar topics A1, A2 (B1, B2: pro-content/)
 js/data/explain_*.js     "Understand it first" explanations per topic (window.EXPLAIN)
-js/data/vocab.js         vocabulary decks
-js/data/stories.js       illustrated stories
+js/data/vocab.js         vocabulary decks A1, A2 (B1, B2: pro-content/vocab_b1.js …)
+js/data/stories.js       illustrated stories A1, A2 (B1, B2: pro-content/stories_b1.js …)
 js/data/exam_a1.js …     mock exams, set 1 per level
 js/data/exam_a1_2.js …   mock exams, set 2 per level
 backup/v1/               the previous version of the app
@@ -94,7 +96,7 @@ All content is plain JavaScript data in `js/data/`. Add an object to a list and 
 - **Story** (`stories.js`): pages with an emoji scene, text and translation; a glossary; and quiz questions.
 - **Exam** (`exam_*.js`): `EXAMS[key] = { level, set, title, … modules }`; the key is the level for set 1 (`A1`) and `level-set` for further ones (`A1-2`). Modules → parts of type `rf`, `yn`, `mc`, `match`, `form`, `write` or `speak`. See the comment at the top of `js/exam.js`. To add a third set, create `exam_a1_3.js` with key `A1-3` and add its `<script>` tag to `index.html`.
 
-**Pro content** (B1–B2 grammar and explanations, A2–B2 exams) lives in `pro-content/` in the same format, but is not part of the site: do not add those files to `index.html`. After adding or editing a Pro file, run `node scripts/build-pro-catalog.js` (the tests fail if the catalog is out of date). The deploy uploads the content to Firestore; the app loads it after sign-in.
+**Pro content** (B1–B2 grammar, explanations, vocabulary and stories; A2–B2 exams) lives in `pro-content/` in the same format, but is not part of the site: do not add those files to `index.html`. After adding or editing a Pro file, run `node scripts/build-pro-catalog.js` (the tests fail if the catalog is out of date). The deploy uploads the content to Firestore; the app loads it after sign-in.
 
 ### Pro setup (once)
 

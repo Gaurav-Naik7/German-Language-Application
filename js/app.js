@@ -152,6 +152,7 @@
   }
   function showDashboard() {
     const S = DL.state, lvl = S.settings.level;
+    if (DL.proLevelGate(lvl, showDashboard)) return;
     const pl = DL.playerLevel();
     const today = DL.todayXP(), goal = S.settings.goal;
     const ring = Math.min(100, Math.round(today / goal * 100));
@@ -233,6 +234,7 @@
 
   /* ---------------- grammar overview ---------------- */
   function showGrammar(lvl) {
+    if (DL.proLevelGate(lvl, () => showGrammar(lvl))) return;
     const levels = lvl ? DL.LEVELS.filter(L => L.id === lvl) : DL.LEVELS;
     let html = DL.pageHead('📚', 'Grammatik · Grammar', 'Every topic has a clear explanation with tables and examples, three difficulty levels of exercises and a game. A topic is <b>mastered ★</b> when every part reaches 80%.', '', 'Grammar') +
       DL.levelTabs(lvl || 'all', '#/grammar', true) + grammarOfDay(lvl || DL.planLevel());

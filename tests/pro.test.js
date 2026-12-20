@@ -13,11 +13,15 @@ const files = readProFiles();
 const fullTopics = files.flatMap(f => f.data.topics || []);
 const fullExams = Object.assign({}, ...files.map(f => f.data.exams || {}));
 const fullExplain = Object.assign({}, ...files.map(f => f.data.explain || {}));
+const fullDecks = files.flatMap(f => f.data.vocab || []);
+const fullStories = files.flatMap(f => f.data.stories || []);
 
 const TOPIC_KEYS = ['id', 'level', 'icon', 'title', 'summary', '_pro', '_parts'];
 const EXAM_KEYS = ['level', 'set', 'title', 'pass', 'intro', '_pro', 'modules'];
 const MODULE_KEYS = ['title', 'time', 'parts'];
 const PART_KEYS = ['title', 'type', 'size'];
+const DECK_KEYS = ['level', 'theme', 'icon', '_pro', '_n', 'words'];
+const STORY_KEYS = ['id', 'level', 'icon', 'title', 'summary', '_pro', 'pages'];
 const onlyKeys = (obj, allowed, what) => Object.keys(obj).forEach(k => assert.ok(allowed.includes(k), `${what} has "${k}"`));
 
 describe('Pro content is not in the site', () => {
@@ -56,6 +60,35 @@ describe('Pro content is not in the site', () => {
     });
   });
 
+  test('signed out, B1/B2 vocabulary has only names and word counts, no words', () => {
+    const { DL } = loadApp({ pro: false });
+    assert.ok(fullDecks.length > 0);
+    assert.deepEqual(plain(DL.allWords().filter(w => DL.isProLevel(w.level)).map(w => w.key)), []);
+    const stubs = DL.VOCAB.filter(d => d._pro);
+    assert.equal(stubs.length, fullDecks.length);
+    stubs.forEach(d => { onlyKeys(d, DECK_KEYS, 'deck ' + d.theme); assert.equal(d.words.length, 0); });
+  });
+
+  test('signed out, B1/B2 stories have only a title card, no text or quiz', () => {
+    const { DL } = loadApp({ pro: false });
+    assert.ok(fullStories.length > 0);
+    const pro = DL.STORIES.filter(s => DL.isProLevel(s.level));
+    assert.equal(pro.length, fullStories.length);
+    pro.forEach(s => {
+      onlyKeys(s, STORY_KEYS, 'story ' + s.id);
+      assert.equal(s.pages.length, 1);
+      onlyKeys(s.pages[0], ['scene', 'text', 'en'], 'story page ' + s.id);
+      assert.equal(s.pages[0].text + s.pages[0].en, '');
+    });
+  });
+
+  test('every B1/B2 topic, deck and story is Pro', () => {
+    const { DL } = loadApp({ pro: false });
+    DL.TOPICS.filter(t => DL.isProLevel(t.level)).forEach(t => assert.ok(t._pro, t.id));
+    DL.VOCAB.filter(d => DL.isProLevel(d.level)).forEach(d => assert.ok(d._pro, d.theme));
+    DL.STORIES.filter(s => DL.isProLevel(s.level)).forEach(s => assert.ok(s._pro, s.id));
+  });
+
   test('signed out, no Pro explanation is loaded', () => {
     const win = loadApp({ pro: false });
     Object.keys(fullExplain).forEach(id => assert.equal(win.EXPLAIN[id], undefined, id));
@@ -69,6 +102,17 @@ describe('Pro content after sign-in', () => {
     assert.deepEqual(Object.keys(win.DL.EXAMS).filter(k => win.DL.EXAMS[k]._pro), []);
     fullTopics.forEach(t => assert.deepEqual(plain(win.DL.findTopic(t.id)), t));
     Object.keys(fullExplain).forEach(id => assert.ok(win.EXPLAIN[id], 'explanation ' + id));
+    assert.deepEqual(plain(win.DL.VOCAB.filter(d => d._pro)), []);
+    assert.deepEqual(plain(win.DL.STORIES.filter(s => s._pro)), []);
+    fullDecks.forEach(d => assert.deepEqual(plain(win.DL.VOCAB.find(x => x.level === d.level && x.theme === d.theme)), d));
+    fullStories.forEach(s => assert.deepEqual(plain(win.DL.STORIES.find(x => x.id === s.id)), s));
+    assert.ok(win.DL.allWords().some(w => w.level === 'B2'));
+  });
+
+  test('deck and story order is the same with and without the content', () => {
+    const out = loadApp({ pro: false }).DL, inn = loadApp().DL;
+    assert.deepEqual(plain(out.VOCAB.map(d => d.level + '|' + d.theme)), plain(inn.VOCAB.map(d => d.level + '|' + d.theme)));
+    assert.deepEqual(plain(out.STORIES.map(s => s.id)), plain(inn.STORIES.map(s => s.id)));
   });
 
   test('topic order is the same with and without the content', () => {
@@ -89,13 +133,23 @@ describe('Pro content after sign-in', () => {
     });
   });
 
-  test('a signed-out user with saved Pro progress keeps the same scores and plan', () => {
-    const saved = JSON.stringify({ topics: { [fullTopics[0].id]: { d1: 90, d2: 85, d3: 80, game: 100 } }, plan: { level: fullTopics[0].level, date: '', mins: 30 } });
+  test('a signed-out user with saved Pro progress keeps the same scores, word counts, readiness and plan', () => {
+    const w = fullDecks[0];
+    const saved = JSON.stringify({
+      topics: { [fullTopics[0].id]: { d1: 90, d2: 85, d3: 80, game: 100 } }, plan: { level: fullTopics[0].level, date: '', mins: 30 },
+      srs: { [w.level + '|' + w.words[0][0]]: { box: 4, due: '2099-01-01' }, [w.level + '|' + w.words[1][0]]: { box: 1, due: '2099-01-01' } }
+    });
     const out = loadApp({ pro: false, storage: { 'deutschLernen.v2': saved } }).DL;
     const inn = loadApp({ storage: { 'deutschLernen.v2': saved } }).DL;
     assert.equal(out.topicScore(fullTopics[0].id), inn.topicScore(fullTopics[0].id));
     assert.equal(out.isMastered(fullTopics[0].id), inn.isMastered(fullTopics[0].id));
     assert.equal(out.levelScore(fullTopics[0].level), inn.levelScore(fullTopics[0].level));
+    inn.LEVELS.forEach(L => {
+      assert.equal(out.wordCount(L.id), inn.wordCount(L.id), 'words ' + L.id);
+      assert.equal(out.learnedCount(L.id), inn.learnedCount(L.id), 'learned ' + L.id);
+      assert.deepEqual(plain(out.readiness(L.id)), plain(inn.readiness(L.id)), 'readiness ' + L.id);
+    });
+    assert.equal(inn.learnedCount(w.level), 1);
     assert.deepEqual(plain(out.todayPlan().tasks.map(t => t.href)), plain(inn.todayPlan().tasks.map(t => t.href)));
   });
 
@@ -105,6 +159,9 @@ describe('Pro content after sign-in', () => {
     win.DL.resetProContent();
     assert.deepEqual(plain(win.DL.TOPICS), plain(before.DL.TOPICS));
     assert.deepEqual(plain(win.DL.EXAMS), plain(before.DL.EXAMS));
+    assert.deepEqual(plain(win.DL.VOCAB), plain(before.DL.VOCAB));
+    assert.deepEqual(plain(win.DL.STORIES), plain(before.DL.STORIES));
+    assert.deepEqual(plain(win.DL.allWords()), plain(before.DL.allWords()));
     Object.keys(fullExplain).forEach(id => assert.equal(win.EXPLAIN[id], undefined, id));
   });
 

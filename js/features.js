@@ -29,6 +29,12 @@
     })));
     return (DL._words = out);
   };
+  /* number of words of a level (Pro decks that are not loaded carry their count) */
+  DL.wordCount = level => DL.VOCAB.filter(d => d.level === level).reduce((a, d) => a + (d._pro ? d._n : d.words.length), 0);
+  /* learned words (box 3+) of a level; while Pro decks are not loaded, counted from the saved progress */
+  DL.learnedCount = level => DL.VOCAB.some(d => d._pro && d.level === level)
+    ? Object.keys(DL.state.srs).filter(k => k.startsWith(level + '|') && (DL.state.srs[k] || {}).box >= 3).length
+    : DL.allWords().filter(w => w.level === level && (DL.state.srs[w.key] || {}).box >= 3).length;
   /* the same pick for everyone on the same day; changes at midnight */
   const hashStr = x => { let n = 0; for (const c of x) n = (n * 31 + c.charCodeAt(0)) >>> 0; return n; };
   DL.dayPick = (arr, salt) => arr.length ? arr[hashStr(DL.today() + (salt || '')) % arr.length] : null;
@@ -67,6 +73,7 @@
 
   DL.showVocab = (level, theme) => {
     level = level || DL.state.settings.level || 'A1';
+    if (DL.proLevelGate(level, () => DL.showVocab(level, theme))) return;
     const main = $('#main');
     const dueAll = DL.dueWords().length;
     const totalLearned = DL.allWords().filter(isLearned).length;
@@ -230,6 +237,7 @@
      ========================================================= */
   DL.showStories = level => {
     level = level || 'all';
+    if (DL.proLevelGate(level, () => DL.showStories(level))) return;
     const list = DL.STORIES.filter(s => level === 'all' || s.level === level);
     $('#main').innerHTML = DL.pageHead('📖', 'Geschichten · Stories',
       'Short illustrated stories at your level. Read (or just listen), tap underlined words for help, then answer a few questions. Lots of easy, interesting input is one of the best-researched ways to grow vocabulary and feel for grammar.', '', 'Stories') +
@@ -238,7 +246,7 @@
         const sc = DL.state.stories[s.id];
         return `<a class="story-card" href="#/story/${s.id}">
           ${DL.sceneHTML(s.pages[0].scene, 'thumb')}
-          <div class="story-meta"><span class="pill lvl-${s.level}">${s.level}</span>${sc != null ? DL.gradeBadge(sc, 'sm') : ''}</div>
+          <div class="story-meta"><span class="pill lvl-${s.level}">${s.level}</span>${DL.proPill(DL.isProLevel(s.level))}${sc != null ? DL.gradeBadge(sc, 'sm') : ''}</div>
           <div class="tc-title">${s.icon} ${esc(s.title)}</div><div class="tc-sum">${esc(s.summary)}</div></a>`;
       }).join('')}</section>`;
   };
@@ -246,6 +254,7 @@
   DL.showStory = id => {
     const s = DL.STORIES.find(x => x.id === id);
     if (!s) return DL.showStories();
+    if (DL.proLevelGate(s.level, () => DL.showStory(id))) return;
     const main = $('#main');
     let page = 0, player = null, listenOnly = false;
     const glossKeys = Object.keys(s.glossary || {}).sort((a, b) => b.length - a.length);
@@ -414,6 +423,7 @@
 
   DL.showListening = (level) => {
     level = level || DL.state.settings.level || 'A1';
+    if (DL.proLevelGate(level, () => DL.showListening(level))) return;
     const main = $('#main');
     const L = DL.state.listen;
     main.innerHTML = DL.pageHead('🎧', 'Hörtraining · Listening',
@@ -502,6 +512,7 @@
   };
   DL.showSpeaking = level => {
     level = level || DL.state.settings.level || 'A1';
+    if (DL.proLevelGate(level, () => DL.showSpeaking(level))) return;
     const main = $('#main');
     const canRec = DL.hasRecognition();
     main.innerHTML = DL.pageHead('🎤', 'Sprechtraining · Speaking',
@@ -635,6 +646,7 @@
     return shuffle(items).slice(0, 14);
   };
   DL.showDaily = () => {
+    if (DL.proLevelGate(DL.state.settings.level || 'A1', DL.showDaily)) return;
     const main = $('#main');
     const done = DL.state.lastDaily === DL.today();
     main.innerHTML = DL.pageHead('⚡', 'Tagesmix · Daily Mix',

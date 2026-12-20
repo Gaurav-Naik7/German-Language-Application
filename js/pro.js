@@ -1,6 +1,7 @@
 /* =========================================================
    Deutsch Unlocked – Pro: account sign-up / sign-in (Firebase)
-   Pro sections: A2, B1, B2 mock exams and B1, B2 grammar topics.
+   Pro sections: everything for B1 and B2 (grammar, vocabulary, stories,
+   listening, speaking, plan, Exam Center, mock exams) and the A2 mock exams.
    Everything else stays open without an account.
    The Firebase config comes from js/firebase-config.js, which is
    not in the repo: the deploy workflow writes it from the
@@ -16,10 +17,17 @@
   const { $, esc } = DL;
 
   const PRO_EXAM_LEVELS = ['A2', 'B1', 'B2'];
-  const PRO_TOPIC_LEVELS = ['B1', 'B2'];
+  const PRO_TOPIC_LEVELS = DL.PRO_LEVELS; // B1, B2: every page of these levels
   DL.isProTopic = t => !!t && PRO_TOPIC_LEVELS.includes(t.level);
   DL.isProExam = key => PRO_EXAM_LEVELS.includes(DL.examLevel(key));
   DL.isProExamLevel = lvl => PRO_EXAM_LEVELS.includes(lvl);
+  /* called at the top of a level page: for B1/B2 without the Pro content, show the
+     sign-in (or loading) page instead and return true; again() reopens the page */
+  DL.proLevelGate = (lvl, again) => {
+    if (!DL.isProLevel(lvl) || DL.proReady()) return false;
+    DL.proGate(again);
+    return true;
+  };
 
   const SITE_URL = 'https://gaurav-naik7.github.io/German-Language-Application/';
   /* content: none | loading | ready | error (the Pro content from Firestore) */
@@ -75,7 +83,9 @@
 
   const proCounts = () => ({
     exams: Object.keys(DL.EXAMS).filter(DL.isProExam).length,
-    topics: DL.TOPICS.filter(DL.isProTopic).length
+    topics: DL.TOPICS.filter(DL.isProTopic).length,
+    words: DL.PRO_LEVELS.reduce((a, L) => a + DL.wordCount(L), 0),
+    stories: DL.STORIES.filter(s => DL.isProLevel(s.level)).length
   });
 
   /* signed in: load the Pro content; signed out: remove it again */
@@ -135,7 +145,7 @@
     $('#main').innerHTML = DL.pageHead('⭐', 'Pro account', '', '', 'Pro account') + `
       <div class="card pro-account">
         <p>Signed in as <b>${esc(u.displayName || u.email)}</b>${u.displayName ? ` <span class="muted">· ${esc(u.email)}</span>` : ''}</p>
-        <p class="muted">Your account opens ${c.exams} mock exams for A2, B1 and B2 and ${c.topics} grammar topics for B1 and B2.</p>
+        <p class="muted">Your account opens everything for B1 and B2 (${c.topics} grammar topics, ${c.words} words, ${c.stories} stories, listening, speaking and your study plan) and ${c.exams} mock exams for A2, B1 and B2.</p>
         <div class="actions">
           <a class="btn primary" href="#/prep/B1">🎓 Exam Center</a>
           <a class="btn" href="#/grammar/B1">📚 B1 grammar</a>
@@ -154,9 +164,9 @@
           <h3>Pro sections</h3>
           <ul>
             <li>🎓 <b>${c.exams} mock exams</b> for A2, B1 and B2, including single-part training</li>
-            <li>📚 <b>${c.topics} grammar topics</b> for B1 and B2</li>
+            <li>📚 <b>Everything for B1 and B2</b>: ${c.topics} grammar topics, ${c.words} words, ${c.stories} stories, listening, speaking, your study plan and exam strategies</li>
           </ul>
-          <p class="muted small">A1 and A2 grammar, the A1 mock exams and all other features stay open without an account.</p>
+          <p class="muted small">Everything for A1, and everything for A2 except its mock exams, stays open without an account.</p>
         </div>
         <div class="card pro-form">
           ${pro.enabled ? `<div class="pro-tabs" role="tablist">

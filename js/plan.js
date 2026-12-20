@@ -32,8 +32,7 @@
       return { m, v: mock != null ? mock : part, src: mock != null ? 'mock exam' : part != null ? 'part training' : null };
     });
     const grammar = DL.levelScore(lvl);
-    const words = DL.allWords().filter(w => w.level === lvl);
-    const vocab = DL.pctOf(words.filter(w => (DL.state.srs[w.key] || {}).box >= 3).length, words.length);
+    const vocab = DL.pctOf(DL.learnedCount(lvl), DL.wordCount(lvl));
     const base = Math.round(0.6 * grammar + 0.4 * vocab);
     const measured = skills.filter(s => s.v != null);
     const overall = Math.round(0.75 * skills.reduce((a, s) => a + (s.v || 0), 0) / skills.length + 0.25 * base);
@@ -198,10 +197,10 @@
       const started = R.measured || R.grammar || R.vocab;
       return `<div class="ov-lvl ${isGoal ? 'goal' : ''}" style="--lc:${L.color}">
         ${isGoal ? '<span class="ov-badge">Your goal</span>' : ''}
-        <div class="ov-lvl-h"><span class="ov-lvl-id">${L.id}</span><span>${L.en}</span></div>
+        <div class="ov-lvl-h"><span class="ov-lvl-id">${L.id}</span><span>${L.en}</span>${DL.proPill ? DL.proPill(DL.isProLevel(L.id)) : ''}</div>
         <div class="ov-can-h">You will be able to</div>
         <ul class="ov-can">${CAN[L.id].map(c => `<li>${c}</li>`).join('')}</ul>
-        <div class="ov-stats"><span><b>${DL.TOPICS.filter(t => t.level === L.id).length}</b> topics</span><span><b>${DL.allWords().filter(w => w.level === L.id).length}</b> words</span><span><b>${sets.length}</b> mock exams</span><span><b>${nParts}</b> exam parts</span></div>
+        <div class="ov-stats"><span><b>${DL.TOPICS.filter(t => t.level === L.id).length}</b> topics</span><span><b>${DL.wordCount(L.id)}</b> words</span><span><b>${sets.length}</b> mock exams</span><span><b>${nParts}</b> exam parts</span></div>
         ${started ? `<div class="ov-prog"><span class="mini-bar"><span style="width:${R.overall}%;background:${L.color}"></span></span><small>${R.overall}% ready</small></div>` : ''}
         <div class="ov-lvl-a">${isGoal
           ? `<a class="btn primary" href="#/today">Open my plan</a><a class="ov-link" href="#/prep/${L.id}">Exam Center ›</a>`
@@ -304,6 +303,7 @@
   DL.showHome = () => {
     const main = $('#main');
     if (!DL.state.plan || DL.state.plan.skipped) return DL.showStart();
+    if (DL.proLevelGate(DL.planLevel(), DL.showHome)) return;
     const P = DL.state.plan, lvl = DL.planLevel(), Lv = DL.LEVELS.find(L => L.id === lvl);
     const d = daysLeft(P.date);
     const { tasks, phase: ph, R } = DL.todayPlan();
@@ -392,6 +392,7 @@
   };
   DL.showStrategy = lvlArg => {
     const lvl = lvlArg || DL.planLevel();
+    if (DL.proLevelGate(lvl, () => DL.showStrategy(lvlArg))) return;
     const fmt = DL.examFormat(lvl);
     $('#main').innerHTML = DL.pageHead('📋', 'Strategies & phrases', `Everything about the ${lvl} exam on one page: format, how to approach each module and phrases to learn by heart.`, '', `<a href="#/prep/${lvl}">Exam Center</a> › Strategies`) +
       DL.levelTabs(lvl, '#/strategy') +
