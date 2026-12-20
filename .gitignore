@@ -10,6 +10,9 @@ node_modules/
 # Local secrets
 .env
 js/firebase-config.js
+# Google service account keys (FIREBASE_SERVICE_ACCOUNT): only ever as a repository secret
+*service-account*.json
+*firebase-adminsdk*.json
 
 # Editor and OS files
 .vscode/

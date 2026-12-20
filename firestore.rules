@@ -1,6 +1,7 @@
 rules_version = '2';
 // Paste into Firebase console → Firestore Database → Rules, then Publish.
-// Each signed-in user may create (once) and read only their own profile document.
+// Each signed-in user may create (once) and read only their own profile document,
+// and read the Pro content.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
@@ -15,6 +16,13 @@ service cloud.firestore {
         && request.resource.data.consent == true
         && request.resource.data.createdAt == request.time;
       allow update, delete: if false;
+    }
+    // Pro content (B1–B2 grammar, A2–B2 mock exams): any signed-in user may read it.
+    // Nobody can write it from the app: the deploy workflow uploads it with a service
+    // account (scripts/upload-pro-content.js), which is not bound by these rules.
+    match /proContent/{doc} {
+      allow read: if request.auth != null;
+      allow write: if false;
     }
     match /{document=**} {
       allow read, write: if false;

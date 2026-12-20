@@ -4,7 +4,11 @@
    Everything else stays open without an account.
    The Firebase config comes from js/firebase-config.js, which is
    not in the repo: the deploy workflow writes it from the
-   FIREBASE_CONFIG repository secret.
+   FIREBASE_CONFIG repository secret. An optional appCheckSiteKey
+   in that config (reCAPTCHA v3 site key) turns on Firebase App Check.
+   The Pro content is not part of the site: after sign-in it is
+   loaded from Firestore (collection proContent, readable only when
+   signed in) and filled into the catalog (DL.applyProContent).
    ========================================================= */
 (function () {
   'use strict';
@@ -18,10 +22,12 @@
   DL.isProExamLevel = lvl => PRO_EXAM_LEVELS.includes(lvl);
 
   const SITE_URL = 'https://gaurav-naik7.github.io/German-Language-Application/';
-  const pro = DL.pro = { enabled: false, ready: false, user: null, busy: false };
+  /* content: none | loading | ready | error (the Pro content from Firestore) */
+  const pro = DL.pro = { enabled: false, ready: false, user: null, busy: false, content: 'none' };
   /* Firebase sign-in needs a web address: it does not run when index.html is opened as a local file */
   const isLocalFile = location.protocol === 'file:';
   DL.isPro = () => !!pro.user;
+  DL.proReady = () => !!pro.user && pro.content === 'ready';
   /* first name for greetings: display name, else the part of the email before @ */
   DL.proName = () => {
     const u = pro.user;
@@ -34,7 +40,17 @@
   let auth = null, db = null;
   try {
     if (!isLocalFile && window.firebase && window.FIREBASE_CONFIG) {
-      firebase.initializeApp(window.FIREBASE_CONFIG);
+      const cfg = Object.assign({}, window.FIREBASE_CONFIG);
+      const appCheckKey = cfg.appCheckSiteKey;
+      delete cfg.appCheckSiteKey;
+      firebase.initializeApp(cfg);
+      /* App Check: Firebase only answers requests from this website (blocks scripts that copy
+         content with the config). On localhost a debug token is printed in the console: add it
+         in Firebase console → App Check → Manage debug tokens. */
+      if (appCheckKey && firebase.appCheck) {
+        if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+        firebase.appCheck().activate(new firebase.appCheck.ReCaptchaV3Provider(appCheckKey), true);
+      }
       auth = firebase.auth();
       db = firebase.firestore();
       pro.enabled = true;
@@ -44,7 +60,7 @@
         pro.enabled = true;
         if (pro.busy) return; // sign-up in progress: it routes itself when done
         const changed = (u && u.uid) !== (pro.user && pro.user.uid);
-        pro.user = u;
+        setUser(u);
         if ((first || changed) && DL.route) DL.route();
       });
     }
@@ -62,9 +78,47 @@
     topics: DL.TOPICS.filter(DL.isProTopic).length
   });
 
+  /* signed in: load the Pro content; signed out: remove it again */
+  let ticket = 0;
+  function setUser(u) {
+    pro.user = u;
+    if (u) return loadContent();
+    ticket++; // a load still running is ignored
+    if (pro.content !== 'none') DL.resetProContent();
+    pro.content = 'none';
+  }
+  function loadContent() {
+    if (!db || pro.content === 'loading' || pro.content === 'ready') return;
+    const my = ++ticket;
+    pro.content = 'loading';
+    db.collection('proContent').get().then(snap => {
+      if (my !== ticket) return;
+      DL.applyProContent(snap.docs.map(d => JSON.parse(d.data().data)));
+      pro.content = 'ready';
+    }).catch(e => {
+      if (my !== ticket) return;
+      console.error('Pro content could not be loaded', e);
+      pro.content = 'error';
+    }).then(() => {
+      // re-render only a Pro page that is waiting for the content, never a page in use
+      if (my === ticket && document.querySelector('#main .pro-wait') && DL.route) DL.route();
+    });
+  }
+
   /* router helper: render the page if signed in, otherwise show the sign-up / sign-in page */
   DL.proGate = render => {
-    if (pro.user) return render();
+    if (pro.user) {
+      if (pro.content === 'ready') return render();
+      if (pro.content === 'error') {
+        $('#main').innerHTML = `<div class="card pro-wait"><p>The Pro content could not be loaded. Check your internet connection and try again.</p>
+          <button class="btn primary" id="proRetry">Try again</button></div>`;
+        $('#proRetry').onclick = () => { pro.content = 'none'; DL.route(); };
+        return;
+      }
+      $('#main').innerHTML = `<div class="card pro-wait"><p class="muted">Loading the Pro content…</p></div>`;
+      loadContent();
+      return;
+    }
     if (!pro.ready) {
       $('#main').innerHTML = `<div class="card pro-wait"><p class="muted">Checking your account…</p></div>`;
       return;
@@ -203,7 +257,7 @@
       return msg(e && e.code && e.code.startsWith('auth/') ? errText(e) : 'Your details could not be saved. Please try again.');
     }
     pro.busy = false;
-    pro.user = auth.currentUser;
+    setUser(auth.currentUser);
     DL.route();
   }
 

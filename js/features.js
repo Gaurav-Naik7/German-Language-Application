@@ -706,7 +706,7 @@
         const won = b != null && b >= 70;
         return `<div class="boss ${won ? 'won' : ''}" style="--lc:${L.color}">
           <div class="boss-ico">${won ? '🏆' : ['🐉', '🦁', '🦅', '🐺'][DL.LEVELS.indexOf(L)]}</div>
-          <div class="boss-t">${L.name}</div>
+          <div class="boss-t">${L.name} ${DL.proPill(DL.isProTopic({ level: L.id }))}</div>
           <div class="muted small">${DL.TOPICS.filter(t => t.level === L.id).length} topics · best ${b == null ? '–' : b + '%'}</div>
           <button class="btn primary" data-l="${L.id}">⚔️ Fight</button></div>`;
       }).join('')}</section>
@@ -718,6 +718,8 @@
     $$('.boss button', main).forEach(b => {
       b.onclick = () => {
         const lv = b.dataset.l;
+        // B1/B2 questions are Pro content: loaded only after sign-in
+        if (DL.isProTopic({ level: lv }) && !DL.proReady()) { location.hash = '#/pro'; return; }
         const ts = DL.TOPICS.filter(t => t.level === lv);
         const items = shuffle(ts.flatMap(t => DL.itemsOf(t, 2).concat(DL.itemsOf(t, 3)))).filter(x => DL.kindOf(x) !== 'order').slice(0, 15);
         open();

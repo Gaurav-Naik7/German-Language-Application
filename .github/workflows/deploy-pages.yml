@@ -27,6 +27,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Pro content (pro-content/) is never part of the site: it goes to Firestore,
+      # where only signed-in users can read it. Uploaded before the site is deployed,
+      # so the new site never asks for content that is not there yet.
+      - name: Upload Pro content to Firestore
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/upload-pro-content.js
+
       - name: Build site folder
         run: |
           mkdir _site

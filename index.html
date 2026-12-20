@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Security: the browser only runs scripts from this site, Firebase (gstatic) and Cloudflare Analytics,
+  <!-- Security: the browser only runs scripts from this site, Firebase (gstatic), reCAPTCHA for App Check (google.com) and Cloudflare Analytics,
        and only talks to Firebase/Google APIs and Web3Forms (contact form). If you add a new external service, add its address here.
        If the Firebase authDomain becomes your own domain, sign-in still works ('self' covers it). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://cloudflareinsights.com https://api.web3forms.com; frame-src 'self' https://*.firebaseapp.com https://*.web.app; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://cloudflareinsights.com https://api.web3forms.com; frame-src 'self' https://*.firebaseapp.com https://*.web.app https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <!-- Contact form (Overview page): Web3Forms access key, injected at deploy time from the
        WEB3FORMS_KEY repository secret. The key only maps to the receiving inbox; that address
@@ -38,22 +38,15 @@
   <!-- content -->
   <script src="js/data/a1.js"></script>
   <script src="js/data/a2.js"></script>
-  <script src="js/data/b1.js"></script>
-  <script src="js/data/b2.js"></script>
   <script src="js/data/explain_a1.js"></script>
   <script src="js/data/explain_a2.js"></script>
-  <script src="js/data/explain_b1.js"></script>
-  <script src="js/data/explain_b2.js"></script>
   <script src="js/data/vocab.js"></script>
   <script src="js/data/stories.js"></script>
   <script src="js/data/exam_a1.js"></script>
-  <script src="js/data/exam_a2.js"></script>
-  <script src="js/data/exam_b1.js"></script>
-  <script src="js/data/exam_b2.js"></script>
   <script src="js/data/exam_a1_2.js"></script>
-  <script src="js/data/exam_a2_2.js"></script>
-  <script src="js/data/exam_b1_2.js"></script>
-  <script src="js/data/exam_b2_2.js"></script>
+  <!-- Pro topics and exams: catalog only (titles, structure). The content is loaded from
+       Firestore after sign-in (js/pro.js); its source is pro-content/, which is not deployed. -->
+  <script src="js/data/pro_catalog.js"></script>
   <!-- app -->
   <script src="js/core.js"></script>
   <script src="js/engines.js"></script>
@@ -67,6 +60,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" integrity="sha384-Ke0FJhH7LyRqDxZ0wt+/OXV38yfQVu7g9VPEEGjYmB4RVOY/ta04uecRhsMwT7V3" crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check-compat.js" integrity="sha384-Tsd7RAB2e2isM7pHHNFd4hZbrHBtszy6x4HCQqkLDM7PTHvRAjrMZKBOP2ntQDqc" crossorigin="anonymous"></script>
   <script src="js/firebase-config.js"></script>
   <script src="js/pro.js"></script>
   <script src="js/app.js"></script>

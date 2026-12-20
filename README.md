@@ -58,12 +58,17 @@ js/features.js           vocabulary, stories, listening, speaking, daily mix, mi
 js/exam.js               mock exam engine, Exam Center, single-part training
 js/plan.js               exam goal, readiness, today's plan, home page, strategies & phrases
 js/app.js                navigation, router, progress page, topic pages, study guide, settings
-js/pro.js                Pro accounts: sign-up / sign-in with Firebase, gate for the Pro sections
+js/pro.js                Pro accounts: sign-up / sign-in with Firebase, App Check, gate for the Pro
+                         sections; loads the Pro content from Firestore after sign-in
 js/firebase-config.example.js  template for js/firebase-config.js (git-ignored; written at deploy time
                          from the FIREBASE_CONFIG repository secret)
-firestore.rules          Firestore security rules for the users collection
+firestore.rules          Firestore security rules (users; proContent readable only when signed in)
+pro-content/             Pro content (B1–B2 grammar and explanations, A2–B2 mock exams). NOT deployed:
+                         uploaded to Firestore by the deploy workflow
+js/data/pro_catalog.js   generated list of the Pro topics and exams (titles, structure; no content)
+scripts/                 build-pro-catalog.js (regenerates the catalog), upload-pro-content.js
 .github/workflows/       tests on pull requests; deploy to GitHub Pages after the tests pass
-                         (injects the analytics token and Firebase config)
+                         (uploads the Pro content, injects the analytics token and Firebase config)
 tests/                   unit and content tests (npm test)
 package.json             test runner setup only (jsdom); not needed to run the app
 js/data/a1.js … b2.js    grammar topics per level
@@ -89,6 +94,15 @@ All content is plain JavaScript data in `js/data/`. Add an object to a list and 
 - **Story** (`stories.js`): pages with an emoji scene, text and translation; a glossary; and quiz questions.
 - **Exam** (`exam_*.js`): `EXAMS[key] = { level, set, title, … modules }`; the key is the level for set 1 (`A1`) and `level-set` for further ones (`A1-2`). Modules → parts of type `rf`, `yn`, `mc`, `match`, `form`, `write` or `speak`. See the comment at the top of `js/exam.js`. To add a third set, create `exam_a1_3.js` with key `A1-3` and add its `<script>` tag to `index.html`.
 
+**Pro content** (B1–B2 grammar and explanations, A2–B2 exams) lives in `pro-content/` in the same format, but is not part of the site: do not add those files to `index.html`. After adding or editing a Pro file, run `node scripts/build-pro-catalog.js` (the tests fail if the catalog is out of date). The deploy uploads the content to Firestore; the app loads it after sign-in.
+
+### Pro setup (once)
+
+1. **Firestore rules**: paste `firestore.rules` into Firebase console → Firestore Database → Rules and publish.
+2. **Upload key**: create a Google service account with only the role *Cloud Datastore User* (Google Cloud console → IAM → Service accounts), create a JSON key, save its content as the repository secret `FIREBASE_SERVICE_ACCOUNT`, then delete the downloaded file.
+3. **App Check**: Firebase console → App Check → register the web app with reCAPTCHA v3 (add your domains on the reCAPTCHA site). Add the site key to the `FIREBASE_CONFIG` secret as `"appCheckSiteKey"`. Watch the App Check metrics for a few days, then press **Enforce** for Cloud Firestore and Authentication. For local testing, add the debug token printed in the browser console under App Check → Manage debug tokens.
+4. **Budget alert**: Google Cloud console → Billing → Budgets & alerts, so an unusual number of reads (someone scraping) is noticed.
+
 ## Tests
 
 Unit tests live in `tests/` and use Node's built-in test runner plus [jsdom](https://github.com/jsdom/jsdom) (a browser window in Node). They need [Node.js](https://nodejs.org) 20 or newer; the site itself still has no build step.
@@ -100,8 +114,9 @@ npm test
 
 - `tests/core.test.js`: answer checking (`DL.norm`), dates, grades, saved progress, XP and streak, best scores, mistake notebook, topic scores.
 - `tests/logic.test.js`: exercise solutions, German numbers, vocabulary repetition, exam scores, readiness and today's plan.
-- `tests/content.test.js`: checks every file in `js/data/`: unique ids, answer indexes in range, one answer per gap, no duplicate words per level, valid exam part types, and every data file loaded by `index.html`. Run it after adding or editing content.
-- `tests/helpers/load-app.js`: loads the scripts the way `index.html` does (without `pro.js` and `app.js`) into a fresh window for each test.
+- `tests/pro.test.js`: the site holds no Pro content (only the up-to-date catalog), and with the content loaded or removed, scores, plans and exam times stay the same.
+- `tests/content.test.js`: checks every file in `js/data/` and `pro-content/`: unique ids, answer indexes in range, one answer per gap, no duplicate words per level, valid exam part types, and every data file loaded by `index.html`. Run it after adding or editing content.
+- `tests/helpers/load-app.js`: loads the scripts the way `index.html` does (without `pro.js` and `app.js`) into a fresh window for each test, then fills in the Pro content (`loadApp({ pro: false })`: signed-out view).
 
 On GitHub the tests run on every pull request to `master` (workflow `.github/workflows/test.yml`), and the deploy to GitHub Pages runs only after they pass.
 

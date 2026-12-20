@@ -57,8 +57,9 @@
     });
     return vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
   };
-  /* how many "points" a part is: items, form fields or 1 for a writing/speaking task */
-  const partSize = p => (p.items && p.items.length) || (p.fields && p.fields.length) || 1;
+  /* how many "points" a part is: items, form fields or 1 for a writing/speaking task
+     (size: the same count, stored in the Pro catalog while the exam is not loaded) */
+  const partSize = p => (p.items && p.items.length) || (p.fields && p.fields.length) || p.size || 1;
   DL.partMinutes = (mod, pi) => {
     const total = mod.parts.reduce((a, p) => a + partSize(p), 0);
     const share = (p => p.type === 'write' || p.type === 'speak' ? 1 / mod.parts.length : partSize(p) / total)(mod.parts[pi]);

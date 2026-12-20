@@ -398,6 +398,7 @@
   /* ---------------- topic scores ---------------- */
   DL.findTopic = id => DL.TOPICS.find(t => t.id === id);
   DL.topicParts = t => {
+    if (t._parts) return t._parts.slice(); // Pro catalog entry: content not loaded (see below)
     const parts = ['d1', 'd2', 'd3'].filter((k, i) => (t[DL.DIFFS[i].key] || []).length);
     if (t.game) parts.push('game');
     return parts;
@@ -433,6 +434,33 @@
     if (!t) return null;
     const it = (t[DL.DIFFS[ref.d - 1].key] || [])[ref.i];
     return it ? Object.assign({}, it, { d: ref.d, _topic: t, _ref: ref }) : null;
+  };
+
+  /* ---------------- Pro content ----------------
+     The site only ships a catalog of the Pro topics and exams (js/data/pro_catalog.js:
+     marked _pro, no exercises or answers). After sign-in, js/pro.js loads the content
+     from Firestore and applyProContent fills the catalog entries in place, so every list
+     and reference keeps working. resetProContent puts the catalog back (sign-out).
+     Only entries that are in the catalog can be filled: loaded data cannot add or
+     replace anything else. */
+  const proStubs = { topics: {}, exams: {} };
+  DL.TOPICS.forEach(t => { if (t._pro) proStubs.topics[t.id] = JSON.stringify(t); });
+  Object.keys(DL.EXAMS).forEach(k => { if (DL.EXAMS[k]._pro) proStubs.exams[k] = JSON.stringify(DL.EXAMS[k]); });
+  const fill = (obj, src) => { Object.keys(obj).forEach(k => delete obj[k]); Object.assign(obj, src); };
+  let proExplain = [];
+  DL.applyProContent = list => {
+    const X = window.EXPLAIN = window.EXPLAIN || {};
+    list.forEach(d => {
+      (d.topics || []).forEach(t => { const s = DL.findTopic(t.id); if (s && proStubs.topics[t.id]) fill(s, t); });
+      Object.keys(d.exams || {}).forEach(k => { if (proStubs.exams[k]) fill(DL.EXAMS[k], d.exams[k]); });
+      Object.keys(d.explain || {}).forEach(k => { if (proStubs.topics[k]) { X[k] = d.explain[k]; proExplain.push(k); } });
+    });
+  };
+  DL.resetProContent = () => {
+    DL.TOPICS.forEach(t => { if (proStubs.topics[t.id]) fill(t, JSON.parse(proStubs.topics[t.id])); });
+    Object.keys(proStubs.exams).forEach(k => fill(DL.EXAMS[k], JSON.parse(proStubs.exams[k])));
+    proExplain.forEach(k => { delete window.EXPLAIN[k]; });
+    proExplain = [];
   };
 
   /* ---------------- confetti ---------------- */

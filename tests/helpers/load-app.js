@@ -6,6 +6,10 @@
      const { loadApp } = require('./helpers/load-app');
      const win = loadApp();          // win.DL is the app
      const win = loadApp({ storage: { 'deutschLernen.v2': '{"xp":5}' } });
+     const win = loadApp({ pro: false });   // signed out: Pro catalog only
+
+   By default the Pro content (pro-content/) is filled in with DL.applyProContent,
+   the way js/pro.js does after sign-in, so the tests see all content.
 
    Only the content and logic scripts are loaded. js/pro.js (Firebase) and
    js/app.js (router, renders the page on load) are left out. */
@@ -13,6 +17,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { after } = require('node:test');
 const { JSDOM } = require('jsdom');
+const { readProFiles } = require('../../scripts/pro-content');
 
 /* close every window when a test file is done, so open timers
    (e.g. the XP toast) do not keep the test run waiting */
@@ -36,7 +41,8 @@ function source(rel) {
   return cache.get(rel);
 }
 
-function loadApp({ storage = {} } = {}) {
+let proJSON = null;
+function loadApp({ storage = {}, pro = true } = {}) {
   const dom = new JSDOM('<!DOCTYPE html><html><body></body></html>', {
     url: 'http://localhost/',
     runScripts: 'outside-only'
@@ -47,6 +53,10 @@ function loadApp({ storage = {} } = {}) {
   for (const rel of scriptList()) {
     if (LEAVE_OUT.has(rel)) continue;
     win.eval(source(rel) + '\n//# sourceURL=' + rel);
+  }
+  if (pro) {
+    proJSON = proJSON || JSON.stringify(readProFiles().map(f => f.data));
+    win.DL.applyProContent(win.JSON.parse(proJSON));
   }
   return win;
 }

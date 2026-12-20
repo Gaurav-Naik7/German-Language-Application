@@ -7,5 +7,7 @@ window.FIREBASE_CONFIG = {
   projectId: "your-project",
   storageBucket: "your-project.appspot.com",
   messagingSenderId: "…",
-  appId: "…"
+  appId: "…",
+  // optional: reCAPTCHA v3 site key for Firebase App Check (Firebase console → App Check)
+  appCheckSiteKey: "…"
 };
