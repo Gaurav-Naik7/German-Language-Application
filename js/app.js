@@ -15,6 +15,9 @@
     const ring = Math.min(100, Math.round(today / goal * 100));
     const P = DL.state.plan, dl = DL.planDaysLeft();
     $('#overall').innerHTML = `
+      ${DL.isPro()
+        ? `<a class="hdr-acct in" href="#/pro" title="Signed in · Pro sections unlocked"><span class="hdr-av">${esc(DL.proName().charAt(0).toUpperCase())}</span><span class="hdr-acct-n">${esc(DL.proName())}</span><span class="hdr-pro">PRO</span></a>`
+        : `<a class="hdr-acct" href="#/pro" title="Not signed in · sign in to open the Pro sections"><span class="hdr-out-ico" aria-hidden="true">👤</span><span class="hdr-acct-n">Sign in</span></a>`}
       ${P && !P.skipped ? `<a class="hdr-plan" href="#/today" title="Your plan for today">🎯 ${P.level}${dl != null && dl >= 0 ? ` · <b>${dl}</b> d` : ''}</a>` : ''}
       <span class="hdr-streak" title="Daily streak: days in a row with practice">🔥 <b>${DL.currentStreak()}</b></span>
       <span class="hdr-goal" title="Today: ${today} / ${goal} XP"><span class="ring" style="--p:${ring}"><span>${ring >= 100 ? '✓' : ring + '%'}</span></span></span>

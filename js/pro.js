@@ -22,6 +22,12 @@
   /* Firebase sign-in needs a web address: it does not run when index.html is opened as a local file */
   const isLocalFile = location.protocol === 'file:';
   DL.isPro = () => !!pro.user;
+  /* first name for greetings: display name, else the part of the email before @ */
+  DL.proName = () => {
+    const u = pro.user;
+    if (!u) return '';
+    return (u.displayName || '').trim().split(/\s+/)[0] || (u.email || '').split('@')[0];
+  };
   /* small "PRO" pill for locked items, only while signed out */
   DL.proPill = locked => locked && !pro.user ? '<span class="pro-pill" title="Free account needed">PRO</span>' : '';
 
@@ -129,13 +135,20 @@
         field('pEmail', 'Email', 'email', 'email', 'required') +
         field('pPhone', 'Contact number', 'tel', 'tel', 'maxlength="30" placeholder="+49 151 23456789" required') +
         field('pPass', 'Password <small class="muted">(at least 6 characters)</small>', 'password', 'new-password', 'minlength="6" required') +
-        `<label class="pro-consent"><input id="pConsent" type="checkbox"> <span>I agree that Deutsch Unlocked stores my name, email and contact number for my account.</span></label>`
+        `<label class="pro-consent"><input id="pConsent" type="checkbox" required> <span>I agree that Deutsch Unlocked stores my name, email and contact number for my account.</span></label>`
       : field('pEmail', 'Email', 'email', 'email', 'required') +
         field('pPass', 'Password', 'password', 'current-password', 'required') +
         `<button type="button" class="pro-link" id="pForgot">Forgot password?</button>`) +
       `<p class="pro-msg" id="pMsg" role="alert"></p>
       <button type="submit" class="btn primary big" id="pGo">${mode === 'up' ? 'Create account' : 'Sign in'}</button>`;
     f.onsubmit = e => { e.preventDefault(); mode === 'up' ? signUp() : signIn(); };
+    // consent is mandatory: the button stays disabled until the box is ticked
+    const cb = $('#pConsent');
+    if (cb) {
+      const sync = () => { $('#pGo').disabled = !cb.checked; };
+      cb.onchange = sync;
+      sync();
+    }
     const fg = $('#pForgot');
     if (fg) fg.onclick = forgot;
   }
@@ -186,7 +199,7 @@
       // if the account was created but the details could not be saved, remove it so sign-up can be retried
       if (cred && cred.user) { try { await cred.user.delete(); } catch (_) { /* ignore */ } }
       pro.busy = false;
-      busy(false);
+      busy(!$('#pConsent').checked);
       return msg(e && e.code && e.code.startsWith('auth/') ? errText(e) : 'Your details could not be saved. Please try again.');
     }
     pro.busy = false;

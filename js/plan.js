@@ -169,6 +169,7 @@
     main.innerHTML = `
     <section class="ov-hero">
       <div class="ov-text">
+        ${DL.isPro() ? `<p class="ov-welcome">👋 Welcome, <b>${esc(DL.proName())}</b> <span class="ov-welcome-s">· Pro sections unlocked</span></p>` : ''}
         <span class="ov-chip"><span class="flag"><i></i><i></i><i></i></span>German A1 – B2 · with exam preparation</span>
         <h1>Learn German step by step, <span class="ov-hl">and feel ready for any exam.</span></h1>
         <p class="ov-lead">Grammar that finally makes sense, words that stick, stories, listening and speaking. A little every day, in a clear plan. Have an exam coming up? Add the date and the plan prepares you for it.</p>
