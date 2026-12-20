@@ -50,7 +50,6 @@
       ${link('#/plan', 'plan', '🎯', 'My goal')}
       ${link('#/guide', 'guide', '🗺️', 'Study guide')}
       ${link('#/settings', 'settings', '⚙️', 'Settings')}
-      ${link('#/pro', 'pro', '⭐', DL.isPro() ? 'Pro account' : 'Sign in · Pro')}
       <div class="nav-level">Grammar topics</div>`;
     DL.LEVELS.forEach(L => {
       const ts = DL.TOPICS.filter(t => t.level === L.id);
