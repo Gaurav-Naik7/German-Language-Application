@@ -116,7 +116,7 @@
         </section>
       </div>
       <section class="panel">
-        <div class="panel-h"><h2>${lvl} format at a glance</h2><a class="btn small-btn" href="#/strategy/${lvl}">📋 Strategies & phrases ›</a></div>
+        <div class="panel-h"><h2>${lvl} format at a glance</h2></div>
         <table class="mini-table fmt"><tr><th>Module</th><th>Parts</th><th>Items per part</th><th>Time</th></tr>
           ${DL.examFormat(lvl).map(f => `<tr><td>${f.m.icon} ${f.m.de}</td><td>${f.parts}</td><td>${f.items}</td><td>${f.time} min</td></tr>`).join('')}</table>
         <p class="muted small">Reading and listening are marked automatically with explanations and transcripts. Writing and speaking come with a model answer, an automatic checklist and a self-assessment with four criteria.</p>
@@ -131,7 +131,7 @@
     const others = DL.examSets(DL.examLevel(lvl)).filter(k => k !== lvl);
     const lv = DL.examLevel(lvl);
     $('#main').innerHTML = DL.pageHead('🎓', esc(DL.examLabel(lvl)), ex.intro || '', `${DL.gradeBadge(total, 'big')}<small>${total == null ? 'not started' : 'average ' + total + '%'}</small>`, `<a href="#/prep/${lv}">Exam Center ${lv}</a>`) +
-      (others.length ? `<p class="muted">Also available: ${others.map(k => `<a href="#/exam/${k}">${esc(DL.examLabel(k))}</a>`).join(' · ')} · <a href="#/strategy/${lv}">Strategies & phrases</a></p>` : '') +
+      (others.length ? `<p class="muted">Also available: ${others.map(k => `<a href="#/exam/${k}">${esc(DL.examLabel(k))}</a>`).join(' · ')}</p>` : '') +
       `<section class="mod-grid">${MODS.map(m => {
         const mod = ex.modules[m.id];
         if (!mod) return '';

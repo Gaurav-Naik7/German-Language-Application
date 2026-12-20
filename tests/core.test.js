@@ -171,13 +171,13 @@ describe('saved progress (localStorage)', () => {
     assert.equal(DL.state.xp, 0);
     assert.deepEqual(plain(DL.state.mistakes), []);
     assert.equal(DL.state.plan.level, 'A1');
-    assert.equal(DL.state.plan.date, '');
+    assert.equal(DL.state.plan.date, undefined);
     assert.match(DL.state.plan.since, /^\d{4}-\d{2}-\d{2}$/);
-    assert.equal(DL.state.plan.mins, 30);
+    assert.equal(DL.state.plan.mins, undefined);
   });
 
   test('valid saved values pass the check unchanged', () => {
-    const plan = { level: 'B2', date: '2027-03-01', since: '2026-12-01', mins: 45 };
+    const plan = { level: 'B2', since: '2026-12-01' };
     const { DL } = loadApp({ storage: { [KEY]: JSON.stringify({ xp: 7, settings: { level: 'B1', goal: 150, rate: 1.1 }, plan }) } });
     assert.equal(DL.state.settings.level, 'B1');
     assert.equal(DL.state.settings.goal, 150);

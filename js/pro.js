@@ -164,7 +164,7 @@
           <h3>Pro sections</h3>
           <ul>
             <li>🎓 <b>${c.exams} mock exams</b> for A2, B1 and B2, including single-part training</li>
-            <li>📚 <b>Everything for B1 and B2</b>: ${c.topics} grammar topics, ${c.words} words, ${c.stories} stories, listening, speaking, your study plan and exam strategies</li>
+            <li>📚 <b>Everything for B1 and B2</b>: ${c.topics} grammar topics, ${c.words} words, ${c.stories} stories, listening, speaking, and your study plan</li>
           </ul>
           <p class="muted small">Everything for A1, and everything for A2 except its mock exams, stays open without an account.</p>
         </div>

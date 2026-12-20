@@ -13,12 +13,12 @@
     const pl = DL.playerLevel();
     const today = DL.todayXP(), goal = DL.state.settings.goal;
     const ring = Math.min(100, Math.round(today / goal * 100));
-    const P = DL.state.plan, dl = DL.planDaysLeft();
+    const P = DL.state.plan;
     $('#overall').innerHTML = `
       ${DL.isPro()
         ? `<a class="hdr-acct in" href="#/pro" title="Signed in · Pro sections unlocked"><span class="hdr-av">${esc(DL.proName().charAt(0).toUpperCase())}</span><span class="hdr-acct-n">${esc(DL.proName())}</span><span class="hdr-pro">PRO</span></a>`
         : `<a class="hdr-acct" href="#/pro" title="Not signed in · sign in to open the Pro sections"><span class="hdr-out-ico" aria-hidden="true">👤</span><span class="hdr-acct-n">Sign in</span></a>`}
-      ${P && !P.skipped ? `<a class="hdr-plan" href="#/today" title="Your plan for today">🎯 ${P.level}${dl != null && dl >= 0 ? ` · <b>${dl}</b> d` : ''}</a>` : ''}
+      ${P && !P.skipped ? `<a class="hdr-plan" href="#/today" title="Your plan for today">🎯 ${P.level}</a>` : ''}
       <span class="hdr-streak" title="Daily streak: days in a row with practice">🔥 <b>${DL.currentStreak()}</b></span>
       <span class="hdr-goal" title="Today: ${today} / ${goal} XP"><span class="ring" style="--p:${ring}"><span>${ring >= 100 ? '✓' : ring + '%'}</span></span></span>
       <span class="hdr-lvl" title="${DL.state.xp} XP in total"><b>Lv ${pl.lvl}</b><span class="overall-bar"><span style="width:${Math.round(pl.into / pl.need * 100)}%"></span></span></span>`;
@@ -34,7 +34,6 @@
       ${link('#/today', 'today', '🗓️', 'Today')}
       <div class="nav-level">Exam ${pl}</div>
       ${link('#/prep/' + pl, 'prep', '🎓', 'Exam Center', DL.levelExamScore(pl) == null ? '' : `<span class="nav-sc">${DL.levelExamScore(pl)}%</span>`)}
-      ${link('#/strategy/' + pl, 'strategy', '📋', 'Strategies & phrases')}
       ${link('#/mistakes', 'mistakes', '📒', 'Mistake notebook', mist ? `<span class="count">${mist}</span>` : '')}
       <div class="nav-level">Learn</div>
       ${link('#/grammar', 'grammar', '📚', 'Grammar')}
@@ -47,7 +46,6 @@
       ${link('#/challenges', 'challenges', '🏆', 'Challenges')}
       <div class="nav-level">More</div>
       ${link('#/progress', 'progress', '📈', 'Progress')}
-      ${link('#/plan', 'plan', '🎯', 'My goal')}
       ${link('#/guide', 'guide', '🗺️', 'Study guide')}
       ${link('#/settings', 'settings', '⚙️', 'Settings')}
       <div class="nav-level">Grammar topics</div>`;
@@ -77,7 +75,7 @@
     const map = { topic: parts[1], story: 'stories', '': 'start', exam: 'prep' };
     const key = map[parts[0]] != null ? map[parts[0]] : parts[0];
     $$('#nav .nav-link').forEach(a => a.classList.toggle('active', a.dataset.r === key));
-    const tab = { '': 'home', start: 'home', today: 'today', plan: 'today', progress: 'today', prep: 'exam', exam: 'exam', strategy: 'exam', mistakes: 'exam',
+    const tab = { '': 'home', start: 'home', today: 'today', progress: 'today', prep: 'exam', exam: 'exam', mistakes: 'exam',
       grammar: 'learn', topic: 'learn', vocab: 'learn', stories: 'learn', story: 'learn',
       daily: 'practise', listen: 'practise', speak: 'practise', challenges: 'practise' }[parts[0]];
     $$('#tabbar a').forEach(a => a.classList.toggle('active', a.dataset.t === tab));
@@ -128,8 +126,7 @@
         break;
       }
       case 'prep': DL.showExamHome(lv(p[1])); break;
-      case 'strategy': DL.showStrategy(lv(p[1])); break;
-      case 'plan': DL.showPlanEdit(lv(p[1])); break;
+      case 'level': if (lv(p[1])) DL.startLevel(p[1]); else DL.showStart(); break;
       case 'start': DL.showStart(); break;
       case 'today': DL.showHome(); break;
       case 'progress': showDashboard(); break;
@@ -459,7 +456,7 @@
     $('#main').innerHTML = DL.pageHead('⚙️', 'Settings', '', '', 'Settings') + `
     <div class="card settings">
       <label>My target level <select id="sLvl">${DL.LEVELS.map(L => `<option value="${L.id}" ${L.id === S.level ? 'selected' : ''}>${L.name}</option>`).join('')}</select>
-        <small class="muted">Used for your plan, the Daily Mix, Word of the Day and suggestions. Purpose and exam date: <a href="#/plan">🎯 Exam goal</a>.</small></label>
+        <small class="muted">Used for your plan, the Daily Mix, Word of the Day and suggestions.</small></label>
       <label>Daily goal <select id="sGoal">${[30, 60, 100, 150, 250].map(v => `<option value="${v}" ${v === S.goal ? 'selected' : ''}>${v} XP ${{ 30: '(casual, ~5 min)', 60: '(regular, ~10 min)', 100: '(serious, ~20 min)', 150: '(intense, ~30 min)', 250: '(insane)' }[v]}</option>`).join('')}</select></label>
       <label>Speech speed <span><input type="range" id="sRate" min="0.5" max="1.2" step="0.05" value="${S.rate}"> <b id="rateV">${S.rate}</b> <button class="btn small-btn" id="sTest">🔊 Test</button></span>
         <small class="muted">${voices.length ? 'German voices: ' + voices.map(v => esc(v.name)).join(', ') : '⚠️ No German voice installed. Windows: Settings → Time & language → Speech → Add voices → Deutsch (Deutschland). Then restart the browser.'}</small></label>

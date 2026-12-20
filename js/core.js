@@ -144,9 +144,9 @@
     if (P != null && typeof P !== 'object') s.plan = null;
     else if (P) {
       if (!lv(P.level)) P.level = s.settings.level;
-      if (!day(P.date)) P.date = '';
       if (P.since != null && !day(P.since)) P.since = DL.today ? DL.today() : '';
-      if (P.mins != null) P.mins = num(P.mins, 30);
+      delete P.date; // exam date and daily minutes are no longer used
+      delete P.mins;
     }
     return s;
   }

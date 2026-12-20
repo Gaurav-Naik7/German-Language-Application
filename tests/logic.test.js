@@ -199,33 +199,24 @@ describe('readiness and today\'s plan (plan.js)', () => {
 
   test('a new user\'s plan starts with a diagnostic Lesen test', () => {
     const { DL } = loadApp();
-    const { tasks, phase } = DL.todayPlan();
-    assert.equal(phase.id, 'open');
+    const { tasks } = DL.todayPlan();
     assert.equal(tasks.length, 4);
     assert.ok(tasks.some(t => t.href === '#/exam/A1/lesen'), JSON.stringify(plain(tasks)));
     tasks.forEach(t => assert.ok(t.t && t.href, 'every task has a title and a link'));
   });
 
-  test('the phase follows the days left until the exam', () => {
+  test('choosing a level starts its plan straight away', () => {
     const { DL } = loadApp();
-    const phaseIn = days => {
-      DL.state.plan = { level: 'B1', date: DL.addDays(DL.today(), days), mins: 30 };
-      return DL.todayPlan().phase.id;
-    };
-    assert.equal(phaseIn(-1), 'done');
-    assert.equal(phaseIn(0), 'day');
-    assert.equal(phaseIn(14), 'final');
-    assert.equal(phaseIn(15), 'technique');
-    assert.equal(phaseIn(56), 'technique');
-    assert.equal(phaseIn(57), 'foundation');
-    assert.equal(DL.planDaysLeft(), 57);
+    DL.startLevel('B1');
     assert.equal(DL.planLevel(), 'B1');
+    assert.equal(DL.state.settings.level, 'B1');
+    assert.match(DL.state.plan.since, /^\d{4}-\d{2}-\d{2}$/);
   });
 
   test('plan works at every level once some exams were done', () => {
     const { DL } = loadApp();
     for (const L of DL.LEVELS) {
-      DL.state.plan = { level: L.id, date: DL.addDays(DL.today(), 10), mins: 30 };
+      DL.state.plan = { level: L.id };
       DL.state.exams = { [L.id]: { lesen: 70, hoeren: 30 } };
       const { tasks } = DL.todayPlan();
       assert.equal(tasks.length, 4, L.id);

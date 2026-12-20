@@ -136,7 +136,7 @@ describe('Pro content after sign-in', () => {
   test('a signed-out user with saved Pro progress keeps the same scores, word counts, readiness and plan', () => {
     const w = fullDecks[0];
     const saved = JSON.stringify({
-      topics: { [fullTopics[0].id]: { d1: 90, d2: 85, d3: 80, game: 100 } }, plan: { level: fullTopics[0].level, date: '', mins: 30 },
+      topics: { [fullTopics[0].id]: { d1: 90, d2: 85, d3: 80, game: 100 } }, plan: { level: fullTopics[0].level },
       srs: { [w.level + '|' + w.words[0][0]]: { box: 4, due: '2099-01-01' }, [w.level + '|' + w.words[1][0]]: { box: 1, due: '2099-01-01' } }
     });
     const out = loadApp({ pro: false, storage: { 'deutschLernen.v2': saved } }).DL;

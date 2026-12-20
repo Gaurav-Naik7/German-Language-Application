@@ -1,6 +1,6 @@
 # Deutsch Unlocked – Learn German A1–B2, with exam preparation
 
-An offline app for people who **need** to pass a German exam. It prepares for the Goethe-Zertifikat A1, A2, B1 and B2. It combines the learning (grammar, vocabulary, stories, listening, speaking) with **exam preparation built around your exam date**. It runs in any modern browser and needs no installation or server. Your progress is saved in the browser on this PC.
+An offline app for people who **need** to pass a German exam. It prepares for the Goethe-Zertifikat A1, A2, B1 and B2. It combines the learning (grammar, vocabulary, stories, listening, speaking) with **exam preparation for your level**. It runs in any modern browser and needs no installation or server. Your progress is saved in the browser on this PC.
 
 ## Start it
 
@@ -13,10 +13,9 @@ Edge or Chrome is recommended. They have the best German voices, and only they s
 
 | Section | What it does |
 |---|---|
-| 🧭 **Overview** | The start page: what the app does, the four levels with their content (grammar topics, words, mock exams, exam parts, stories) and your readiness. From here you set, switch or continue your exam goal. The logo always leads here. |
-| 🏠 **Today** | Your exam plan: which exam (A1–B2), the exam date and your daily time; change or remove the goal at any time. The home page then shows a **countdown**, the current **study phase** (Foundation → Exam technique → Final sprint), an **exam-readiness score** per skill (Lesen, Hören, Schreiben, Sprechen from your mock results, plus grammar and vocabulary) against the 60% pass line, and **today's plan**: 4 short tasks that adapt to your weakest skill. |
+| 🧭 **Overview** | The start page: what the app does, the four levels with their content (grammar topics, words, mock exams, exam parts, stories) and your readiness. Click a level to start it straight away, or switch to another level at any time. The logo always leads here. |
+| 🏠 **Today** | Your plan for the level you picked on the Overview. It shows an **exam-readiness score** per skill (Lesen, Hören, Schreiben, Sprechen from your mock results, plus grammar and vocabulary) against the 60% pass line, and **today's plan**: 4 short tasks that adapt to your weakest skill. |
 | 🎓 **Exam Center** | Per level: the two full mock exams, **single-part training** (every Teil of every mock as a short focused session, e.g. only B1 Lesen Teil 2) and the format at a glance. |
-| 📋 **Strategies & phrases** | Per level: the format, how to approach each module and a **phrase toolkit (Redemittel)** for writing and speaking with audio. |
 | 📈 **Progress** | The former dashboard: daily goal ring, streak, Word of the Day, progress from A1 to B2, 4-week activity heatmap. |
 | ⚡ **Daily Mix** | A short mixed session: weak grammar topics, vocabulary that is due, items from your mistake notebook and a bit of listening. Mixing topics (*interleaving*) makes learning stick. |
 | 📘 **Grammar** | **36 topics** (A1: 11 · A2: 9 · B1: 9 · B2: 7), including **Die vier Fälle** (when to use which case: lists of the case prepositions and verbs) and **Satzbau** (sentence construction: verb positions, the Mittelfeld order, combining clauses). Each **Learn** tab starts with **🧭 Understand it first**: the core idea, *when* the rule applies (with examples you can listen to), the word lists you need (prepositions, verbs …), a step-by-step method and typical mistakes. Then come the tables and ~12 examples with audio and translation, three exercise levels (**🟢 Leicht · 🟡 Mittel · 🔴 Schwer**) and a **game**. |
@@ -28,8 +27,8 @@ Edge or Chrome is recommended. They have the best German voices, and only they s
 | 🏆 **Challenges** | A boss fight per level (mixed medium and hard questions, 25 seconds each, 3 lives) and a Blitz round across all topics. |
 | 🧪 **Mock exams** | **Two complete mock exams per level (A1, A2, B1, B2)**, eight in total, each with Lesen, Hören, Schreiben and Sprechen. They follow the publicly documented exam format: the same parts, task types, number of items, timing and replay rules (e.g. B1 Hören 10/5/7/8 items, B2 Lesen 9/6/6/6/3). **All texts and tasks are original.** Exam conditions mode adds a countdown timer and limits how often you can play the audio. |
 | 🗺️ **Study guide** | The CEFR levels, the grammar topics of each level and the learning methods behind the app. |
-| ⭐ **Pro** | **Everything for B1 and B2** (grammar, vocabulary, stories, listening, speaking, study plan, Exam Center, strategies, mock exams) and the **A2 mock exams** open with a free account (name, email, contact number, password). A1, and A2 apart from its mock exams, is open without an account. Sign-in works on the website, not when `index.html` is opened as a local file. |
-| ⚙️ **Settings** | Your level, daily goal, speech speed (exam goal and date: 🎯 *Exam goal*); export and import of your progress (backup or move to another PC); reset. |
+| ⭐ **Pro** | **Everything for B1 and B2** (grammar, vocabulary, stories, listening, speaking, study plan, Exam Center, mock exams) and the **A2 mock exams** open with a free account (name, email, contact number, password). A1, and A2 apart from its mock exams, is open without an account. Sign-in works on the website, not when `index.html` is opened as a local file. |
+| ⚙️ **Settings** | Your level, daily goal, speech speed; export and import of your progress (backup or move to another PC); reset. |
 
 ### Learning principles used
 
@@ -56,7 +55,7 @@ js/core.js               state, storage, XP and streak, speech, helpers
 js/engines.js            exercise session (multiple choice, gaps, word order, dictation) and games
 js/features.js           vocabulary, stories, listening, speaking, daily mix, mistakes, challenges
 js/exam.js               mock exam engine, Exam Center, single-part training
-js/plan.js               exam goal, readiness, today's plan, home page, strategies & phrases
+js/plan.js               level plan, readiness, today's plan, overview, home page
 js/app.js                navigation, router, progress page, topic pages, study guide, settings
 js/pro.js                Pro accounts: sign-up / sign-in with Firebase, App Check, gate for the Pro
                          sections; loads the Pro content from Firestore after sign-in
