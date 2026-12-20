@@ -180,10 +180,12 @@
       ${preview()}
     </section>
 
-    <section class="ov-steps">
-      <div><span class="ov-ico c1">🎯</span><b>Choose your level</b><small>From your first words (A1) to confident German (B2). Add an exam date if you have one.</small></div>
-      <div><span class="ov-ico c2">🗓️</span><b>Learn a little every day</b><small>Short daily tasks: grammar, words, listening and speaking, aimed at your weak spots.</small></div>
-      <div><span class="ov-ico c3">🏁</span><b>See how far you have come</b><small>Test yourself with full mock exams and single exam parts with real timing.</small></div>
+    <div class="ov-sec-h"><h2>Everything you need to learn German</h2><p>And when an exam comes up, you are already prepared for it.</p></div>
+    <section class="ov-feats">
+      <a class="ov-go" href="#/grammar"><span class="ov-ico c4">📚</span><b>Grammar that makes sense</b><small>Clear rules, tables, audio examples, exercises in three levels and hints when you are stuck.</small></a>
+      <a class="ov-go" href="#/vocab"><span class="ov-ico c1">🃏</span><b>Words that stick</b><small>Flashcards with spaced repetition, a word of the day and illustrated stories read aloud.</small></a>
+      <a class="ov-go" href="#/stories"><span class="ov-ico c3">🎧</span><b>Listen and speak</b><small>Dictation, numbers and times, shadowing and question drills to train your ear and voice.</small></a>
+      <a class="ov-go" href="#/prep/${DL.planLevel()}"><span class="ov-ico c2">🎓</span><b>Exam ready</b><small>Original mock exams A1–B2 in the real format, single exam parts and readiness per skill.</small></a>
     </section>
 
     <div class="ov-sec-h"><h2>Where are you heading?</h2><p>Pick your level. Each one has its grammar, words, stories and two full mock exams.</p></div>
@@ -207,12 +209,10 @@
       </div>`;
     }).join('')}</section>
 
-    <div class="ov-sec-h"><h2>Everything you need to learn German</h2><p>And when an exam comes up, you are already prepared for it.</p></div>
-    <section class="ov-feats">
-      <div><span class="ov-ico c4">📚</span><b>Grammar that makes sense</b><small>Clear rules, tables, audio examples, exercises in three levels and hints when you are stuck.</small></div>
-      <div><span class="ov-ico c1">🃏</span><b>Words that stick</b><small>Flashcards with spaced repetition, a word of the day and illustrated stories read aloud.</small></div>
-      <div><span class="ov-ico c3">🎧</span><b>Listen and speak</b><small>Dictation, numbers and times, shadowing and question drills to train your ear and voice.</small></div>
-      <div><span class="ov-ico c2">🎓</span><b>Exam ready</b><small>Original mock exams A1–B2 in the real format, single exam parts and readiness per skill.</small></div>
+    <section class="ov-steps">
+      <a class="ov-go" href="#/plan"><span class="ov-ico c1">🎯</span><b>Choose your level</b><small>From your first words (A1) to confident German (B2). Add an exam date if you have one.</small></a>
+      <a class="ov-go" href="#/challenges"><span class="ov-ico c2">🗓️</span><b>Learn a little every day</b><small>Short daily tasks: grammar, words, listening and speaking, aimed at your weak spots.</small></a>
+      <a class="ov-go" href="#/progress"><span class="ov-ico c3">🏁</span><b>See how far you have come</b><small>Test yourself with full mock exams and single exam parts with real timing.</small></a>
     </section>
 
     <section class="ov-contact card" id="ovContact">
