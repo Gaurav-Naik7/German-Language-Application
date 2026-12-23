@@ -13,7 +13,7 @@ window.EXPLAIN = window.EXPLAIN || {};
 Object.assign(window.EXPLAIN, {
 
 articles: {
-  idea: "<p>Every German noun has a <b>grammatical gender</b>: masculine (<b>der</b>), feminine (<b>die</b>) or neuter (<b>das</b>). The gender belongs to the <i>word</i>, not to the thing: <i>der Löffel</i> (spoon), <i>die Gabel</i> (fork), <i>das Messer</i> (knife). There is no logic you can see from the object, so you must learn every noun together with its article and plural – as one unit: <b>der Tisch, die Tische</b>.</p><p>The article is more than a label. It is the main signal in a German sentence: it shows the <b>gender</b>, the <b>number</b> (singular/plural) and later the <b>case</b> (the role in the sentence). That is why the article changes form: <i>der Mann → den Mann → dem Mann</i>.</p>",
+  idea: "<p>Every German noun has a <b>grammatical gender</b>: masculine (<b>der</b>), feminine (<b>die</b>) or neuter (<b>das</b>). The gender belongs to the <i>word</i>, not to the thing: <i>der Löffel</i> (spoon), <i>die Gabel</i> (fork), <i>das Messer</i> (knife). For most things you cannot tell the gender from the object itself (natural gender helps only for people), so you must learn every noun together with its article and plural – as one unit: <b>der Tisch, die Tische</b>.</p><p>The article is more than a label. It is the main signal in a German sentence: it shows the <b>gender</b>, the <b>number</b> (singular/plural) and later the <b>case</b> (the role in the sentence). That is why the article changes form: <i>der Mann → den Mann → dem Mann</i>.</p>",
   whenTitle: "Which article do you use?",
   when: [
     ["Definite article der / die / das – the listener knows which one", "Something already mentioned, something unique, or something clear from the situation. Also for general statements about a whole group.", "Ich habe einen Hund. <b>Der</b> Hund heißt Bello. · <b>Die</b> Sonne scheint. · <b>Die</b> Katze ist ein Haustier."],
@@ -24,7 +24,7 @@ articles: {
   ],
   how: [
     "<b>Look up the noun with its article and plural</b> and learn all three together: <i>die Lampe, die Lampen</i>. Write the article in colour on flashcards (e.g. blue = der, red = die, green = das).",
-    "<b>Check the ending</b> – it often tells you the gender: -ung, -heit, -keit, -schaft, -ion, -tät → die; -chen, -lein, -ment, -um → das; -er (person), -ling, -ismus → der.",
+    "<b>Check the ending.</b> Almost always reliable: -ung, -heit, -keit, -schaft, -tät, -tion → die; -chen, -lein → das; -ling, -ismus → der. Only tendencies with many exceptions: -e → mostly die; -ment, -um, -o → mostly das; -er for people and tools → mostly der.",
     "<b>Compound nouns:</b> the <b>last</b> part decides: <i>das Haus + die Tür → die Haustür</i>.",
     "<b>Known or new?</b> Known/unique → der/die/das. New/one of many → ein/eine. Profession, language, uncountable in general → no article.",
     "<b>Write the noun with a capital letter</b> – always, also in the middle of a sentence."
@@ -51,7 +51,7 @@ present: {
   how: [
     "<b>Take the infinitive</b> and remove <b>-en</b> (or -n) to get the stem: <i>wohn-en → wohn-</i>, <i>sammel-n → sammel-</i>.",
     "<b>Add the ending for the person</b>: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en.",
-    "<b>Check the stem:</b> stem ends in -t or -d (or consonant + m/n, e.g. öffn-, rechn-) → add an <b>-e-</b> before -st and -t: <i>du arbeit<b>e</b>st, er find<b>e</b>t, es regn<b>e</b>t</i>. Stem ends in -s, -ß, -z, -x → du gets only <b>-t</b>: <i>du heißt, du tanzt</i>.",
+    "<b>Check the stem:</b> stem ends in -t or -d (or consonant + m/n, e.g. öffn-, rechn-) → add an <b>-e-</b> before -st and -t: <i>du arbeit<b>e</b>st, er find<b>e</b>t, es regn<b>e</b>t</i>. Stem ends in -s, -ß, -z, -x → du gets only <b>-t</b>: <i>du heißt, du tanzt</i>. Verbs with a vowel change add no -e-: <i>er hält, er rät</i>.",
     "<b>Check for a vowel change</b> (only in du and er/sie/es): e → i (sprechen → du sprichst), e → ie (sehen → du siehst), a → ä (fahren → du fährst). The dictionary shows this as <i>spricht, sieht, fährt</i>.",
     "<b>Learn sein, haben, werden, wissen</b> separately – they are irregular.",
     "<b>Put the conjugated verb in position 2</b> of the sentence (see Word Order)."
@@ -69,7 +69,7 @@ wordorder: {
   idea: "<p>German word order looks free, but one rule is fixed: the <b>position of the conjugated verb</b>. Everything else can move around it.</p><p>There are only three verb positions to know: <b>position 2</b> in statements and W-questions, <b>position 1</b> in yes/no questions and commands, and the <b>last position</b> in subordinate clauses (A2). If a verb has a second part (infinitive, participle, separable prefix), that part goes to the <b>end</b> – the two parts form a bracket around the middle of the sentence (<i>Satzklammer</i>).</p>",
   whenTitle: "Which verb position in which sentence type?",
   when: [
-    ["Statement → verb in position 2", "Exactly <b>one</b> element (one word or one phrase) stands before the verb. If it is not the subject, the subject comes directly <b>after</b> the verb.", "Ich <b>gehe</b> heute ins Kino. · Heute <b>gehe</b> ich ins Kino. · Ins Kino <b>gehe</b> ich heute."],
+    ["Statement → verb in position 2", "Exactly <b>one</b> element (one word or one phrase) stands before the verb. If it is not the subject, the subject usually comes directly <b>after</b> the verb.", "Ich <b>gehe</b> heute ins Kino. · Heute <b>gehe</b> ich ins Kino. · Ins Kino <b>gehe</b> ich heute."],
     ["W-question → verb in position 2", "The question word takes position 1.", "Wann <b>beginnt</b> der Film? · Was <b>machst</b> du am Wochenende?"],
     ["Yes/no question → verb in position 1", "The verb starts the sentence, the subject follows.", "<b>Kommst</b> du mit? · <b>Hast</b> du Zeit?"],
     ["Command (imperative) → verb in position 1", "", "<b>Komm</b> bitte her! · <b>Warten</b> Sie hier!"],
@@ -79,9 +79,9 @@ wordorder: {
   how: [
     "<b>Find the conjugated verb</b> (the verb with the person ending) and put it in <b>position 2</b> (statement, W-question) or <b>position 1</b> (yes/no question, command).",
     "<b>Choose position 1</b>: the subject (neutral) or something you want to stress or connect with the previous sentence – a time, a place, an object.",
-    "<b>If position 1 is not the subject</b>, put the subject directly after the verb: <i>Am Montag <b>habe ich</b> frei.</i>",
+    "<b>If position 1 is not the subject</b>, put the subject after the verb (usually directly after it): <i>Am Montag <b>habe ich</b> frei.</i>",
     "<b>Put the second verb part at the very end</b>: infinitive, participle or separable prefix.",
-    "<b>Fill the middle</b>: pronouns first, then usually <b>time – reason – manner – place</b> (<i>te-ka-mo-lo</i>): <i>Ich fahre <u>morgen</u> <u>mit dem Zug</u> <u>nach Hamburg</u>.</i>"
+    "<b>Fill the middle</b>: pronouns first, then usually <b>time – reason – manner – place</b> (<i>te-ka-mo-lo</i>, a guideline, not a fixed rule): <i>Ich fahre <u>morgen</u> <u>mit dem Zug</u> <u>nach Hamburg</u>.</i>"
   ],
   mistakes: [
     ["Heute ich gehe ins Kino.", "Heute gehe ich ins Kino.", "Only one element before the verb. The subject moves behind the verb."],
@@ -99,7 +99,7 @@ negation: {
     ["kein + noun", "The noun would have <b>ein</b> or <b>no article</b> in the positive sentence (also plural and uncountable nouns).", "Ich habe ein Auto → Ich habe <b>kein</b> Auto. · Ich habe Zeit → Ich habe <b>keine</b> Zeit."],
     ["nicht + noun with der/die/das, possessive or name", "", "Ich kenne <b>den</b> Mann <b>nicht</b>. · Das ist <b>nicht</b> mein Handy. · Das ist <b>nicht</b> Peter."],
     ["nicht for the whole sentence → near the end", "nicht comes after the objects and after definite time words – but <b>before</b> the second verb part.", "Ich komme heute <b>nicht</b>. · Ich habe ihn <b>nicht</b> gesehen. · Ich kann <b>nicht</b> kommen."],
-    ["nicht before adjectives, adverbs, places and prepositional phrases", "", "Das ist <b>nicht</b> teuer. · Er fährt <b>nicht</b> schnell. · Ich wohne <b>nicht</b> in Berlin. · Ich denke <b>nicht</b> an morgen."],
+    ["nicht before adjectives, adverbs, places, directions and prepositional objects", "", "Das ist <b>nicht</b> teuer. · Er fährt <b>nicht</b> schnell. · Ich wohne <b>nicht</b> in Berlin. · Ich denke <b>nicht</b> an morgen."],
     ["nicht before one particular word (contrast)", "When you deny one part and correct it, put nicht directly before that part and continue with <b>sondern</b>.", "Ich trinke <b>nicht</b> Tee, <b>sondern</b> Kaffee. · <b>Nicht</b> ich, <b>sondern</b> du!"]
   ],
   how: [
@@ -112,14 +112,14 @@ negation: {
   mistakes: [
     ["Ich habe nicht ein Auto.", "Ich habe kein Auto.", "ein + nicht becomes kein."],
     ["Ich habe kein Bruder.", "Ich habe keinen Bruder.", "kein takes the accusative ending like einen."],
-    ["Ich nicht komme.", "Ich komme nicht.", "nicht never stands before the conjugated verb in a main clause."],
+    ["Ich nicht komme.", "Ich komme nicht.", "In a statement, nicht does not go between the subject and the conjugated verb."],
     ["Ich kann kommen nicht.", "Ich kann nicht kommen.", "nicht comes before the second verb part."],
     ["Ich habe keine Zeit nicht.", "Ich habe keine Zeit.", "One negation is enough – no double negation."]
   ]
 },
 
 accusative: {
-  idea: "<p>A <b>case</b> shows the role a noun plays in the sentence. The <b>nominative</b> is the <b>subject</b> – the one who does something (Wer? Was?). The <b>accusative</b> is usually the <b>direct object</b> – the person or thing the action goes directly to (Wen? Was?).</p><p>Good news: in the accusative <b>only masculine words change</b> (der → <b>den</b>, ein → <b>einen</b>, kein → <b>keinen</b>, mein → <b>meinen</b>). Feminine, neuter and plural look the same as in the nominative. The personal pronouns change too: <i>ich → mich, du → dich, er → ihn</i>.</p>",
+  idea: "<p>A <b>case</b> shows the role a noun plays in the sentence. The <b>nominative</b> is the <b>subject</b> – the one who does something (Wer? Was?). The <b>accusative</b> is usually the <b>direct object</b> – the person or thing the action goes directly to (Wen? Was?).</p><p>Good news: of the articles, <b>only the masculine ones change</b> (der → <b>den</b>, ein → <b>einen</b>, kein → <b>keinen</b>, mein → <b>meinen</b>). Feminine, neuter and plural look the same as in the nominative. The personal pronouns change too: <i>ich → mich, du → dich, er → ihn</i>.</p>",
   whenTitle: "When is a word in the accusative?",
   when: [
     ["1. Direct object of a verb", "Most verbs that take an object take an accusative object: the thing you see, buy, have, need, eat, visit … Ask <b>Wen?</b> (person) or <b>Was?</b> (thing).", "Ich sehe <b>den</b> Mann. · Ich kaufe <b>einen</b> Tisch. · Ich besuche <b>meinen</b> Opa."],
@@ -127,7 +127,7 @@ accusative: {
     ["3. After „es gibt“", "es gibt (there is/are) always takes the accusative.", "Es gibt <b>einen</b> Supermarkt hier."],
     ["4. After a two-way preposition with movement (Wohin?)", "in, an, auf, über, unter, vor, hinter, neben, zwischen + direction → accusative (A2).", "Ich gehe <b>in den</b> Park."],
     ["5. Time expressions without a preposition", "„How long?“ or „which time?“ without a preposition.", "<b>Jeden</b> Tag · <b>letzten</b> Montag · <b>nächsten</b> Sommer · <b>den ganzen</b> Tag"],
-    ["6. Greetings and wishes", "They are short for „Ich wünsche dir …“, so the noun is an object.", "Guten Tag! · Guten Abend! · Einen schönen Tag! · Vielen Dank!"]
+    ["6. Greetings and wishes", "They are short for a sentence with an object, e.g. „Ich wünsche Ihnen einen guten Tag“.", "Guten Tag! · Guten Abend! · Einen schönen Tag! · Vielen Dank!"]
   ],
   lists: [
     { title: "Common verbs with an accusative object", items: ["haben", "brauchen", "kaufen", "suchen", "finden", "sehen", "hören", "lesen", "essen", "trinken", "nehmen", "bestellen", "bekommen", "besuchen", "kennen", "lieben", "mögen", "möchten", "fragen", "anrufen", "einladen", "treffen", "verstehen", "vergessen", "bezahlen", "es gibt"] },
@@ -156,7 +156,7 @@ plural: {
     ["After numbers above one and quantity words", "zwei, drei …, viele, einige, mehrere, wenige, keine, alle.", "zwei <b>Kinder</b> · viele <b>Bücher</b> · keine <b>Fragen</b>"],
     ["NOT for measures and money (masculine/neuter units)", "Units of measurement stay in the singular after a number.", "zwei <b>Euro</b> · drei <b>Kilo</b> Äpfel · 100 <b>Gramm</b> · zwei <b>Glas</b> Wasser · fünf <b>Grad</b>"],
     ["But feminine containers go into the plural", "", "zwei <b>Flaschen</b> Wasser · drei <b>Tassen</b> Kaffee"],
-    ["Some nouns exist only in the plural", "", "die Eltern · die Leute · die Ferien · die Geschwister · die Lebensmittel"],
+    ["Some nouns exist only in the plural", "", "die Eltern · die Leute · die Ferien · die Geschwister · die Kosten"],
     ["Some nouns are (normally) only singular", "Uncountable things.", "das Obst · das Gemüse · die Milch · das Geld"]
   ],
   how: [
@@ -164,7 +164,7 @@ plural: {
     "<b>Masculine or neuter ending in -er, -el, -en, -chen, -lein?</b> → <b>no ending</b>, sometimes umlaut (der Lehrer → die Lehrer, der Vater → die Väter).",
     "<b>Short masculine noun?</b> → usually <b>-e</b>, often with umlaut (der Tisch → Tische, der Stuhl → Stühle).",
     "<b>Short neuter noun?</b> → often <b>¨-er</b> (das Kind → Kinder, das Buch → Bücher).",
-    "<b>Foreign word or ending in a vowel (not -e)?</b> → <b>-s</b> (das Auto → Autos, das Handy → Handys).",
+    "<b>Foreign word or ending in a vowel (not -e)?</b> → often <b>-s</b> (das Auto → Autos, das Handy → Handys; but: das Thema → Themen).",
     "<b>Verb in plural</b> and <b>article die</b>; in the <b>dative</b> add -n (mit den Kinder<b>n</b>) unless the plural ends in -n or -s."
   ],
   mistakes: [
@@ -172,7 +172,7 @@ plural: {
     ["Ich habe zwei Bruder.", "Ich habe zwei Brüder.", "der Bruder → die Brüder (umlaut)."],
     ["mit den Kinder", "mit den Kindern", "Dative plural: + n."],
     ["Die Leute ist nett.", "Die Leute sind nett.", "Leute is plural → sind."],
-    ["die Autoen", "die Autos", "Words ending in a vowel (not -e) take -s."]
+    ["die Autoen", "die Autos", "Auto takes -s, like most nouns ending in -o."]
   ]
 },
 
@@ -183,7 +183,7 @@ possessive: {
     ["Ownership and relationships", "", "Das ist <b>mein</b> Auto. · <b>Seine</b> Frau heißt Maria. · <b>Unser</b> Lehrer ist nett."],
     ["As a pronoun without a noun", "It then shows the gender with a strong ending: masc. -er, neut. -(e)s, fem./pl. -e.", "Ist das dein Stift? – Ja, das ist <b>meiner</b>. · Mein Auto ist rot, <b>deins</b> ist blau."],
     ["NOT usually with your own body parts and clothes", "German often uses the article + a dative pronoun instead.", "Ich wasche <b>mir die</b> Hände. (not: *meine Hände) · Er hat sich <b>das</b> Bein gebrochen."],
-    ["With names: -s without apostrophe", "", "<b>Peters</b> Auto · <b>Annas</b> Wohnung · (spoken: das Auto von Peter)"]
+    ["With names: -s without apostrophe", "Names ending in s, ß, x, z only get an apostrophe: Hans' Auto.", "<b>Peters</b> Auto · <b>Annas</b> Wohnung · (spoken: das Auto von Peter)"]
   ],
   how: [
     "<b>Who is the owner?</b> → choose the stem: mein, dein, sein (he/it), ihr (she), unser, euer, ihr (they), Ihr (polite).",
@@ -196,7 +196,7 @@ possessive: {
     ["Anna und sein Bruder", "Anna und ihr Bruder", "The owner is a woman → ihr. The noun Bruder only decides the ending."],
     ["Peter und ihre Schwester", "Peter und seine Schwester", "Owner is a man → sein; Schwester is feminine → -e."],
     ["Ich besuche mein Vater.", "Ich besuche meinen Vater.", "Object of besuchen, masculine → meinen."],
-    ["Das ist Peter's Auto.", "Das ist Peters Auto.", "No apostrophe in German."],
+    ["Das ist Peter's Auto.", "Das ist Peters Auto.", "Standard spelling: no apostrophe before the -s."],
     ["Eurer Haus ist schön.", "Euer Haus ist schön.", "Neuter nominative has no ending."]
   ]
 },
@@ -242,7 +242,7 @@ separable: {
     ["Together: zu in the middle (B1)", "", "Ich habe keine Lust, früh <b>aufzustehen</b>."]
   ],
   how: [
-    "<b>Is the prefix separable?</b> Stressed, and a word of its own (ab, an, auf, aus, bei, ein, mit, nach, vor, weg, zu, zurück, fern, los …) → yes. be-, emp-, ent-, er-, ge-, miss-, ver-, zer- → no.",
+    "<b>Is the prefix separable?</b> Stressed, and a word of its own (ab, an, auf, aus, bei, ein, mit, nach, vor, weg, zu, zurück, fern, los …) → yes. be-, emp-, ent-, er-, ge-, miss-, ver-, zer- → no. A few prefixes can be either, with different meanings (durch-, über-, um-, unter-, wieder-): check the dictionary.",
     "<b>Conjugate the basic verb</b> with all its irregularities: an<b>fangen</b> → er <b>fängt</b> an, fern<b>sehen</b> → du <b>siehst</b> fern.",
     "<b>Put the basic verb in position 2</b> (or 1 in questions and commands).",
     "<b>Put the prefix at the very end</b> of the clause – after objects, times and places.",
@@ -268,7 +268,7 @@ imperative: {
     ["Suggestions for a group (let's …)", "", "Gehen wir ins Kino!"]
   ],
   how: [
-    "<b>du-form:</b> take the du-form of the present (du fährst, du nimmst), remove <b>du</b> and the ending <b>-st</b>: <i>Nimm! Komm!</i>",
+    "<b>du-form:</b> take the du-form of the present (du fährst, du nimmst), remove <b>du</b> and the ending <b>-(e)st</b> (after s, ß, z only <b>-t</b>: du liest → <i>Lies!</i>): <i>Nimm! Komm!</i>",
     "<b>Vowel changes:</b> e → i/ie <b>stays</b> (du gibst → Gib!, du liest → Lies!); a → ä <b>disappears</b> (du fährst → Fahr!, du schläfst → Schlaf!).",
     "<b>Stem in -t, -d, -ig, -m/-n after a consonant</b> → add -e: <i>Warte! Finde! Entschuldige! Öffne!</i>",
     "<b>ihr-form:</b> the ihr-form without ihr: <i>Kommt! Wartet!</i> · <b>Sie-form:</b> infinitive + Sie: <i>Kommen Sie!</i>",
@@ -307,7 +307,7 @@ zeit: {
   mistakes: [
     ["zwanzigeins", "einundzwanzig", "Ones before tens, joined with und."],
     ["halb acht = 8:30", "halb acht = 7:30", "halb counts towards the next hour."],
-    ["in 2024", "2024 / im Jahr 2024", "No in before a year alone."],
+    ["in 2024", "2024 / im Jahr 2024", "Standard German uses no in before a year alone."],
     ["am Mai / um Montag", "im Mai / am Montag", "Months → im, days → am, clock → um."],
     ["vor zwei Jahre", "vor zwei Jahren", "vor (ago) takes the dative → plural + n."]
   ]

@@ -23,7 +23,7 @@ satzbau: {
     "<b>Choose the clause type:</b> main clause → conjugated verb in position 2; question/imperative → position 1; subordinate clause → conjunction first, all verbs at the end.",
     "<b>Fill the right bracket</b> with the other verb parts in this order: <i>gesehen haben</i>, <i>abholen müssen</i>, <i>repariert werden</i> – the verb that „rules“ the others comes last (in a subordinate clause that is the conjugated verb).",
     "<b>Choose the Vorfeld</b> (main clause only): the subject, or what connects to the previous sentence / what you want to stress.",
-    "<b>Order the Mittelfeld:</b> subject → pronouns → dative noun → time → reason → manner → accusative noun → place → prepositional object.",
+    "<b>Order the Mittelfeld</b> (a guideline, see the list above): subject → pronouns → dative noun → time → reason → manner → accusative noun → place → prepositional object.",
     "<b>Move long parts to the Nachfeld</b>: subordinate clauses and zu-infinitives come after the right bracket.",
     "<b>Check:</b> exactly one element before the verb? Bracket closed? Comma before every subordinate clause?"
   ],
@@ -73,7 +73,7 @@ praeteritum: {
     ["Formal written texts and the news", "", "Der Minister <b>erklärte</b>, …"]
   ],
   how: [
-    "<b>Is the verb regular (weak)?</b> → stem + <b>-te</b> + ending: ich mach<b>te</b>, du mach<b>test</b>, wir mach<b>ten</b>. Stems in -t/-d: arbeit<b>ete</b>.",
+    "<b>Is the verb regular (weak)?</b> → stem + <b>-te</b> + ending: ich mach<b>te</b>, du mach<b>test</b>, wir mach<b>ten</b>. Stems in -t/-d or consonant + m/n: arbeit<b>ete</b>, öffn<b>ete</b>.",
     "<b>Irregular (strong)?</b> → learn the new stem (gehen → <b>ging</b>, sehen → <b>sah</b>) and add the endings without -te: ich ging, du ging<b>st</b>, wir ging<b>en</b>.",
     "<b>Mixed verbs</b> (bringen, denken, kennen, wissen …) → changed stem + -te: <b>brachte</b>, <b>dachte</b>, <b>kannte</b>, <b>wusste</b>.",
     "<b>Modal verbs</b> → no umlaut + -te: konnte, musste, durfte, wollte, sollte, mochte.",
@@ -102,7 +102,7 @@ genitive: {
   how: [
     "<b>Check:</b> does the noun answer „whose?“ for another noun, or follow a genitive preposition?",
     "<b>Article:</b> masc./neut. <b>des / eines / meines</b>; fem. and plural <b>der / einer / meiner</b>.",
-    "<b>Noun ending (masc./neut. only):</b> <b>-es</b> for one-syllable nouns and after s, ß, x, z, sch (des Mannes, des Hauses); <b>-s</b> for longer nouns (des Lehrers, des Autos). n-nouns: <b>-(e)n</b> (des Studenten).",
+    "<b>Noun ending (masc./neut. only):</b> <b>-es</b> after s, ß, x, z (always: des Hauses), usually also for one-syllable nouns and after sch (des Mannes, des Tisches); <b>-s</b> for longer nouns (des Lehrers, des Autos). n-nouns: <b>-(e)n</b> (des Studenten).",
     "<b>Adjectives</b> after the article: always <b>-en</b> (des neuen Films, der alten Stadt).",
     "<b>Place it after the noun</b> it belongs to (names in front)."
   ],
@@ -144,7 +144,7 @@ relative: {
 },
 
 konjunktiv2: {
-  idea: "<p>The <b>Konjunktiv II</b> is the mood of the <b>unreal</b>: things you imagine, wish for or that did not happen – and of <b>politeness</b>. English expresses this with „would / could / if I were“.</p><p>Most verbs use <b>würde + infinitive</b>. A few very frequent verbs have their own short forms, which you should use instead: <b>wäre</b> (sein), <b>hätte</b> (haben), <b>könnte, müsste, dürfte, sollte, wollte</b>, and in writing also käme, ginge, wüsste, gäbe, bräuchte.</p>",
+  idea: "<p>The <b>Konjunktiv II</b> is the mood of the <b>unreal</b>: things you imagine, wish for or that did not happen – and of <b>politeness</b>. English expresses this with „would / could / if I were“.</p><p>Most verbs use <b>würde + infinitive</b>. A few very frequent verbs have their own short forms, which you should use instead: <b>wäre</b> (sein), <b>hätte</b> (haben), <b>könnte, müsste, dürfte, sollte, wollte</b>, and some others such as wüsste, gäbe, käme, ginge.</p>",
   whenTitle: "When do you use the Konjunktiv II?",
   when: [
     ["Polite requests and orders", "", "<b>Könnten</b> Sie mir helfen? · Ich <b>hätte</b> gern einen Kaffee. · <b>Würden</b> Sie bitte das Fenster schließen?"],
@@ -178,7 +178,7 @@ passive: {
     ["The person is unknown or obvious", "", "Mein Fahrrad <b>wurde gestohlen</b>. · Der Täter <b>wurde verhaftet</b>. (by the police – obvious)"],
     ["Instructions, processes, recipes", "", "Zuerst <b>werden</b> die Kartoffeln <b>geschält</b>."],
     ["News, reports, formal texts", "", "Bei dem Unfall <b>wurden</b> drei Personen <b>verletzt</b>."],
-    ["Mentioning the agent: von + Dat. / durch + Akk.", "von for persons, durch for means and causes.", "Das Haus wurde <b>von einem</b> Architekten geplant. · Die Stadt wurde <b>durch ein</b> Erdbeben zerstört."]
+    ["Mentioning the agent: von + Dat. / durch + Akk.", "von for the doer (usually a person), durch for a means or a cause.", "Das Haus wurde <b>von einem</b> Architekten geplant. · Die Stadt wurde <b>durch ein</b> Erdbeben zerstört."]
   ],
   how: [
     "<b>Find the accusative object</b> of the active sentence → it becomes the subject (nominative): <i>den Wagen → der Wagen</i>.",
@@ -198,7 +198,7 @@ passive: {
 },
 
 infzu: {
-  idea: "<p>An <b>infinitive clause</b> is a short subordinate clause without its own subject: <i>Ich versuche, <b>pünktlich zu sein</b>.</i> The subject is understood from the main clause. The infinitive with <b>zu</b> goes to the <b>end</b> of the infinitive clause.</p><p>Special infinitive clauses express <b>purpose</b> (um … zu), <b>missing actions</b> (ohne … zu) and <b>alternatives</b> (statt … zu).</p>",
+  idea: "<p>An <b>infinitive clause</b> is a short subordinate clause without its own subject: <i>Ich versuche, <b>pünktlich zu sein</b>.</i> The doer is understood from the main clause – usually its subject; with verbs like bitten or raten its object (<i>Ich bitte dich, zu warten.</i>). The infinitive with <b>zu</b> goes to the <b>end</b> of the infinitive clause.</p><p>Special infinitive clauses express <b>purpose</b> (um … zu), <b>missing actions</b> (ohne … zu) and <b>alternatives</b> (statt … zu).</p>",
   whenTitle: "When do you use zu + infinitive?",
   when: [
     ["After certain verbs", "versuchen, vergessen, anfangen, aufhören, beginnen, vorhaben, planen, hoffen, sich freuen, bitten, empfehlen, erlauben, verbieten, raten …", "Ich habe <b>vergessen</b>, dich <b>anzurufen</b>."],
@@ -206,10 +206,10 @@ infzu: {
     ["After nouns (often with haben)", "Lust, Zeit, Angst, die Möglichkeit, die Absicht, Spaß machen …", "Ich habe keine <b>Lust</b>, heute <b>zu kochen</b>."],
     ["Purpose: um … zu (same subject) / damit (different subject)", "", "Ich lerne Deutsch, <b>um</b> in Wien <b>zu studieren</b>. · Ich spreche langsam, <b>damit</b> du mich verstehst."],
     ["ohne … zu (without doing) / statt … zu (instead of doing)", "", "Er ging, <b>ohne</b> sich <b>zu verabschieden</b>. · <b>Statt zu lernen</b>, spielt er."],
-    ["NO zu after modal verbs, werden, lassen, sehen/hören, gehen, bleiben, lernen", "", "Ich <b>kann</b> schwimmen. · Ich <b>gehe</b> einkaufen. · Ich <b>lasse</b> das Auto reparieren."]
+    ["NO zu after modal verbs, werden, lassen, sehen/hören, gehen, bleiben – and lernen with a short infinitive", "", "Ich <b>kann</b> schwimmen. · Ich <b>gehe</b> einkaufen. · Ich <b>lasse</b> das Auto reparieren."]
   ],
   how: [
-    "<b>Check the subject:</b> same subject in both parts → zu-infinitive; different subjects → dass-clause (or damit for purpose).",
+    "<b>Check who does the action:</b> already named in the main clause (as subject, or as object after bitten, raten …) → zu-infinitive; someone else → dass-clause (or damit for purpose).",
     "<b>Write the main clause</b>, then a comma.",
     "<b>Put objects and other information first</b>, then <b>zu + infinitive at the end</b>: <i>…, jeden Tag Deutsch <b>zu sprechen</b>.</i>",
     "<b>Separable verbs:</b> zu goes between prefix and verb, one word: <i>an<b>zu</b>rufen, auf<b>zu</b>stehen</i>.",

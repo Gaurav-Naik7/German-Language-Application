@@ -1,6 +1,6 @@
 /* =========================================================
    Schnell Deutsch – app shell: navigation, router, dashboard,
-   grammar topics, study guide, settings
+   grammar topics, start here, study guide, settings
    ========================================================= */
 (function () {
   'use strict';
@@ -30,7 +30,7 @@
     const link = (href, r, ico, title, extra) => `<a href="${href}" class="nav-link" data-r="${r}"><span class="nav-ico">${ico}</span><span class="nav-title">${title}</span>${extra || ''}</a>`;
     const html = `
       ${link('#/', 'start', '🧭', 'Overview')}
-      ${link('#/today', 'today', '🗓️', 'Today')}
+      ${link('#/how', 'how', '💡', 'Start here')}
       <div class="nav-level">Exam ${pl}</div>
       ${link('#/prep/' + pl, 'prep', '🎓', 'Exam Center', DL.levelExamScore(pl) == null ? '' : `<span class="nav-sc">${DL.levelExamScore(pl)}%</span>`)}
       ${link('#/mistakes', 'mistakes', '📒', 'Mistake notebook', mist ? `<span class="count">${mist}</span>` : '')}
@@ -112,6 +112,7 @@
       case 'today': DL.showHome(); break;
       case 'progress': showDashboard(); break;
       case 'guide': showGuide(); break;
+      case 'how': showHow(); break;
       case 'settings': showSettings(); break;
       case 'pro': DL.showPro(); break;
       default: DL.showStart();
@@ -392,6 +393,77 @@
     DL.playGame(box, t.game, pct => DL.recordBest('topics', t.id, 'game', pct), () => renderGame(t, box));
   }
 
+  /* ---------------- start here: how to use the app well ----------------
+     Method only: no time estimates, routines or official exam rules. */
+  function showHow() {
+    const lvl = DL.planLevel();
+    const hasPlan = DL.state.plan && !DL.state.plan.skipped;
+    const step = (n, ico, title, text, links) => `<div class="hw-step"><span class="hw-n">${n}</span><span class="hw-ico">${ico}</span>
+      <b>${title}</b><p>${text}</p><div class="hw-links">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div></div>`;
+    const need = (feel, todo, href, where) => `<a class="hw-need" href="${href}"><span class="hw-feel">${feel}</span><span class="hw-todo">${todo}</span><span class="hw-where">${where} ›</span></a>`;
+    $('#main').innerHTML = DL.pageHead('💡', 'Start here', 'How to get the most out of Schnell Deutsch, explained the way a good teacher would.', '', 'Start here') + `
+    <div class="card hw-idea">
+      <h2>The whole idea in one sentence</h2>
+      <p class="hw-big">Learn a little, practise it straight away, test it the way the exam does, and fix what went wrong. Then repeat.</p>
+      <div class="hw-loop">
+        ${step(1, '📚', 'Learn', 'One grammar topic or a few new words at a time. Small pieces stick, big piles don\'t.', [['#/grammar', 'Grammar'], ['#/vocab', 'Vocabulary'], ['#/stories', 'Stories']])}
+        ${step(2, '⚡', 'Practise', 'Use it at once: answer, listen, say it out loud. Understanding is not the same as being able to do it.', [['#/daily', 'Daily Mix'], ['#/listen', 'Listening'], ['#/speak', 'Speaking']])}
+        ${step(3, '🎯', 'Test', 'Check yourself in the exam format. The score tells you where you really are, not where you feel you are.', [['#/prep/' + lvl, 'Exam Center'], ['#/challenges', 'Challenges']])}
+        ${step(4, '🔧', 'Fix', 'Every wrong answer is saved. Going back to it is the fastest progress you can make.', [['#/mistakes', 'Mistake notebook'], ['#/progress', 'Progress']])}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Your first three steps</h2>
+      <ol class="hw-first">
+        <li><b>Pick your level on the Overview.</b> This sets up your plan for that level. Not sure? Start one level lower; it costs little and builds confidence.</li>
+        <li><b>Try one exam part early.</b> A low first score is normal. It shows where to start, nothing more.</li>
+        <li><b>Follow <a href="#/today">Today's plan</a>.</b> It mixes words, the next grammar topic, an exam task for your weakest skill, and listening or speaking. You don't have to decide what to study next.</li>
+      </ol>
+      <div class="hw-cta">${hasPlan ? `<a class="btn primary" href="#/today">▶ Open my ${lvl} plan</a>` : '<a class="btn primary" href="#/">Pick my level on the Overview →</a>'}</div>
+    </div>
+
+    <div class="card">
+      <h2>What a good teacher would tell you</h2>
+      <div class="hw-tips">
+        <div><b>🙈 Answer before you look.</b><span>Trying to remember, even if you fail, teaches more than re-reading the rule. Guess first, then read the explanation.</span></div>
+        <div><b>📒 Your mistakes are your lesson plan.</b><span>The questions you got wrong show exactly what to learn next. Clear the Mistake notebook regularly.</span></div>
+        <div><b>🔊 Say everything out loud.</b><span>Press 🔊, listen and repeat. Your mouth has to learn German too, not only your eyes.</span></div>
+        <div><b>🔁 Little and often beats long and rare.</b><span>Your memory keeps what it meets again and again. Flashcards come back just when you are about to forget them.</span></div>
+        <div><b>📈 Easy means move on.</b><span>When Leicht feels easy, go to Mittel, then Schwer. Learning should feel a little hard.</span></div>
+        <div><b>📊 Look at the numbers, not the feeling.</b><span>The score bars show each skill. Working on the shortest bar first is usually the quickest win.</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>When you feel stuck</h2>
+      <div class="hw-needs">
+        ${need('"I don\'t understand this rule."', 'Read the explanation, then do the Leicht exercises', '#/grammar', 'Grammar')}
+        ${need('"I keep forgetting words."', 'Review your due flashcards', '#/vocab', 'Vocabulary')}
+        ${need('"Spoken German is too fast."', 'Do dictations, read stories with audio', '#/listen', 'Listening')}
+        ${need('"I freeze when I have to speak."', 'Shadow sentences, answer questions out loud', '#/speak', 'Speaking')}
+        ${need('"I make the same mistakes."', 'Practise only your wrong answers', '#/mistakes', 'Mistake notebook')}
+        ${need('"How do I score on exam-style tasks?"', 'Take a full mock with the timer on', '#/prep/' + lvl, 'Exam Center')}
+      </div>
+    </div>
+
+    <div class="card hw-role">
+      <h2>What this app is, and what it isn't</h2>
+      <div class="hw-cols">
+        <div><h3>✅ It is your training partner</h3>
+          <p>It gives your learning a target and a structure: clear grammar, words that come back at the right time, practice in all four skills, exam-style tests and a score for each skill.</p></div>
+        <div><h3>🤝 It works best alongside</h3>
+          <ul>
+            <li><b>A teacher, course or tandem partner</b>: your writing and speaking are self-assessed here, and a real person can correct what you produce freely.</li>
+            <li><b>Real conversations</b>: use what you learn with people as early as you can.</li>
+            <li><b>German you enjoy</b>: podcasts, series, music, news. The more German you hear, the easier everything here becomes.</li>
+            <li><b>The exam provider's website</b>: for registration, dates and the official rules.</li>
+          </ul></div>
+      </div>
+      <p class="muted small">Want to know why the app is built this way? The <a href="#/guide">Study guide</a> explains the learning principles behind it.</p>
+    </div>`;
+  }
+
   /* ---------------- study guide ---------------- */
   function showGuide() {
     const byLvl = L => DL.TOPICS.filter(t => t.level === L).map(t => `<a href="#/topic/${t.id}">${t.icon} ${esc(t.title)}</a>`).join(' · ');
@@ -421,12 +493,6 @@
         <tr><td><b>Shadowing</b></td><td>Repeating native-like speech straight away trains pronunciation, rhythm and fluency.</td><td>🎤 Speaking</td></tr>
         <tr><td><b>Desirable difficulty</b></td><td>Learning that feels a bit hard sticks better: start easy, but don't stay there.</td><td>Leicht → Mittel → Schwer, timed challenges</td></tr>
       </table>
-    </div>
-    <div class="card guide">
-      <h2>Understanding your scores</h2>
-      <p>Each exercise is scored in percent and given a <b>German school grade</b>: Note 1 is the best, 6 the worst. The mock exams in this app count a module as passed from 60%.</p>
-      <div class="grade-scale">${DL.GRADES.map(g => `<div class="gs g${g.n}"><b>${g.n}</b><span>${g.t}</span><small>${g.min}%+</small></div>`).join('')}</div>
-      <p>XP: 🟢 5 · 🟡 10 · 🔴 15 per correct answer, plus bonuses for the Daily Mix, stories, challenges and exams.</p>
     </div>`;
   }
 

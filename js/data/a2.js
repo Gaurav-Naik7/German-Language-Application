@@ -151,7 +151,7 @@ window.TOPICS.push(
 <h3>Word order with two objects</h3>
 <table>
 <tr><th>Situation</th><th>Order</th><th>Example</th></tr>
-<tr><td>two nouns</td><td>Dative before Accusative</td><td>Ich schenke <b>meiner Mutter</b> <b>einen Schal</b>.</td></tr>
+<tr><td>two nouns</td><td>normally Dative before Accusative</td><td>Ich schenke <b>meiner Mutter</b> <b>einen Schal</b>.</td></tr>
 <tr><td>one pronoun</td><td>pronoun first</td><td>Ich schenke <b>ihr</b> einen Schal. · Ich schenke <b>ihn</b> meiner Mutter.</td></tr>
 <tr><td>two pronouns</td><td>Accusative before Dative</td><td>Ich schenke <b>ihn</b> <b>ihr</b>.</td></tr>
 </table>
@@ -279,6 +279,7 @@ window.TOPICS.push(
 <tr><td>open spaces, events</td><td><b>auf den</b> Markt / <b>auf eine</b> Party</td><td><b>auf dem</b> Markt / <b>auf einer</b> Party</td></tr>
 <tr><td>home</td><td><b>nach</b> Hause</td><td><b>zu</b> Hause</td></tr>
 </table>
+<p class="small">These are the typical patterns. Many places use fixed expressions that you learn one by one: <i>zur Post, zum Bahnhof, zur Bank, in die Stadt</i>.</p>
 `,
   examples: [
     ["Ich komme <b>aus der</b> Ukraine und wohne <b>seit einem</b> Jahr in Köln.", "I come from Ukraine and have lived in Cologne for a year."],
@@ -373,6 +374,7 @@ window.TOPICS.push(
 <tr><td>change of state</td><td>aufstehen, einschlafen, aufwachen, werden, sterben, wachsen: Er <b>ist</b> um 6 Uhr aufgestanden.</td></tr>
 <tr><td>exceptions</td><td>sein, bleiben, passieren: Ich <b>bin</b> zu Hause geblieben. Was <b>ist</b> passiert?</td></tr>
 </table>
+<p class="small">Regional difference: in southern Germany, Austria and Switzerland <i>stehen, sitzen, liegen</i> take <b>sein</b> (ich bin gestanden); in the north and in most textbooks they take <b>haben</b>.</p>
 <div class="tip warn">With an accusative object, <i>fahren</i> takes <b>haben</b>: <i>Ich <b>bin</b> nach Berlin gefahren.</i> but <i>Ich <b>habe</b> das Auto in die Garage gefahren.</i></div>
 <h3>Important irregular participles</h3>
 <table>
@@ -499,7 +501,7 @@ window.TOPICS.push(
 <tr><td>sich treffen <b>mit</b> + Dat.</td><td>meet</td><td>Ich treffe mich <b>mit</b> Freunden.</td></tr>
 </table>
 <h3>Position of the reflexive pronoun</h3>
-<p>It comes right after the conjugated verb – but after a <b>pronoun subject</b> when there is inversion: <i>Heute ziehe ich <b>mich</b> warm an.</i> · <i>Morgen treffen <b>sich</b> die Kollegen.</i> In subordinate clauses it comes early: <i>…, weil ich <b>mich</b> sehr auf den Urlaub freue.</i></p>
+<p>It usually comes right after the conjugated verb – but after a <b>pronoun subject</b> when there is inversion: <i>Heute ziehe ich <b>mich</b> warm an.</i> · <i>Morgen treffen <b>sich</b> die Kollegen.</i> In subordinate clauses it comes early: <i>…, weil ich <b>mich</b> sehr auf den Urlaub freue.</i></p>
 <p>Perfekt: always with <b>haben</b>: <i>Ich <b>habe</b> mich gefreut.</i></p>
 `,
   examples: [
@@ -577,7 +579,7 @@ window.TOPICS.push(
 <table>
 <tr><th>Rule</th><th>Examples</th></tr>
 <tr><td>Short adjectives with a, o, u often get an <b>umlaut</b></td><td>alt – <b>ä</b>lter – am <b>ä</b>ltesten · groß – gr<b>ö</b>ßer – am gr<b>ö</b>ßten · jung – j<b>ü</b>nger – am j<b>ü</b>ngsten · warm, kalt, lang, kurz, arm, stark, oft</td></tr>
-<tr><td>-d, -t, -s, -ß, -sch, -z → superlative with <b>-esten</b></td><td>alt – am ält<b>esten</b>, heiß – am heiß<b>esten</b>, kurz – am kürz<b>esten</b>, hübsch – am hübsch<b>esten</b> (but: groß – am größten)</td></tr>
+<tr><td>-d, -t, -s, -ß, -sch, -z → superlative usually with <b>-esten</b></td><td>alt – am ält<b>esten</b>, heiß – am heiß<b>esten</b>, kurz – am kürz<b>esten</b>, hübsch – am hübsch<b>esten</b> (but: groß – am größten, spannend – am spannendsten)</td></tr>
 <tr><td>-el, -er: the e often drops in the comparative</td><td>teuer – teu<b>r</b>er, dunkel – dunk<b>l</b>er</td></tr>
 </table>
 <h3>Irregular forms – learn by heart</h3>
@@ -717,7 +719,7 @@ window.TOPICS.push(
 <tr><td>denn</td><td>coordinating (position 0)</td><td>normal order</td><td>Ich bleibe zu Hause, <b>denn</b> ich <b>bin</b> krank.</td></tr>
 <tr><td>deshalb</td><td>adverb (position 1)</td><td>verb follows directly</td><td>Ich bin krank, <b>deshalb bleibe</b> ich zu Hause.</td></tr>
 </table>
-<div class="tip warn"><b>wenn or ob?</b> If you can say <i>whether</i> in English, use <b>ob</b>: <i>Ich weiß nicht, <b>ob</b> er kommt.</i> <b>wenn</b> is a condition or repeated time: <i><b>Wenn</b> er kommt, freue ich mich.</i></div>
+<div class="tip warn"><b>wenn or ob?</b> If you can say <i>whether</i> in English, use <b>ob</b>: <i>Ich weiß nicht, <b>ob</b> er kommt.</i> <b>wenn</b> is a condition (if) or a time (when, whenever): <i><b>Wenn</b> er kommt, freue ich mich.</i></div>
 `,
   examples: [
     ["Ich lerne Deutsch, <b>weil</b> ich in Österreich studieren <b>möchte</b>.", "I'm learning German because I'd like to study in Austria."],
@@ -897,7 +899,7 @@ window.TOPICS.push(
   summary: "Connect ideas like a pro: und/aber/denn (position 0), deshalb/trotzdem/dann (position 1).",
   rules: `
 <h3>Three types of linking words</h3>
-<p>Linking words make your speaking and writing coherent – an important criterion in every exam. The type decides the word order:</p>
+<p>Linking words make your speaking and writing clear and coherent. The type decides the word order:</p>
 <table>
 <tr><th>Type</th><th>Words</th><th>Word order</th><th>Example</th></tr>
 <tr><td><b>Position 0</b> (coordinating)</td><td>und, aber, oder, denn, sondern (“ADUSO”)</td><td>normal order after them</td><td>Ich bin müde, <b>aber</b> ich <b>gehe</b> noch einkaufen.</td></tr>
@@ -917,6 +919,7 @@ window.TOPICS.push(
 <tr><td>also</td><td>so, therefore (≠ English “also”!)</td><td>Der Laden ist zu, <b>also</b> kaufen wir morgen ein.</td></tr>
 <tr><td>allerdings</td><td>however (B1)</td><td>Das Hotel ist schön, <b>allerdings</b> ist es teuer.</td></tr>
 </table>
+<p class="small">These adverbs do not have to come first. They can also stand after the verb: <i>Ich bin müde, ich gehe <b>deshalb</b> ins Bett.</i> Only when one of them is in position 1 does the verb follow it directly.</p>
 <div class="tip warn"><b>also</b> means <i>so / therefore</i>. English “also” = <b>auch</b>: <i>Ich komme <b>auch</b>.</i></div>
 <h3>Cause and consequence: three ways to say the same thing</h3>
 <table>

@@ -140,7 +140,7 @@ window.EXAMS['A1-2'] = {
   /* ---------------------------------------------------------- SPRECHEN */
   sprechen: {
     title: "Sprechen", time: 15,
-    intro: "In the real exam you speak in a small group. Here you practise alone: prepare, speak, record yourself, then compare with the model.",
+    intro: "You practise alone: prepare, speak, record yourself, then compare with the model.",
     parts: [
       { title: "Teil 1 · Sich vorstellen", type: "speak", prep: 1, talk: 1,
         task: "Stellen Sie sich vor. Sprechen Sie über diese Punkte. Danach buchstabieren Sie etwas und sagen eine Nummer.",

@@ -7,9 +7,9 @@ window.EXAMS.B1 = {
   level: "B1", set: 1,
   title: "Übungstest B1 · Satz 1",
   pass: 60,
-  intro: "Four modules like the real B1 exam: Lesen (65 min), Hören (~40 min), Schreiben (60 min), Sprechen (~15 min, with a partner). Topics: work, education, environment, media, relationships, health, living.",
+  intro: "Four modules: Lesen (65 min), Hören (~40 min), Schreiben (60 min), Sprechen (~15 min, with a partner). Topics: work, education, environment, media, relationships, health, living.",
   tips: [
-    "<b>Lesen Teil 3:</b> 7 situations, 10 ads – one situation has no ad (in the real exam you write 0, here you choose x). Look at <i>all</i> conditions: price, time, place, age.",
+    "<b>Lesen Teil 3:</b> 7 situations, 10 ads – one situation has no ad (choose x). Look at <i>all</i> conditions: price, time, place, age.",
     "<b>Lesen Teil 4:</b> decide only whether each person is <b>for</b> the idea (Ja) or <b>against</b> it (Nein). Watch for <i>zwar … aber</i>.",
     "<b>Hören Teil 4:</b> you hear a radio discussion twice. Note <i>who</i> says what: moderator or guest.",
     "<b>Schreiben:</b> 3 texts in 60 minutes. Plan 20 / 25 / 15 minutes. Aufgabe 1 is informal (du), Aufgabe 3 formal (Sie).",

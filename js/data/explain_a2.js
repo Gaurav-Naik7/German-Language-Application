@@ -36,12 +36,12 @@ faelle: {
     ["Ich fahre mit den Bus.", "Ich fahre mit dem Bus.", "mit is always dative: der Bus → dem Bus."],
     ["Das ist ein guten Freund.", "Das ist ein guter Freund.", "sein: no object → nominative on both sides."],
     ["Ich gebe den Mann das Buch.", "Ich gebe dem Mann das Buch.", "The receiver is dative."],
-    ["Ich bin kalt.", "Mir ist kalt.", "„Ich bin kalt“ means „I am a cold person“. Feeling cold = dative."]
+    ["Ich bin kalt.", "Mir ist kalt.", "„Ich bin kalt“ describes you yourself (your skin feels cold, or you are an unfriendly person). Feeling cold = Mir ist kalt."]
   ]
 },
 
 dative: {
-  idea: "<p>The <b>dative</b> is the case of the <b>receiver</b> and of the person who is <b>affected</b> by something – „to whom? for whom?“ The question word is <b>Wem?</b>.</p><p>You will meet the dative in <b>six situations</b> (see below). The two most frequent are: after a <b>dative preposition</b> (mit, bei, zu, von, aus, nach, seit …) and with a <b>verb</b> that needs a dative (geben, helfen, gefallen …).</p><p>Forms: <b>dem</b> (masc./neut.), <b>der</b> (fem.), <b>den + -n</b> (plural) · ein → <b>einem / einer</b> · pronouns <b>mir, dir, ihm, ihr, ihm, uns, euch, ihnen / Ihnen</b>.</p>",
+  idea: "<p>The <b>dative</b> is the case of the <b>receiver</b> and of the person who is <b>affected</b> by something – „to whom? for whom?“ The question word is <b>Wem?</b>.</p><p>You will meet the dative in the situations below. The two most frequent are: after a <b>dative preposition</b> (mit, bei, zu, von, aus, nach, seit …) and with a <b>verb</b> that needs a dative (geben, helfen, gefallen …).</p><p>Forms: <b>dem</b> (masc./neut.), <b>der</b> (fem.), <b>den + -n</b> (plural) · ein → <b>einem / einer</b> · pronouns <b>mir, dir, ihm, ihr, ihm, uns, euch, ihnen / Ihnen</b>.</p>",
   whenTitle: "The dative appears in these situations",
   when: [
     ["1. After a dative preposition (always!)", "These prepositions <b>always</b> take the dative, whatever the verb: <b>aus, außer, bei, gegenüber, mit, nach, seit, von, zu</b> (+ ab). Contractions: zum, zur, beim, vom.", "Ich fahre <b>mit dem</b> Zug. · Ich wohne <b>bei meiner</b> Tante. · Ich gehe <b>zum</b> Arzt. · <b>Seit einem</b> Jahr lerne ich Deutsch."],
@@ -63,7 +63,7 @@ dative: {
     "<b>No preposition?</b> Look at the verb. Is it on the „dative-only“ list (helfen, danken, gefallen …)? → the object is <b>dative</b>.",
     "<b>Giving verb</b> (geben, zeigen, schenken …)? → the <b>person</b> who receives is dative, the thing is accusative.",
     "<b>Choose the form:</b> der/das → <b>dem</b>, die → <b>der</b>, plural die → <b>den</b> + noun with <b>-n</b> (den Kinder<b>n</b>). ein → <b>einem / einer</b>; mein → <b>meinem / meiner / meinen</b>. n-nouns: dem Student<b>en</b>, dem Herr<b>n</b>.",
-    "<b>Two objects?</b> Two nouns: dative before accusative. A pronoun comes before a noun. Two pronouns: accusative before dative (<i>Ich gebe <b>es ihm</b>.</i>)."
+    "<b>Two objects?</b> Two nouns: normally dative before accusative. A pronoun comes before a noun. Two pronouns: accusative before dative (<i>Ich gebe <b>es ihm</b>.</i>)."
   ],
   mistakes: [
     ["Ich helfe dich. / Ich danke dich.", "Ich helfe dir. / Ich danke dir.", "helfen and danken take the dative."],
@@ -83,7 +83,7 @@ prepositions: {
     ["Two-way preposition + Wo? → DATIV", "The action happens <b>in one place</b>: being, staying, lying, standing, also moving around <b>inside</b> a place.", "Ich bin <b>im</b> Park. · Ich laufe <b>im</b> Park. (I run around in the park.)"],
     ["Two-way preposition + Wohin? → AKKUSATIV", "Movement or action <b>towards a new place</b>: going, putting, laying, hanging something somewhere.", "Ich laufe <b>in den</b> Park. (I run into the park.) · Ich lege das Buch <b>auf den</b> Tisch."],
     ["Position verbs come in pairs", "Action verbs (legen, stellen, setzen, hängen – Wohin? + Akk.) and result verbs (liegen, stehen, sitzen, hängen – Wo? + Dat.).", "Ich <b>stelle</b> die Vase <b>auf den</b> Tisch. → Die Vase <b>steht auf dem</b> Tisch."],
-    ["Places: nach, zu, in, an, auf, bei", "Destinations need different prepositions: cities/countries without article → <b>nach</b>; people, shops, institutions → <b>zu</b>; buildings you enter, countries with article → <b>in</b>; water and edges → <b>an</b>; open areas, events → <b>auf</b>.", "<b>nach</b> Rom · <b>zum</b> Arzt · <b>ins</b> Kino · <b>in die</b> Schweiz · <b>ans</b> Meer · <b>auf den</b> Markt"]
+    ["Places: nach, zu, in, an, auf, bei", "Destinations need different prepositions: cities/countries without article → <b>nach</b>; people, shops, institutions → <b>zu</b>; buildings you enter, countries with article → <b>in</b>; water and edges → <b>an</b>; open areas, events → <b>auf</b>. These are typical patterns with fixed exceptions (zur Post, zum Bahnhof, in die Stadt).", "<b>nach</b> Rom · <b>zum</b> Arzt · <b>ins</b> Kino · <b>in die</b> Schweiz · <b>ans</b> Meer · <b>auf den</b> Markt"]
   ],
   how: [
     "<b>Identify the preposition</b> and its group (lists in the tables below).",
@@ -107,7 +107,7 @@ perfekt: {
   whenTitle: "When do you use the Perfekt – and which helper?",
   when: [
     ["Talking about the past in conversation", "", "Was <b>hast</b> du am Wochenende <b>gemacht</b>? – Ich <b>bin</b> ins Kino <b>gegangen</b>."],
-    ["haben – most verbs", "All verbs with an accusative object, all reflexive verbs, all modal verbs, and most others.", "Ich <b>habe</b> einen Film <b>gesehen</b>. · Ich <b>habe</b> mich <b>gefreut</b>."],
+    ["haben – most verbs", "Verbs with an accusative object (with very few exceptions), all reflexive verbs, all modal verbs, and most others.", "Ich <b>habe</b> einen Film <b>gesehen</b>. · Ich <b>habe</b> mich <b>gefreut</b>."],
     ["sein – movement from A to B", "Verbs that describe a change of place, without an accusative object.", "Ich <b>bin</b> nach Berlin <b>gefahren</b>. · Wir <b>sind</b> spazieren <b>gegangen</b>."],
     ["sein – change of state", "Something begins, ends or becomes different.", "Er <b>ist</b> eingeschlafen. · Das Kind <b>ist</b> groß <b>geworden</b>. · Sie <b>ist</b> gestorben."],
     ["sein – sein, bleiben, passieren, werden", "", "Ich <b>bin</b> zu Hause <b>geblieben</b>. · Was <b>ist</b> <b>passiert</b>?"],
@@ -143,7 +143,7 @@ reflexive: {
     "<b>Check the dictionary:</b> is the verb listed with <i>sich</i>?",
     "<b>Choose the pronoun for the subject:</b> ich → mich, du → dich, er/sie/es → sich, wir → uns, ihr → euch, sie/Sie → sich.",
     "<b>Is there another accusative object?</b> → use the dative form: <b>mir / dir</b> (all other persons stay the same).",
-    "<b>Position:</b> directly after the conjugated verb – or after a pronoun subject that follows the verb: <i>Heute ziehe ich <b>mich</b> warm an. · Morgen trifft <b>sich</b> das Team.</i>",
+    "<b>Position:</b> usually directly after the conjugated verb – or after a pronoun subject that follows the verb: <i>Heute ziehe ich <b>mich</b> warm an. · Morgen trifft <b>sich</b> das Team.</i>",
     "<b>Perfekt</b> always with <b>haben</b>: <i>Ich habe mich gefreut.</i>"
   ],
   mistakes: [
@@ -156,7 +156,7 @@ reflexive: {
 },
 
 comparison: {
-  idea: "<p>Adjectives have three degrees: <b>positive</b> (schnell), <b>comparative</b> (schnell<b>er</b>) and <b>superlative</b> (am schnell<b>sten</b> / der schnell<b>ste</b>). German always uses endings – never „more“ + adjective like English „more interesting“: <i>interessant<b>er</b></i>.</p>",
+  idea: "<p>Adjectives have three degrees: <b>positive</b> (schnell), <b>comparative</b> (schnell<b>er</b>) and <b>superlative</b> (am schnell<b>sten</b> / der schnell<b>ste</b>). German uses endings even for long adjectives – not „mehr“ + adjective like English „more interesting“: <i>interessant<b>er</b></i>.</p>",
   whenTitle: "Which structure for which comparison?",
   when: [
     ["Equal: so … wie", "", "Tom ist <b>so</b> groß <b>wie</b> Max."],
@@ -169,7 +169,7 @@ comparison: {
   ],
   how: [
     "<b>Comparative:</b> adjective + <b>-er</b>. Many short adjectives with a/o/u take an <b>umlaut</b> (alt → älter, groß → größer, jung → jünger).",
-    "<b>Superlative:</b> <b>am</b> + adjective + <b>-sten</b>. After -d, -t, -s, -ß, -sch, -z add <b>-esten</b> (am ältesten, am heißesten).",
+    "<b>Superlative:</b> <b>am</b> + adjective + <b>-sten</b>. After -d, -t, -s, -ß, -sch, -z usually <b>-esten</b> (am ältesten, am heißesten; but: am größten, am spannendsten).",
     "<b>Learn the irregular ones</b>: gut – besser – am besten, viel – mehr – am meisten, gern – lieber – am liebsten, hoch – höher – am höchsten, nah – näher – am nächsten.",
     "<b>Choose the comparison word:</b> after a comparative → <b>als</b>; after so → <b>wie</b>.",
     "<b>Before a noun</b> add normal adjective endings: <i>ein größer<b>es</b> Auto, der best<b>e</b> Freund</i>."
@@ -189,7 +189,7 @@ subordinate: {
   when: [
     ["weil – reason (Warum?)", "", "Ich bleibe zu Hause, <b>weil</b> ich krank <b>bin</b>."],
     ["dass – content after say, think, know, hope …", "", "Ich glaube, <b>dass</b> er recht <b>hat</b>. · Es ist wichtig, <b>dass</b> du kommst."],
-    ["wenn – condition (if) or repeated time (whenever)", "", "<b>Wenn</b> es regnet, <b>nehme</b> ich den Bus."],
+    ["wenn – condition (if), a present or future time (when), or repeated time (whenever)", "", "<b>Wenn</b> es regnet, <b>nehme</b> ich den Bus. · <b>Wenn</b> ich in Berlin bin, rufe ich dich an."],
     ["ob – indirect yes/no question (whether)", "", "Weißt du, <b>ob</b> der Laden heute offen <b>ist</b>?"],
     ["W-word – indirect W-question", "The question word works like a conjunction.", "Kannst du mir sagen, <b>wo</b> der Bahnhof <b>ist</b>?"],
     ["obwohl – contrast (although)", "", "Er geht joggen, <b>obwohl</b> es <b>regnet</b>."],
@@ -240,7 +240,7 @@ verbprep: {
 },
 
 connectors: {
-  idea: "<p>Linking words connect sentences and make your speaking and writing clear – exams rate this explicitly. Each linking word belongs to one of <b>three types</b>, and the type decides the <b>word order</b> of the clause that follows:</p><p><b>Position 0</b> (und, aber, oder, denn, sondern) – no change. <b>Position 1</b> (deshalb, trotzdem, dann, sonst …) – the verb follows directly. <b>Verb at the end</b> (weil, obwohl, dass …) – subordinate clause.</p>",
+  idea: "<p>Linking words connect sentences and make your speaking and writing clear. Each linking word belongs to one of <b>three types</b>, and the type decides the <b>word order</b> of the clause that follows:</p><p><b>Position 0</b> (und, aber, oder, denn, sondern) – no change. <b>Position 1</b> (deshalb, trotzdem, dann, sonst …) – when they come first, the verb follows directly (they can also stand after the verb). <b>Verb at the end</b> (weil, obwohl, dass …) – subordinate clause.</p>",
   whenTitle: "Which linking word for which meaning?",
   when: [
     ["Adding: und, außerdem, auch", "", "Die Wohnung ist hell. <b>Außerdem hat</b> sie einen Balkon."],
@@ -255,7 +255,7 @@ connectors: {
     "<b>Choose the meaning</b> (reason, consequence, contrast …).",
     "<b>Check the type</b> of the word you chose.",
     "<b>Position 0</b> (und, aber, oder, denn, sondern): continue with a normal sentence: <i>…, aber <b>ich gehe</b> …</i>",
-    "<b>Position 1</b> (deshalb, trotzdem, dann, sonst, außerdem, also): the word takes position 1, the verb comes next, then the subject: <i>…, deshalb <b>gehe ich</b> …</i>",
+    "<b>Position 1</b> (deshalb, trotzdem, dann, sonst, außerdem, also): if the word starts the clause, the verb comes next, then the subject: <i>…, deshalb <b>gehe ich</b> …</i> It can also stand later: <i>…, ich gehe deshalb …</i>",
     "<b>Subordinate</b> (weil, obwohl, dass, wenn): verb at the end: <i>…, weil ich müde <b>bin</b>.</i>"
   ],
   mistakes: [

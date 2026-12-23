@@ -18,7 +18,7 @@
     location.replace('#/today');
   };
 
-  /* ---------------- readiness ---------------- */
+  /* ---------------- scores per skill (no pass/fail verdicts) ---------------- */
   DL.readiness = lvl => {
     const skills = DL.EXAM_MODS.map(m => {
       const mock = DL.examModBest(lvl, m.id), part = DL.examPartAvg(lvl, m.id);
@@ -67,7 +67,7 @@
     const first = DL.examSets(lvl)[0];
     if (first) {
       if (!R.measured) {
-        tasks.push({ icon: '🎯', t: 'Diagnostic: Lesen of ' + DL.examLabel(first), s: 'find your starting point · ~' + DL.EXAMS[first].modules.lesen.time + ' min', href: `#/exam/${first}/lesen`, done: act.exam === t });
+        tasks.push({ icon: '🎯', t: 'Diagnostic: Lesen of ' + DL.examLabel(first), s: 'see your first score · ~' + DL.EXAMS[first].modules.lesen.time + ' min', href: `#/exam/${first}/lesen`, done: act.exam === t });
       } else {
         const skill = R.untested || R.weakest;
         const np = nextPart(lvl, skill.m.id);
@@ -95,14 +95,14 @@
         <div class="pv-top"><span class="pv-lvl">B1</span><span>Today's plan</span><span class="pv-tag">Example</span></div>
         <div class="pv-mid"><div class="ring pv-ring" style="--p:64"><span>64%</span></div>
           <div class="pv-bars">${[['📰 Lesen', 78], ['🎧 Hören', 66], ['✍️ Schreiben', 58], ['🗣️ Sprechen', 55]].map(([l, v]) =>
-            `<div class="pv-bar"><span>${l}</span><i><b style="width:${v}%" class="${v >= 60 ? 'ok' : 'warn'}"></b></i></div>`).join('')}</div></div>
+            `<div class="pv-bar"><span>${l}</span><i><b style="width:${v}%"></b></i></div>`).join('')}</div></div>
         <div class="pv-tasks">
           <div class="done"><s>✓</s>Review 12 flashcards</div>
           <div class="done"><s>✓</s>Grammar: Relative clauses</div>
           <div><s></s>Hören – Teil 3 · 12 min</div>
         </div>
       </div>
-      <div class="pv-float f1">✔ Lesen passed · 78%</div>
+      <div class="pv-float f1">📰 Lesen · 78%</div>
       <div class="pv-float f2">🔥 7 days in a row</div>
     </div>`;
   DL.showStart = () => {
@@ -114,7 +114,7 @@
         ${DL.isPro() ? `<p class="ov-welcome">👋 Welcome, <b>${esc(DL.proName())}</b> <span class="ov-welcome-s">· Pro sections unlocked</span></p>` : ''}
         <span class="ov-chip"><span class="flag"><i></i><i></i><i></i></span>Schnell Deutsch · German A1 – B2</span>
         <h1>Schnell Deutsch: German Exam Prep A1–B2<br><span class="ov-hl">Free Mock Tests</span></h1>
-        <p class="ov-lead"><b>Practise for exams with timed tests.</b> Plus grammar that finally makes sense, words that stick, stories, listening and speaking. A little every day, in a clear plan. Each level has mock exams in the exam format, so you always know how ready you are.</p>
+        <p class="ov-lead"><b>Practise for exams with timed tests.</b> Plus grammar that finally makes sense, words that stick, stories, listening and speaking. A little every day, in a clear plan. Each level has timed mock exams with a score for every module.</p>
         <div class="ov-cta">${P
           ? `<a class="btn primary big" href="#/today">▶ Continue my ${P.level} plan</a><a class="btn big ghost" href="#/" data-levels>Change level</a>`
           : `<a class="btn primary big" href="#/" data-levels>Start learning →</a><span class="ov-note">Pick your level and start right away</span>`}</div>
@@ -122,12 +122,12 @@
       ${preview()}
     </section>
 
-    <div class="ov-sec-h"><h2>Everything you need to learn German</h2><p>And when an exam comes up, you are already prepared for it.</p></div>
+    <div class="ov-sec-h"><h2>Everything you need to learn German</h2><p>Learn the language and practise exam-style tasks in one place.</p></div>
     <section class="ov-feats">
       <a class="ov-go" href="#/grammar"><span class="ov-ico c4">📚</span><b>Grammar that makes sense</b><small>Clear rules, tables, audio examples, exercises in three levels and hints when you are stuck.</small></a>
       <a class="ov-go" href="#/vocab"><span class="ov-ico c1">🃏</span><b>Words that stick</b><small>Flashcards with spaced repetition, a word of the day and illustrated stories read aloud.</small></a>
       <a class="ov-go" href="#/stories"><span class="ov-ico c3">🎧</span><b>Listen and speak</b><small>Dictation, numbers and times, shadowing and question drills to train your ear and voice.</small></a>
-      <a class="ov-go" href="#/prep/${DL.planLevel()}"><span class="ov-ico c2">🎓</span><b>Exam ready</b><small>Original mock exams A1–B2 in the real format, single exam parts and readiness per skill.</small></a>
+      <a class="ov-go" href="#/prep/${DL.planLevel()}"><span class="ov-ico c2">🎓</span><b>Exam practice</b><small>Original mock exams A1–B2, single exam parts and a score per skill.</small></a>
     </section>
 
     <div class="ov-sec-h"><h2>Where are you heading?</h2><p>Pick your level to start right away. Each one has its grammar, words, stories and two full mock exams.</p></div>
@@ -141,10 +141,10 @@
       return `<div class="ov-lvl ${isMine ? 'goal' : ''}" style="--lc:${L.color}">
         ${isMine ? '<span class="ov-badge">Your level</span>' : ''}
         <div class="ov-lvl-h"><span class="ov-lvl-id">${L.id}</span><span>${L.en}</span>${DL.proPill ? DL.proPill(DL.isProLevel(L.id)) : ''}</div>
-        <div class="ov-can-h">You will be able to</div>
+        <div class="ov-can-h">What this level covers</div>
         <ul class="ov-can">${CAN[L.id].map(c => `<li>${c}</li>`).join('')}</ul>
         <div class="ov-stats"><span><b>${DL.TOPICS.filter(t => t.level === L.id).length}</b> topics</span><span><b>${DL.wordCount(L.id)}</b> words</span><span><b>${sets.length}</b> mock exams</span><span><b>${nParts}</b> exam parts</span></div>
-        ${started ? `<div class="ov-prog"><span class="mini-bar"><span style="width:${R.overall}%;background:${L.color}"></span></span><small>${R.overall}% ready</small></div>` : ''}
+        ${started ? `<div class="ov-prog"><span class="mini-bar"><span style="width:${R.overall}%;background:${L.color}"></span></span><small>overall score ${R.overall}%</small></div>` : ''}
         <div class="ov-lvl-a">${isMine
           ? `<a class="btn primary" href="#/today">Open my plan</a><a class="ov-link" href="#/prep/${L.id}">Exam Center ›</a>`
           : `<a class="btn primary" href="#/level/${L.id}">${P ? 'Switch to ' + L.id : 'Start ' + L.id}</a><a class="ov-link" href="#/prep/${L.id}">Look inside ›</a>`}</div>
@@ -253,18 +253,18 @@
     const next = tasks.find(t => !t.done);
     const doneN = tasks.filter(t => t.done).length;
     const bar = (label, v, sub, href) => `<a class="rd-row" href="${href}"><span class="rd-l">${label}</span>
-      <span class="rd-bar"><span class="rd-fill ${v == null ? '' : v >= 60 ? 'ok' : 'warn'}" style="width:${v || 0}%"></span><i class="rd-pass" title="pass line 60%"></i></span>
+      <span class="rd-bar"><span class="rd-fill" style="width:${v || 0}%"></span></span>
       <span class="rd-v">${v == null ? '–' : v + '%'}</span><span class="rd-s muted">${sub}</span></a>`;
     main.innerHTML = `
     <section class="hero2" style="--lc:${Lv.color}">
       <div class="h2-main">
         <div class="eyebrow">🎯 Your level · <a href="#/">change</a></div>
-        <h1>German ${lvl}</h1><div class="h2-sub">Your daily plan and exam readiness for ${lvl}</div>
+        <h1>German ${lvl}</h1><div class="h2-sub">Your daily plan and scores for ${lvl}</div>
         <div class="hero-actions">${next ? `<a class="btn primary big" href="${next.href}">▶ ${esc(next.t)}</a>` : '<a class="btn primary big" href="#/prep/' + lvl + '">🎓 Open the Exam Center</a>'}
           <a class="btn big hero-2" href="#/">🧭 Change level</a></div>
       </div>
-      <div class="h2-ring"><div class="ring big" style="${ringStyle(R.overall)}"><span>${R.overall}%<small>readiness</small></span></div>
-        <div class="muted-l">${R.measured < 4 ? `${R.measured} of 4 skills measured` : R.overall >= 60 ? 'on pass level' : 'below pass level'}</div></div>
+      <div class="h2-ring"><div class="ring big" style="${ringStyle(R.overall)}"><span>${R.overall}%<small>overall score</small></span></div>
+        <div class="muted-l">${R.measured} of 4 skills measured</div></div>
     </section>
 
     <div class="home-grid">
@@ -275,12 +275,12 @@
         ${doneN === tasks.length ? '<p class="ok-note">🎉 All done for today. Bis morgen!</p>' : ''}
       </section>
       <section class="panel">
-        <div class="panel-h"><h2>Exam readiness ${lvl}</h2><a class="small" href="#/prep/${lvl}">Exam Center ›</a></div>
+        <div class="panel-h"><h2>Scores ${lvl}</h2><a class="small" href="#/prep/${lvl}">Exam Center ›</a></div>
         <div class="rd-list">${R.skills.map(s => bar(`${s.m.icon} ${s.m.de}`, s.v, s.src || 'not measured', s.v == null ? (DL.examSets(lvl)[0] ? `#/exam/${DL.examSets(lvl)[0]}/${s.m.id}` : '#/prep/' + lvl) : '#/prep/' + lvl)).join('')}
           <div class="rd-sep">Foundation</div>
           ${bar('📚 Grammar', R.grammar, 'topics of ' + lvl, '#/grammar/' + lvl)}
           ${bar('🃏 Words', R.vocab, 'learned (box 3+)', '#/vocab/' + lvl)}</div>
-        <p class="muted small">The line marks the 60% pass mark. Readiness = 75% exam skills + 25% foundation.</p>
+        <p class="muted small">Overall score = 75% the four skills (best mock exam, or part training) + 25% foundation (grammar and words). Skills not measured yet count as 0.</p>
       </section>
     </div>
     <nav class="home-links">

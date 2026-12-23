@@ -370,7 +370,7 @@
     { min: 92, n: 1, t: 'sehr gut', en: 'excellent', msg: 'Ausgezeichnet! Outstanding work.' },
     { min: 81, n: 2, t: 'gut', en: 'good', msg: 'Sehr schön! Just a few slips.' },
     { min: 67, n: 3, t: 'befriedigend', en: 'satisfactory', msg: 'Gut gemacht! Review the tricky points and try again.' },
-    { min: 50, n: 4, t: 'ausreichend', en: 'sufficient', msg: 'Passed. Have another look at the explanations.' },
+    { min: 50, n: 4, t: 'ausreichend', en: 'sufficient', msg: 'Have another look at the explanations.' },
     { min: 30, n: 5, t: 'mangelhaft', en: 'poor', msg: 'Keep going! Re-read the rules, then retry.' },
     { min: 0, n: 6, t: 'ungenügend', en: 'insufficient', msg: 'Don\'t give up. Start with the easy level.' }
   ];

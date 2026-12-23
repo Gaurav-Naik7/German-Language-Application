@@ -39,7 +39,7 @@ passiv2: {
     ["sein + participle – the result / state", "", "Die Brücke <b>ist</b> jetzt <b>repariert</b>. · Der Laden <b>ist</b> sonntags <b>geschlossen</b>."],
     ["sich lassen + infinitive – „can be done“", "", "Das Problem <b>lässt sich</b> leicht <b>lösen</b>. = … kann leicht gelöst werden."],
     ["sein + zu + infinitive – „can“ OR „must be done“", "The context decides. With leicht/schwer/kaum → can; in rules and instructions → must.", "Der Text <b>ist</b> leicht <b>zu verstehen</b>. (can) · Die Gebühr <b>ist</b> bis Montag <b>zu zahlen</b>. (must)"],
-    ["Adjective in -bar / -lich – „can be done“", "", "Das Wasser ist <b>trinkbar</b>. · Der Plan ist <b>machbar</b>. · Das ist <b>unverständlich</b>."],
+    ["Adjective in -bar / -lich – „can be done“", "Many, not all: dankbar (grateful) and freundlich (friendly) do not mean „can be …“.", "Das Wasser ist <b>trinkbar</b>. · Der Plan ist <b>machbar</b>. · Das ist <b>unverständlich</b>."],
     ["man + active verb – neutral, everyday", "", "<b>Man</b> repariert die Brücke. · Hier spricht <b>man</b> Deutsch."]
   ],
   how: [
@@ -62,7 +62,7 @@ zweiteilig: {
   idea: "<p>Two-part connectors link two words, phrases or clauses and show their <b>exact relationship</b>: both … and, neither … nor, either … or, not only … but also, admittedly … but, the more … the more. They make arguments precise and are a typical B2 feature in writing and speaking.</p><p>Most of them connect <b>words or phrases</b> and do not change the word order. Only a few connect <b>whole clauses</b> and then have their own rules – above all <b>je … desto</b>.</p>",
   whenTitle: "Which connector for which relationship?",
   when: [
-    ["sowohl … als auch – both … and (addition)", "The verb is plural.", "<b>Sowohl</b> Anna <b>als auch</b> Tom <b>kommen</b>."],
+    ["sowohl … als auch – both … and (addition)", "The verb is usually plural.", "<b>Sowohl</b> Anna <b>als auch</b> Tom <b>kommen</b>."],
     ["nicht nur … sondern auch – not only … but also (addition with emphasis)", "", "Er ist <b>nicht nur</b> klug, <b>sondern auch</b> fleißig."],
     ["weder … noch – neither … nor (double negation)", "Already negative – no extra nicht/kein.", "Ich habe <b>weder</b> Zeit <b>noch</b> Lust."],
     ["entweder … oder – either … or (alternative)", "", "<b>Entweder</b> wir fahren mit dem Zug <b>oder</b> wir fliegen."],
@@ -143,22 +143,22 @@ nomverb: {
 
 vermutung: {
   idea: "<p>German has several ways to express <b>how sure you are</b> about something – and to pass on what <b>others claim</b>. Two tools do this:</p><p><b>1. The future tense (werden + infinitive)</b> is often used for an <b>assumption about the present</b>, especially with <i>wohl, wahrscheinlich, sicher</i>: <i>Er <b>wird</b> wohl krank <b>sein</b></i> = he is probably ill. Futur II (werden + participle + haben/sein) is the same for the past.</p><p><b>2. Modal verbs used „subjectively“</b>: they no longer mean obligation or permission, but a <b>degree of certainty</b> – from <i>muss</i> (almost certain) to <i>kann nicht</i> (impossible). <i>sollen</i> and <i>wollen</i> report what others say or claim.</p>",
-  whenTitle: "How sure are you? – the scale",
+  whenTitle: "How sure are you? – the scale (rough percentages, only to show the order)",
   when: [
     ["≈ 100 %: muss / bestimmt", "", "Das Licht ist an. Sie <b>muss</b> zu Hause sein."],
     ["≈ 90 %: wird (wohl) / wahrscheinlich", "", "Er <b>wird</b> wohl im Stau stehen."],
-    ["≈ 75 %: dürfte", "Konjunktiv II of dürfen – always an assumption.", "Das <b>dürfte</b> etwa 50 Euro kosten."],
+    ["≈ 75 %: dürfte", "Konjunktiv II of dürfen; in statements like this it expresses an assumption.", "Das <b>dürfte</b> etwa 50 Euro kosten."],
     ["≈ 50 %: kann / könnte / vielleicht", "", "Das <b>könnte</b> die Lösung sein."],
     ["≈ 0 %: kann nicht / auf keinen Fall", "", "Das <b>kann nicht</b> stimmen."],
     ["sollen – others say it (hearsay)", "", "Der Film <b>soll</b> sehr gut sein. = People say the film is very good."],
-    ["wollen – the person claims it about himself (doubtful)", "", "Er <b>will</b> nichts gesehen haben. = He claims he saw nothing."]
+    ["wollen – the person claims it about themselves (doubtful)", "", "Er <b>will</b> nichts gesehen haben. = He claims he saw nothing."]
   ],
   how: [
     "<b>Decide how certain you are</b> and choose the modal verb (or werden + wohl).",
     "<b>Assumption about the present:</b> modal verb (pos. 2) + infinitive at the end: <i>Er <b>dürfte</b> zu Hause <b>sein</b>.</i>",
     "<b>Assumption about the past:</b> modal verb + participle + <b>haben / sein</b> at the end: <i>Er <b>muss</b> den Zug <b>verpasst haben</b>. · Sie <b>könnte</b> schon <b>gegangen sein</b>.</i>",
     "<b>With werden:</b> present assumption → wird + infinitive (er wird wohl schlafen); past assumption → wird + participle + haben/sein (er wird wohl eingeschlafen sein).",
-    "<b>Careful with müssen:</b> „Er muss um 8 im Büro sein“ can be an obligation or an assumption. „dürfte“ is always an assumption."
+    "<b>Careful with müssen:</b> „Er muss um 8 im Büro sein“ can be an obligation or an assumption. „Er dürfte zu Hause sein“ is an assumption."
   ],
   mistakes: [
     ["Er muss den Zug verpasst.", "Er muss den Zug verpasst haben.", "Past assumption: participle + haben/sein."],
@@ -170,10 +170,10 @@ vermutung: {
 },
 
 konnektoren: {
-  idea: "<p>At B2 you must be able to express <b>logical relations</b> precisely – cause, consequence, concession, condition, contrast, purpose, means – and to <b>vary</b> how you express them. Each relation can be expressed in three ways, each with its own word order:</p><p><b>Conjunction</b> (verb at the end): <i>weil, obwohl, sodass, indem …</i> · <b>Adverb</b> (position 1, verb follows): <i>deshalb, trotzdem, folglich, dadurch …</i> · <b>Preposition</b> + noun: <i>wegen, trotz, infolge, durch …</i></p>",
+  idea: "<p>At B2 you must be able to express <b>logical relations</b> precisely – cause, consequence, concession, condition, contrast, purpose, means – and to <b>vary</b> how you express them. Each relation can be expressed in three ways, each with its own word order:</p><p><b>Conjunction</b> (verb at the end): <i>weil, obwohl, sodass, indem …</i> · <b>Adverb</b> (in position 1 the verb follows; it can also stand in the middle): <i>deshalb, trotzdem, folglich, dadurch …</i> · <b>Preposition</b> + noun: <i>wegen, trotz, infolge, durch …</i></p>",
   whenTitle: "The logical relations",
   when: [
-    ["Cause – why?", "weil, da (known reason), zumal (additional reason) · denn, nämlich · wegen, aufgrund (Gen.), aus (motive), vor (involuntary)", "<b>Da</b> ich kein Auto habe, fahre ich Rad. · Er zitterte <b>vor</b> Kälte."],
+    ["Cause – why?", "weil, da (often a known reason), zumal (additional reason) · denn, nämlich · wegen, aufgrund (Gen.), aus (motive), vor (involuntary)", "<b>Da</b> ich kein Auto habe, fahre ich Rad. · Er zitterte <b>vor</b> Kälte."],
     ["Consequence – so what?", "sodass, so … dass · deshalb, daher, folglich, infolgedessen · infolge (Gen.)", "Es regnete stark, <b>sodass</b> das Spiel ausfiel."],
     ["Concession – despite what?", "obwohl, obgleich, auch wenn · trotzdem, dennoch, allerdings · trotz (Gen.)", "Die Aufgabe war schwer. <b>Dennoch</b> lösten alle sie."],
     ["Means – how?", "indem, dadurch dass · dadurch, so · durch (Akk.), mittels (Gen.)", "Man spart Energie, <b>indem</b> man die Heizung herunterdreht."],
@@ -187,7 +187,7 @@ konnektoren: {
     "<b>Conjunction</b> → comma, conjunction, subject, …, verb at the end.",
     "<b>Adverb</b> → position 1, then the verb, then the subject: <i>Folglich <b>fielen</b> viele Flüge aus.</i>",
     "<b>Preposition</b> → turn the clause into a noun (nominal style) and use the preposition's case: <i>Infolge <b>des Streiks</b> …</i>",
-    "<b>In writing, vary:</b> use 2–3 different connectors per paragraph."
+    "<b>In writing, vary</b> your connectors instead of repeating the same one."
   ],
   mistakes: [
     ["Es war so laut, sodass ich nichts hörte.", "Es war so laut, dass ich nichts hörte.", "so + adjective … dass; or: sodass alone."],

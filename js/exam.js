@@ -1,6 +1,6 @@
 /* =========================================================
    Schnell Deutsch – exam preparation (A1–B2 mock exams)
-   Data: window.EXAMS[key] = { level, set, title, pass, intro, tips, modules: { lesen, hoeren, schreiben, sprechen } }
+   Data: window.EXAMS[key] = { level, set, title, pass (stored, not shown), intro, tips, modules: { lesen, hoeren, schreiben, sprechen } }
      key is the level for the first mock exam ('A1') and level-number for further ones ('A1-2'),
      so old routes (#/exam/A1/lesen) and saved scores keep working.
    A module = { title, time (minutes), intro, parts: [part …] }
@@ -65,16 +65,6 @@
     const share = (p => p.type === 'write' || p.type === 'speak' ? 1 / mod.parts.length : partSize(p) / total)(mod.parts[pi]);
     return Math.max(3, Math.round(mod.time * share));
   };
-  /* the format of a level, computed from its first mock exam */
-  DL.examFormat = lvl => {
-    const ex = DL.EXAMS[DL.examSets(lvl)[0]];
-    if (!ex) return [];
-    return MODS.filter(m => ex.modules[m.id]).map(m => {
-      const mod = ex.modules[m.id];
-      return { m, parts: mod.parts.length, items: mod.parts.map(partSize).join(' + '), time: mod.time };
-    });
-  };
-
   /* ---------------- Exam Center: one level at a time ---------------- */
   DL.showExamHome = lvlArg => {
     const plan = DL.state.plan;
@@ -83,14 +73,14 @@
     const Lv = DL.LEVELS.find(x => x.id === lvl) || DL.LEVELS[0];
     const keys = DL.examSets(lvl);
     const main = $('#main');
-    const scoreChip = v => v == null ? '<span class="chip">–</span>' : `<span class="chip ${v >= 60 ? 'ok' : 'warn'}">${v}%</span>`;
+    const scoreChip = v => v == null ? '<span class="chip">–</span>' : `<span class="chip">${v}%</span>`;
     main.innerHTML = DL.pageHead('🎓', 'Exam Center',
-      `Prepares for the Goethe-Zertifikat ${lvl}: original practice material in the same format, timing and scoring.`, '', 'Exam Center') +
+      `Original practice tests for ${lvl}: four modules, an optional timer and a score for every module.`, '', 'Exam Center') +
       DL.levelTabs(lvl, '#/prep') +
       (DL.isProExamLevel(lvl) && !DL.isPro() ? `<div class="pro-banner"><span><b>⭐ Pro:</b> the ${lvl} mock exams open with a free account.</span><a class="btn primary" href="#/pro">Create account or sign in</a></div>` : '') +
       `<div class="ec-layout">
         <section class="panel">
-          <div class="panel-h"><h2>Full mock exams</h2><span class="muted small">pass mark 60% per module</span></div>
+          <div class="panel-h"><h2>Full mock exams</h2><span class="muted small">score per module</span></div>
           ${keys.map(k => {
             const sc = DL.state.exams[k] || {}, tot = DL.examScore(k);
             return `<a class="mock-row" href="#/exam/${k}" style="--lc:${Lv.color}">
@@ -98,7 +88,7 @@
               <span class="mock-t"><b>${esc(DL.examLabel(k))} ${DL.proPill(DL.isProExam(k))}</b><span class="mock-mods">${MODS.map(m => `<span title="${m.en}">${m.icon} ${sc[m.id] == null ? '–' : sc[m.id] + '%'}</span>`).join('')}</span></span>
               ${scoreChip(tot)}<span class="go">›</span></a>`;
           }).join('')}
-          <p class="muted small">Tip: take one mock early as a <b>diagnostic</b>, keep the other for a timed dress rehearsal in the last two weeks.</p>
+          <p class="muted small">Reading and listening are marked automatically, with explanations and transcripts. Writing and speaking come with a model answer, an automatic checklist and a self-assessment.</p>
         </section>
         <section class="panel">
           <div class="panel-h"><h2>Train one part</h2><span class="muted small">10–20 minute focused sessions</span></div>
@@ -114,13 +104,7 @@
               }).join('')}</details>`;
           }).join('')}
         </section>
-      </div>
-      <section class="panel">
-        <div class="panel-h"><h2>${lvl} format at a glance</h2></div>
-        <table class="mini-table fmt"><tr><th>Module</th><th>Parts</th><th>Items per part</th><th>Time</th></tr>
-          ${DL.examFormat(lvl).map(f => `<tr><td>${f.m.icon} ${f.m.de}</td><td>${f.parts}</td><td>${f.items}</td><td>${f.time} min</td></tr>`).join('')}</table>
-        <p class="muted small">Reading and listening are marked automatically with explanations and transcripts. Writing and speaking come with a model answer, an automatic checklist and a self-assessment with four criteria.</p>
-      </section>`;
+      </div>`;
   };
 
   DL.showExamLevel = lvl => {
@@ -136,10 +120,10 @@
         const mod = ex.modules[m.id];
         if (!mod) return '';
         const v = sc[m.id];
-        return `<a class="mod-card ${v != null && v >= (ex.pass || 60) ? 'passed' : ''}" href="#/exam/${lvl}/${m.id}">
+        return `<a class="mod-card" href="#/exam/${lvl}/${m.id}">
           <div class="mod-ico">${m.icon}</div><div><div class="tc-title">${m.de} <span class="muted">· ${m.en}</span></div>
           <div class="muted small">${mod.parts.length} part${mod.parts.length > 1 ? 's' : ''} · ${mod.time} min</div></div>
-          <div class="mod-score">${v == null ? '<span class="muted">–</span>' : `<b>${v}%</b><small>${v >= (ex.pass || 60) ? '✔ bestanden' : 'not yet'}</small>`}</div></a>`;
+          <div class="mod-score">${v == null ? '<span class="muted">–</span>' : `<b>${v}%</b><small>your score</small>`}</div></a>`;
       }).join('')}</section>
       ${ex.tips ? `<div class="card"><h3>💡 Tips for ${lvl}</h3><ul>${ex.tips.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}`;
   };
@@ -164,29 +148,45 @@
     main.innerHTML = DL.pageHead(M.icon, title, `${M.en} · ${pIdx == null ? parts.length + ' part(s) · ' : 'part training · '}${time} minutes`, '', crumbs) +
       `<div class="card exam-start">
         ${pIdx == null && mod.intro ? `<p>${mod.intro}</p>` : ''}
-        ${pIdx != null ? `<p><b>${esc(parts[0].title || '')}</b></p><p class="muted">Focused training of one part. Your result counts towards your skill readiness, but not as a full mock exam.</p>` : ''}
-        <label class="toggle"><input type="checkbox" id="cond"> ⏱️ Exam conditions (countdown timer${modId === 'hoeren' ? ', audio only as often as in the real exam' : ''})</label>
+        ${pIdx != null ? `<p><b>${esc(parts[0].title || '')}</b></p><p class="muted">Focused training of one part. Your result counts towards your skill score, but not as a full mock exam.</p>` : ''}
+        ${pIdx == null
+          ? `<p class="exam-timenote">⏱️ <b>Timer: ${time} minutes.</b> When the time is up, the module ends and you see your score. You can end earlier at any time.</p>
+             ${modId === 'hoeren' ? '<label class="toggle"><input type="checkbox" id="cond"> 🔁 Play each recording only as often as the part says</label>' : ''}`
+          : `<label class="toggle"><input type="checkbox" id="cond"> ⏱️ Timer (${time} minutes)${modId === 'hoeren' ? ' and play each recording only as often as the part says' : ''}</label>`}
         <div class="actions"><button class="btn primary big" id="go">▶ Start ${pIdx == null ? M.de : 'part'}</button></div>
         ${pIdx == null && mod.parts.length > 1 ? `<div class="part-pick"><span class="muted small">Or train only one part:</span> ${mod.parts.map((p, i) => `<a class="chip link" href="#/exam/${lvl}/${modId}/${i + 1}">Teil ${i + 1}</a>`).join('')}</div>` : ''}
       </div>`;
-    $('#go').onclick = () => run($('#cond').checked);
+    // full mock module: the timer always runs; part training: timer only if chosen
+    $('#go').onclick = () => {
+      const chosen = !!($('#cond') && $('#cond').checked);
+      run(pIdx == null || chosen, chosen);
+    };
 
-    function run(strict) {
+    // timed: countdown that ends the module · strict: audio play limits
+    function run(timed, strict) {
       const players = [];
-      main.innerHTML = DL.pageHead(M.icon, title, '', `<div class="exam-timer" id="etimer">${strict ? fmt(time * 60) : '∞'}</div><small>${strict ? 'time left' : 'practice mode'}</small>`,
-        crumbs) + '<div id="parts"></div><div class="actions exam-submit"></div><div id="eres"></div>';
+      main.innerHTML = DL.pageHead(M.icon, title, '', '', crumbs) +
+        `<div class="exam-bar" id="ebar">
+          <span class="exam-clock">${timed ? `⏱️ <b class="exam-timer" id="etimer">${fmt(time * 60)}</b> <small>left</small>` : '<small>Practice mode · no timer</small>'}</span>
+          <button class="btn" id="eend">⏹ End now and see my score</button>
+        </div>` +
+        '<div id="parts"></div><div class="actions exam-submit"></div><div id="eres"></div>';
+      $('#eend').onclick = () => {
+        if (confirm('End now and see your score? Questions you have not answered count as wrong.')) grade();
+      };
+      let timeUp = false;
       const wrap = $('#parts', main);
       parts.forEach((p, i) => wrap.appendChild(renderPart(p, realIdx(i), strict, players)));
       const sub = button('✔ Submit and check', 'primary big', () => grade());
       if (modId !== 'schreiben' && modId !== 'sprechen') $('.exam-submit', main).appendChild(sub);
       else $('.exam-submit', main).appendChild(button('✔ Finish and score myself', 'primary big', () => grade()));
-      if (strict) {
+      if (timed) {
         const end = Date.now() + time * 60 * 1000;
         DL.every(() => {
           const left = Math.max(0, Math.round((end - Date.now()) / 1000));
           const t = $('#etimer');
           if (t) { t.textContent = fmt(left); t.classList.toggle('low', left < 120); }
-          if (left <= 0) { DL.clearTimers(); alert('Time is up! Your answers will now be checked.'); grade(); }
+          if (left <= 0) { timeUp = true; grade(); }
         }, 1000);
       }
       DL.onLeave(() => players.forEach(p => p.stop && p.stop()));
@@ -196,6 +196,12 @@
         graded = true;
         DL.clearTimers();
         DL.stopSpeech();
+        players.forEach(p => p.stop && p.stop());
+        const bar = $('#ebar', main);
+        if (bar) {
+          bar.innerHTML = `<span class="exam-clock"><small>${timeUp ? '⏰ Time is up. This section has ended.' : 'Finished.'}</small></span>`;
+          bar.appendChild(button('See my score ↓', '', () => $('#eres', main).scrollIntoView({ behavior: 'smooth' })));
+        }
         const results = $$('.epart', wrap).map(el => el._grade());
         const selfRated = modId === 'schreiben' || modId === 'sprechen';
         $('.exam-submit', main).innerHTML = '';
@@ -225,9 +231,8 @@
             if (DL.onProgress) DL.onProgress();
           } else info = DL.recordBest('exams', lvl, modId, pct);
           if (!xpGiven) { xpGiven = true; DL.addXP(Math.round(pct / 4)); }
-          const pass = pct >= (ex.pass || 60);
-          res.innerHTML = `<div class="card"><h2>${pIdx != null ? (pass ? '✔ Above the pass line' : '✘ Below the pass line (60%)') : pass ? '✔ Bestanden – passed!' : '✘ Nicht bestanden – not passed yet'}</h2>
-            ${DL.resultHTML(pct, info, `${got} of ${max} points · pass mark ${ex.pass || 60}%`)}
+          res.innerHTML = `<div class="card">${timeUp ? '<p class="exam-timeup">⏰ Time is up. Your answers so far have been scored; unanswered questions count as wrong.</p>' : ''}<h2>${pIdx != null ? 'Your score for this part' : 'Your score for this module'}</h2>
+            ${DL.resultHTML(pct, info, `${got} of ${max} points`)}
             <table class="mini-table"><tr><th>Part</th><th>Points</th><th></th></tr>${rows.join('')}</table>
             <p class="muted">${selfRated ? 'Scroll up to compare with the model answers. Change your self-ratings there and this score updates.' :
               `Scroll up: correct answers are marked green, wrong ones red, with explanations${modId === 'hoeren' ? ' and transcripts' : ''}.`}</p></div>`;
@@ -236,14 +241,14 @@
           if (pIdx != null && mod.parts[pIdx + 1]) a.appendChild(linkBtn('Next part ›', `#/exam/${lvl}/${modId}/${pIdx + 2}`, ''));
           a.appendChild(linkBtn(pIdx == null ? 'Back to ' + label : 'Back to Exam Center', pIdx == null ? '#/exam/' + lvl : '#/prep/' + lv, 'primary'));
           $('.card', res).appendChild(a);
-          return { pct, pass };
+          return { pct };
         };
         DL.onRubricChange = summarize;
         DL.onLeave(() => { DL.onRubricChange = null; });
         const first = summarize();
-        if (!selfRated) res.scrollIntoView({ behavior: 'smooth' });
+        if (!selfRated || timeUp) res.scrollIntoView({ behavior: 'smooth' });
         else $('.epart', wrap).scrollIntoView({ behavior: 'smooth' });
-        if (first.pass && first.pct >= 90 && !selfRated) DL.confetti();
+        if (first.pct >= 90 && !selfRated) DL.confetti();
       }
     }
   };
@@ -388,10 +393,12 @@
         recRow.appendChild(rb);
       }
       const st = $('.stimer', tools);
+      // its own interval only, so the module countdown keeps running
+      let sid = null;
       const countdown = mins => {
-        DL.clearTimers();
+        if (sid) clearInterval(sid);
         const end = Date.now() + mins * 60000;
-        DL.every(() => { const l = Math.max(0, Math.round((end - Date.now()) / 1000)); st.textContent = fmt(l); if (!l) { DL.clearTimers(); st.textContent = '⏰ Zeit!'; } }, 250);
+        sid = DL.every(() => { const l = Math.max(0, Math.round((end - Date.now()) / 1000)); st.textContent = fmt(l); if (!l) { clearInterval(sid); sid = null; st.textContent = '⏰ Zeit!'; } }, 250);
       };
       $('.prep', tools).onclick = () => countdown(p.prep || 1);
       $('.talk', tools).onclick = () => countdown(p.talk || 1);
