@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Unlocked – exercise engines
+   Schnell Deutsch – exercise engines
    runSession: one question at a time, mixed item kinds
    games: sort, match, builder, speed, memory
    ========================================================= */

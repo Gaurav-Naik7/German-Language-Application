@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Unlocked – exam preparation (A1–B2 mock exams)
+   Schnell Deutsch – exam preparation (A1–B2 mock exams)
    Data: window.EXAMS[key] = { level, set, title, pass, intro, tips, modules: { lesen, hoeren, schreiben, sprechen } }
      key is the level for the first mock exam ('A1') and level-number for further ones ('A1-2'),
      so old routes (#/exam/A1/lesen) and saved scores keep working.

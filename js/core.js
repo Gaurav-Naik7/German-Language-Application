@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Unlocked – core: state, helpers, speech, grading, XP
+   Schnell Deutsch – core: state, helpers, speech, grading, XP
    Plain JavaScript, no build step. Everything is shared
    through the global object window.DL.
    ========================================================= */

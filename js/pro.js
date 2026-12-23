@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Unlocked – Pro: account sign-up / sign-in (Firebase)
+   Schnell Deutsch – Pro: account sign-up / sign-in (Firebase)
    Pro sections: everything for B1 and B2 (grammar, vocabulary, stories,
    listening, speaking, plan, Exam Center, mock exams) and the A2 mock exams.
    Everything else stays open without an account.
@@ -199,7 +199,7 @@
         field('pEmail', 'Email', 'email', 'email', 'required') +
         field('pPhone', 'Contact number', 'tel', 'tel', 'maxlength="30" placeholder="+49 151 23456789" required') +
         field('pPass', 'Password <small class="muted">(at least 6 characters)</small>', 'password', 'new-password', 'minlength="6" required') +
-        `<label class="pro-consent"><input id="pConsent" type="checkbox" required> <span>I agree that Deutsch Unlocked stores my name, email and contact number for my account.</span></label>`
+        `<label class="pro-consent"><input id="pConsent" type="checkbox" required> <span>I agree that Schnell Deutsch stores my name, email and contact number for my account.</span></label>`
       : field('pEmail', 'Email', 'email', 'email', 'required') +
         field('pPass', 'Password', 'password', 'current-password', 'required') +
         `<button type="button" class="pro-link" id="pForgot">Forgot password?</button>`) +

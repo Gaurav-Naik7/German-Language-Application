@@ -1,4 +1,4 @@
-/* ============ Deutsch Unlocked – styles ============ */
+/* ============ Schnell Deutsch – styles ============ */
 :root {
   --bg: #f4f5f9;
   --card: #ffffff;
@@ -362,11 +362,6 @@ input.blank.bad { border-bottom-color: var(--bad); background: var(--bad-bg); co
 @keyframes pop { 50% { transform: scale(1.15); } }
 
 /* ---------- sidebar groups ---------- */
-.nav-group summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
-.nav-group summary::-webkit-details-marker { display: none; }
-.nav-group summary::before { content: "▸"; margin-right: 6px; transition: transform .15s; display: inline-block; }
-.nav-group[open] summary::before { transform: rotate(90deg); }
-.nav-group summary .muted { font-weight: 600; text-transform: none; }
 
 /* ---------- dashboard ---------- */
 .hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }

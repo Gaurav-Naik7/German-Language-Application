@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Unlocked – app shell: navigation, router, dashboard,
+   Schnell Deutsch – app shell: navigation, router, dashboard,
    grammar topics, study guide, settings
    ========================================================= */
 (function () {
@@ -26,10 +26,9 @@
   function renderSidebar() {
     const due = DL.dueWords().length;
     const mist = DL.state.mistakes.length;
-    const open = DL.state.navOpen || {};
     const pl = DL.planLevel();
     const link = (href, r, ico, title, extra) => `<a href="${href}" class="nav-link" data-r="${r}"><span class="nav-ico">${ico}</span><span class="nav-title">${title}</span>${extra || ''}</a>`;
-    let html = `
+    const html = `
       ${link('#/', 'start', '🧭', 'Overview')}
       ${link('#/today', 'today', '🗓️', 'Today')}
       <div class="nav-level">Exam ${pl}</div>
@@ -47,32 +46,14 @@
       <div class="nav-level">More</div>
       ${link('#/progress', 'progress', '📈', 'Progress')}
       ${link('#/guide', 'guide', '🗺️', 'Study guide')}
-      ${link('#/settings', 'settings', '⚙️', 'Settings')}
-      <div class="nav-level">Grammar topics</div>`;
-    DL.LEVELS.forEach(L => {
-      const ts = DL.TOPICS.filter(t => t.level === L.id);
-      if (!ts.length) return;
-      const isOpen = currentTopic ? currentTopic.level === L.id : !!open[L.id];
-      html += `<details class="nav-group" data-l="${L.id}" ${isOpen ? 'open' : ''}><summary class="nav-level">${L.name} <span class="muted">${DL.levelScore(L.id)}%</span></summary>`;
-      ts.forEach(t => {
-        html += `<a href="#/topic/${t.id}" class="nav-link nav-topic" data-r="${t.id}">
-          <span class="nav-ico">${t.icon}</span><span class="nav-title">${esc(t.title)}</span>${DL.proPill(DL.isProTopic(t))}
-          ${DL.isMastered(t.id) ? '<span class="star" title="Mastered">★</span>' : ''}${DL.gradeBadge(DL.topicScore(t.id), 'sm')}</a>`;
-      });
-      html += '</details>';
-    });
+      ${link('#/settings', 'settings', '⚙️', 'Settings')}`;
     $('#nav').innerHTML = html;
-    $$('#nav details.nav-group').forEach(d => d.addEventListener('toggle', () => {
-      DL.state.navOpen = DL.state.navOpen || {};
-      DL.state.navOpen[d.dataset.l] = d.open;
-      DL.save();
-    }));
     setActiveNav();
     renderHeader();
   }
   function setActiveNav() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
-    const map = { topic: parts[1], story: 'stories', '': 'start', exam: 'prep' };
+    const map = { topic: 'grammar', story: 'stories', '': 'start', exam: 'prep' };
     const key = map[parts[0]] != null ? map[parts[0]] : parts[0];
     $$('#nav .nav-link').forEach(a => a.classList.toggle('active', a.dataset.r === key));
     const tab = { '': 'home', start: 'home', today: 'today', progress: 'today', prep: 'exam', exam: 'exam', mistakes: 'exam',
@@ -474,7 +455,7 @@
     $('#exp').onclick = () => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(DL.state, null, 1)], { type: 'application/json' }));
-      a.download = 'deutsch-unlocked-progress-' + DL.today() + '.json';
+      a.download = 'schnell-deutsch-progress-' + DL.today() + '.json';
       a.click();
     };
     $('#imp').onchange = e => {

@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Unlocked – learning features
+   Schnell Deutsch – learning features
    vocabulary (spaced repetition), stories, listening,
    speaking, daily mix, mistake notebook, boss challenges
    ========================================================= */

@@ -1,10 +1,10 @@
-# Deutsch Unlocked – Learn German A1–B2, with exam preparation
+# Schnell Deutsch: German Exam Prep A1–B2 | Free Mock Tests
 
 An offline app for people who **need** to pass a German exam. It prepares for the Goethe-Zertifikat A1, A2, B1 and B2. It combines the learning (grammar, vocabulary, stories, listening, speaking) with **exam preparation for your level**. It runs in any modern browser and needs no installation or server. Your progress is saved in the browser on this PC.
 
 ## Start it
 
-- Double-click **`Start Deutsch Unlocked.bat`**, or
+- Double-click **`Start Schnell Deutsch.bat`**, or
 - double-click **`index.html`** (opens in Edge, Chrome or Firefox).
 
 Edge or Chrome is recommended. They have the best German voices, and only they support speech recognition, which also needs an internet connection. Everything else works offline.

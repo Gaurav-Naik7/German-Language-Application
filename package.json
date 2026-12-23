@@ -1,7 +1,7 @@
 ﻿{
-  "name": "deutsch-unlocked",
+  "name": "schnell-deutsch",
   "private": true,
-  "description": "Deutsch Unlocked: plain HTML/JS app. package.json only exists for the test suite; the site has no build step.",
+  "description": "Schnell Deutsch: plain HTML/JS app. package.json only exists for the test suite; the site has no build step.",
   "scripts": {
     "test": "node --test --test-reporter=spec \"tests/*.test.js\""
   },

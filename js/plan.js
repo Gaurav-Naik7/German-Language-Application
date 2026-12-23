@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Unlocked – level plan: readiness per skill, today's plan,
+   Schnell Deutsch – level plan: readiness per skill, today's plan,
    overview and home page
    State: DL.state.plan = { level, since }
    ========================================================= */
@@ -112,9 +112,9 @@
     <section class="ov-hero">
       <div class="ov-text">
         ${DL.isPro() ? `<p class="ov-welcome">👋 Welcome, <b>${esc(DL.proName())}</b> <span class="ov-welcome-s">· Pro sections unlocked</span></p>` : ''}
-        <span class="ov-chip"><span class="flag"><i></i><i></i><i></i></span>German A1 – B2 · with exam preparation</span>
-        <h1>Learn German step by step, <span class="ov-hl">and feel ready for any exam.</span></h1>
-        <p class="ov-lead">Grammar that finally makes sense, words that stick, stories, listening and speaking. A little every day, in a clear plan. Each level has mock exams in the exam format, so you always know how ready you are.</p>
+        <span class="ov-chip"><span class="flag"><i></i><i></i><i></i></span>Schnell Deutsch · German A1 – B2</span>
+        <h1>Schnell Deutsch: German Exam Prep A1–B2<br><span class="ov-hl">Free Mock Tests</span></h1>
+        <p class="ov-lead"><b>Practise for exams with timed tests.</b> Plus grammar that finally makes sense, words that stick, stories, listening and speaking. A little every day, in a clear plan. Each level has mock exams in the exam format, so you always know how ready you are.</p>
         <div class="ov-cta">${P
           ? `<a class="btn primary big" href="#/today">▶ Continue my ${P.level} plan</a><a class="btn big ghost" href="#/" data-levels>Change level</a>`
           : `<a class="btn primary big" href="#/" data-levels>Start learning →</a><span class="ov-note">Pick your level and start right away</span>`}</div>
@@ -222,8 +222,8 @@
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             access_key: key,
-            subject: 'Deutsch Unlocked: new message',
-            from_name: 'Deutsch Unlocked contact form',
+            subject: 'Schnell Deutsch: new message',
+            from_name: 'Schnell Deutsch contact form',
             email, message,
             page: location.href,
             botcheck: $('#ocBot').checked
