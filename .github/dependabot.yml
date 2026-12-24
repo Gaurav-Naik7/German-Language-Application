@@ -1,0 +1,21 @@
+# Weekly pull requests that update the test tools (npm) and the GitHub Actions used by the
+# workflows. Each one runs the full checks before it can be merged. The app itself loads no
+# npm packages; Firebase is pinned in index.html with integrity hashes (update by hand).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      test-tools:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

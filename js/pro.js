@@ -44,6 +44,9 @@
   };
   /* small "PRO" pill for locked items, only while signed out */
   DL.proPill = locked => locked && !pro.user ? '<span class="pro-pill" title="Free account needed">PRO</span>' : '';
+  /* the signed-in user's Firebase ID token (Firebase renews it when needed), or null. It proves the
+     sign-in to our own servers, e.g. the Schreiben feedback (server/auth.js checks it). */
+  DL.authToken = () => pro.user && typeof pro.user.getIdToken === 'function' ? pro.user.getIdToken() : Promise.resolve(null);
 
   let auth = null, db = null;
   try {
@@ -142,29 +145,84 @@
   function showAccount() {
     const u = pro.user;
     const c = proCounts();
-    $('#main').innerHTML = DL.pageHead('⭐', 'Pro account', '', '', 'Pro account') + `
+    $('#main').innerHTML = DL.pageHead(DL.icon('star'), 'Pro account', '', '', 'Pro account') + `
       <div class="card pro-account">
         <p>Signed in as <b>${esc(u.displayName || u.email)}</b>${u.displayName ? ` <span class="muted">· ${esc(u.email)}</span>` : ''}</p>
         <p class="muted">Your account opens everything for B1 and B2 (${c.topics} grammar topics, ${c.words} words, ${c.stories} stories, listening, speaking and your study plan) and ${c.exams} mock exams for A2, B1 and B2.</p>
         <div class="actions">
-          <a class="btn primary" href="#/prep/B1">🎓 Exam Center</a>
-          <a class="btn" href="#/grammar/B1">📚 B1 grammar</a>
+          <a class="btn primary" href="#/prep/B1">${DL.icon('graduation-cap')} Exam Center</a>
+          <a class="btn" href="#/grammar/B1">${DL.icon('book-open-text')} B1 grammar</a>
           <button class="btn ghost" id="proOut">Sign out</button>
         </div>
+      </div>
+      <div class="card pro-delete" id="proDel">
+        <p class="muted">Your data and rights: <a href="privacy.html">Privacy Policy</a></p>
+        <button type="button" class="btn ghost danger" id="proDelOpen">Delete my account</button>
       </div>`;
     $('#proOut').onclick = () => auth.signOut();
+    $('#proDelOpen').onclick = showDelete;
+  }
+
+  /* delete account: removes the profile document (users/{uid}) and the sign-in.
+     Always asks for the password again: Firebase only deletes after a recent sign-in,
+     and it keeps someone else at an unattended computer from deleting the account. */
+  function showDelete() {
+    const box = $('#proDel');
+    box.innerHTML = `
+      <h3>Delete my account</h3>
+      <p>This deletes your name, email address, contact number and sign-in for good. You will lose access to the Pro sections. This cannot be undone.</p>
+      <p class="muted small">Your learning progress is stored in this browser, not in your account, so it stays here. You can remove it under Settings → Reset all progress.</p>
+      <form id="pDelForm" novalidate>
+        <label>Enter your password to confirm
+          <input id="pDelPass" type="password" autocomplete="current-password" required></label>
+        <p class="pro-msg" id="pMsg" role="alert"></p>
+        <div class="actions">
+          <button type="submit" class="btn danger-solid" id="pGo">Delete my account for good</button>
+          <button type="button" class="btn" id="pDelCancel">Cancel</button>
+        </div>
+      </form>`;
+    $('#pDelPass').focus();
+    $('#pDelCancel').onclick = showAccount;
+    $('#pDelForm').onsubmit = e => { e.preventDefault(); deleteAccount(); };
+  }
+
+  async function deleteAccount() {
+    const u = auth && auth.currentUser;
+    const pass = $('#pDelPass').value;
+    if (!u) return msg('You are not signed in any more. Please reload the page.');
+    if (!pass) return msg('Please enter your password.');
+    busy(true); msg('');
+    pro.busy = true; // the sign-out that follows routes from here
+    try {
+      await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pass));
+      await db.collection('users').doc(u.uid).delete();
+      await u.delete();
+    } catch (e) {
+      console.error(e);
+      pro.busy = false;
+      busy(false);
+      return msg(e && e.code && e.code.startsWith('auth/') ? errText(e)
+        : 'Your account could not be deleted. Please try again, or write to us and we will delete it for you.');
+    }
+    pro.busy = false;
+    setUser(null); // the auth listener then sees no change and does not re-render
+    $('#main').innerHTML = DL.pageHead(DL.icon('star'), 'Account deleted', '', '', 'Pro account') + `
+      <div class="card">
+        <p>Your account and the details stored with it have been deleted.</p>
+        <div class="actions"><a class="btn primary" href="#/">Go to the overview</a></div>
+      </div>`;
   }
 
   function showAuth(gated) {
     const c = proCounts();
-    $('#main').innerHTML = DL.pageHead('⭐', gated ? 'This is a Pro section' : 'Pro account',
+    $('#main').innerHTML = DL.pageHead(DL.icon('star'), gated ? 'This is a Pro section' : 'Pro account',
       'Create a free account to open the Pro sections. If you already have one, sign in.', '', 'Pro') + `
       <div class="pro-wrap">
         <div class="card pro-what">
           <h3>Pro sections</h3>
           <ul>
-            <li>🎓 <b>${c.exams} mock exams</b> for A2, B1 and B2, including single-part training</li>
-            <li>📚 <b>Everything for B1 and B2</b>: ${c.topics} grammar topics, ${c.words} words, ${c.stories} stories, listening, speaking, and your study plan</li>
+            <li>${DL.icon('graduation-cap')} <b>${c.exams} mock exams</b> for A2, B1 and B2, including single-part training</li>
+            <li>${DL.icon('book-open-text')} <b>Everything for B1 and B2</b>: ${c.topics} grammar topics, ${c.words} words, ${c.stories} stories, listening, speaking, and your study plan</li>
           </ul>
           <p class="muted small">Everything for A1, and everything for A2 except its mock exams, stays open without an account.</p>
         </div>
@@ -197,9 +255,9 @@
     f.innerHTML = (mode === 'up'
       ? field('pName', 'Name', 'text', 'name', 'maxlength="100" required') +
         field('pEmail', 'Email', 'email', 'email', 'required') +
-        field('pPhone', 'Contact number', 'tel', 'tel', 'maxlength="30" placeholder="+49 151 23456789" required') +
+        field('pPhone', 'Contact number', 'tel', 'tel', 'maxlength="30" placeholder="+91 98765 43210" required') +
         field('pPass', 'Password <small class="muted">(at least 6 characters)</small>', 'password', 'new-password', 'minlength="6" required') +
-        `<label class="pro-consent"><input id="pConsent" type="checkbox" required> <span>I agree that Schnell Deutsch stores my name, email and contact number for my account.</span></label>`
+        `<label class="pro-consent"><input id="pConsent" type="checkbox" required> <span>I am 18 or older and agree that Schnell Deutsch stores my name, email and contact number for my account, as described in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>`
       : field('pEmail', 'Email', 'email', 'email', 'required') +
         field('pPass', 'Password', 'password', 'current-password', 'required') +
         `<button type="button" class="pro-link" id="pForgot">Forgot password?</button>`) +
@@ -247,7 +305,7 @@
     if (!/^\S+@\S+\.\S+$/.test(email)) return msg('Please enter a valid email address.');
     if (!/^\+?[0-9 ()\-]{6,30}$/.test(phone) || phone.replace(/\D/g, '').length < 6) return msg('Please enter a valid contact number (digits, spaces and + only).');
     if (pass.length < 6) return msg('The password needs at least 6 characters.');
-    if (!$('#pConsent').checked) return msg('Please tick the box to agree that your details are stored.');
+    if (!$('#pConsent').checked) return msg('Please tick the box to confirm you are 18 or older and agree that your details are stored.');
     busy(true); msg('');
     pro.busy = true;
     let cred = null;

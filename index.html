@@ -18,7 +18,7 @@
 </head>
 <body>
   <header class="topbar">
-    <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+    <button id="menuBtn" class="menu-btn" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
     <a href="#/" class="logo"><span class="flag"><i></i><i></i><i></i></span><span class="logo-t">Schnell&nbsp;Deutsch<small>A1–B2 · with exam prep</small></span></a>
     <div class="overall" id="overall"></div>
   </header>
@@ -28,11 +28,11 @@
     <main id="main" class="main"></main>
   </div>
   <nav class="tabbar" id="tabbar" aria-label="Main sections">
-    <a href="#/" data-t="home"><span>🧭</span>Home</a>
-    <a href="#/today" data-t="today"><span>🗓️</span>Today</a>
-    <a href="#/grammar" data-t="learn"><span>📚</span>Learn</a>
-    <a href="#/prep" data-t="exam"><span>🎓</span>Exam</a>
-    <button type="button" id="tabMenu"><span>☰</span>More</button>
+    <a href="#/" data-t="home"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>Home</a>
+    <a href="#/today" data-t="today"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg></span>Today</a>
+    <a href="#/grammar" data-t="learn"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M16 13h2"/><path d="M16 9h2"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/><path d="M6 13h2"/><path d="M6 9h2"/></svg></span>Learn</a>
+    <a href="#/prep" data-t="exam"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>Exam</a>
+    <button type="button" id="tabMenu"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span>More</button>
   </nav>
 
   <!-- content -->
@@ -41,14 +41,18 @@
   <script src="js/data/explain_a1.js"></script>
   <script src="js/data/explain_a2.js"></script>
   <script src="js/data/vocab.js"></script>
+  <script src="js/data/vocab_2.js"></script>
   <script src="js/data/stories.js"></script>
+  <script src="js/data/stories_2.js"></script>
   <script src="js/data/exam_a1.js"></script>
   <script src="js/data/exam_a1_2.js"></script>
+  <script src="js/data/exam_a1_3.js"></script>
   <!-- Pro topics and exams: catalog only (titles, structure). The content is loaded from
        Firestore after sign-in (js/pro.js); its source is pro-content/, which is not deployed. -->
   <script src="js/data/pro_catalog.js"></script>
   <!-- app -->
   <script src="js/core.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/engines.js"></script>
   <script src="js/features.js"></script>
   <script src="js/exam.js"></script>

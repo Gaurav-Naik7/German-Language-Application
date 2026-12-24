@@ -1,0 +1,71 @@
+/* =========================================================
+   Illustrated stories B2, part 2 – Pro content (format: see js/data/stories.js).
+   Passive, reported speech (Konjunktiv I), nominal style, argumentation.
+   Not deployed: uploaded to Firestore and loaded after sign-in.
+   After editing run: node scripts/build-pro-catalog.js
+   ========================================================= */
+window.STORIES = window.STORIES || [];
+window.STORIES.push(
+{
+  id: "falschmeldung", level: "B2", icon: "📰", title: "Die Falschmeldung",
+  summary: "Eine Lokalredaktion übernimmt eine Meldung aus den sozialen Medien, ohne sie zu prüfen. Am nächsten Morgen steht die ganze Stadt Kopf.",
+  pages: [
+    { scene: { bg: "office", caption: "Kurz vor Redaktionsschluss", items: [["💻", 44, 58, 2.8], ["👩🏻", 30, 50, 3.2], ["📱", 60, 40, 2.2, "sway"], ["⏰", 76, 24, 2, "bob"]] },
+      text: "Es war kurz vor Redaktionsschluss, als Mia Kowalski, Volontärin bei einer kleinen Lokalzeitung, auf einen Beitrag in einem sozialen Netzwerk stieß. Darin hieß es, das städtische Hallenbad werde wegen gravierender Mängel noch in diesem Monat endgültig geschlossen. Der Beitrag war bereits tausendfach geteilt worden, und die Kommentare überschlugen sich vor Empörung.",
+      en: "It was shortly before the editorial deadline when Mia Kowalski, a trainee at a small local newspaper, came across a post on a social network. It said that the municipal indoor swimming pool would be closed for good this month because of serious defects. The post had already been shared thousands of times, and the comments were overflowing with outrage." },
+    { scene: { bg: "office", caption: "Keine Zeit zum Prüfen", items: [["👩🏻", 30, 50, 3.2], ["👨‍💼", 62, 48, 3.4], ["📞", 46, 34, 2, "fade"], ["🗞️", 76, 62, 2.4]] },
+      text: "Mia versuchte, bei der Stadtverwaltung eine Bestätigung einzuholen, erreichte aber niemanden, da es bereits nach 18 Uhr war. Ihr Ressortleiter drängte: „Wenn wir das nicht bringen, bringt es morgen die Konkurrenz.“ Gegen ihr Bauchgefühl schrieb Mia eine kurze Meldung, die noch am selben Abend online gestellt wurde.",
+      en: "Mia tried to get confirmation from the city administration, but couldn't reach anyone because it was already after 6 pm. Her section editor pressed her: \"If we don't run it, the competition will run it tomorrow.\" Against her gut feeling, Mia wrote a short news item, which was put online that same evening.", voice: "M" },
+    { scene: { bg: "city", caption: "Aufregung in der Stadt", items: [["🏊", 50, 32, 4.4], ["👥", 30, 60, 3.4, "bob"], ["👥", 70, 60, 3.4, "bob"], ["📢", 50, 58, 2.4, "sway"]] },
+      text: "Am nächsten Morgen standen Dutzende Eltern vor dem Hallenbad, weil ihre Kinder dort Schwimmunterricht hatten. Ein Schwimmverein kündigte eine Demonstration an. Gegen Mittag meldete sich der Pressesprecher der Stadt: Das Bad werde keineswegs geschlossen, sondern lediglich im Sommer für sechs Wochen renoviert. Die ursprüngliche Meldung sei offenbar aus einem missverstandenen Sitzungsprotokoll entstanden.",
+      en: "The next morning dozens of parents stood in front of the indoor pool because their children had swimming lessons there. A swimming club announced a demonstration. Around midday the city's press officer got in touch: the pool would by no means be closed, but merely renovated for six weeks in the summer. The original report had apparently arisen from misunderstood minutes of a meeting." },
+    { scene: { bg: "office", caption: "Die Korrektur", items: [["👩🏻", 34, 50, 3.2, "sway"], ["👨‍💼", 64, 48, 3.4], ["📝", 50, 62, 2.2], ["😔", 36, 24, 1.8, "fade"]] },
+      text: "In der Redaktion herrschte betretenes Schweigen. Die Chefredakteurin entschied, nicht nur eine Korrektur zu veröffentlichen, sondern offen zu erklären, wie der Fehler zustande gekommen war. Mia befürchtete, sie werde nun die Verantwortung allein tragen müssen. Doch die Chefredakteurin betonte, der Fehler liege nicht bei einer einzelnen Person, sondern im Ablauf: Zeitdruck dürfe nie wichtiger sein als die Prüfung der Quellen.",
+      en: "An embarrassed silence filled the newsroom. The editor-in-chief decided not only to publish a correction, but to explain openly how the mistake had come about. Mia feared that she would now have to bear the responsibility alone. But the editor-in-chief stressed that the mistake did not lie with a single person but in the process: time pressure must never be more important than checking sources." },
+    { scene: { bg: "day", caption: "Was bleibt", items: [["🗞️", 44, 56, 3], ["✅", 60, 34, 2.4, "bob"], ["👩🏻", 26, 50, 3.2], ["📚", 74, 60, 2.4]] },
+      text: "Der Artikel über den eigenen Fehler wurde überraschend positiv aufgenommen; viele Leserinnen und Leser lobten die Ehrlichkeit der Zeitung. Seitdem gilt in der Redaktion eine einfache Regel: Keine Meldung ohne zweite, unabhängige Quelle. Mia hat die Erfahrung inzwischen in einem Workshop für Schülerinnen und Schüler verarbeitet. Ihr wichtigster Satz dort lautet: „Schnell ist gut, richtig ist besser.“",
+      en: "The article about the paper's own mistake was received surprisingly positively; many readers praised the newspaper's honesty. Since then the newsroom has followed a simple rule: no report without a second, independent source. Mia has since turned the experience into a workshop for school students. Her most important sentence there is: \"Fast is good, right is better.\"" }
+  ],
+  glossary: { "Redaktionsschluss": "editorial deadline", "Volontärin": "(newspaper) trainee", "stieß auf": "came across (stoßen auf)", "gravierende Mängel": "serious defects", "Empörung": "outrage", "Bestätigung einholen": "to obtain confirmation", "Ressortleiter": "section editor", "Bauchgefühl": "gut feeling", "keineswegs": "by no means", "lediglich": "merely", "betretenes Schweigen": "embarrassed silence", "zustande kommen": "to come about", "Ablauf": "process, procedure", "verarbeitet": "processed, turned into (verarbeiten)" },
+  quiz: [
+    { q: "Was stand in dem Beitrag im sozialen Netzwerk?", o: ["Das Hallenbad werde endgültig geschlossen.", "Das Hallenbad werde im Sommer renoviert.", "Die Zeitung werde eingestellt.", "Ein Schwimmverein plane eine Demonstration."] },
+    { q: "Warum konnte Mia die Information nicht prüfen?", o: ["Bei der Stadtverwaltung war nach 18 Uhr niemand mehr erreichbar.", "Ihr Telefon war kaputt.", "Sie hatte keine Lust.", "Der Beitrag war schon gelöscht."] },
+    { q: "Mia war von Anfang an überzeugt, dass die Meldung stimmt.", o: ["Richtig", "Falsch"], a: 1, keep: true },
+    { q: "Was ist mit dem Hallenbad tatsächlich geplant?", o: ["eine Renovierung von sechs Wochen im Sommer", "die Schließung in diesem Monat", "ein Neubau an anderer Stelle", "nichts, alles bleibt gleich"] },
+    { q: "Wie reagierte die Chefredakteurin?", o: ["Sie ließ offen erklären, wie der Fehler entstanden war.", "Sie entließ Mia.", "Sie löschte die Meldung ohne Kommentar.", "Sie machte die Stadt verantwortlich."] },
+    { q: "Nach Meinung der Chefredakteurin lag der Fehler vor allem im Ablauf.", o: ["Richtig", "Falsch"], a: 0, keep: true },
+    { q: "Welche Regel gilt jetzt in der Redaktion?", o: ["Keine Meldung ohne zweite, unabhängige Quelle.", "Keine Meldungen mehr nach 18 Uhr.", "Keine Beiträge aus sozialen Medien.", "Jede Meldung muss die Chefredakteurin schreiben."] }
+  ]
+},
+{
+  id: "windpark", level: "B2", icon: "🌬️", title: "Streit um den Windpark",
+  summary: "Auf einem Hügel neben dem Dorf Altenbrück sollen fünf Windräder gebaut werden. Bei der Bürgerversammlung prallen die Meinungen aufeinander.",
+  pages: [
+    { scene: { bg: "nature", caption: "Der Hügel über dem Dorf", items: [["⛰️", 50, 30, 6], ["🏘️", 26, 58, 4], ["🌬️", 70, 22, 2.4, "sway"], ["📋", 76, 60, 2.2]] },
+      text: "Seit Wochen gibt es in Altenbrück nur ein Thema: Ein Energieunternehmen plant, auf dem Lindenberg fünf Windräder zu errichten. Die Gemeinde würde durch die Pacht jährlich mehrere zehntausend Euro einnehmen, und die Anlagen könnten rechnerisch deutlich mehr Strom erzeugen, als das Dorf verbraucht. Um die Bevölkerung einzubeziehen, lud der Bürgermeister zu einer Versammlung in die Turnhalle ein.",
+      en: "For weeks there has been only one topic in Altenbrück: an energy company plans to build five wind turbines on the Lindenberg. The municipality would receive several tens of thousands of euros a year from the lease, and on paper the turbines could generate considerably more electricity than the village consumes. To involve the population, the mayor invited people to a meeting in the gym." },
+    { scene: { bg: "indoor", caption: "Die Bürgerversammlung", items: [["👨‍💼", 50, 40, 3.4], ["🎤", 58, 52, 1.8], ["👥", 24, 64, 3.6], ["👥", 50, 66, 3.6], ["👥", 76, 64, 3.6]] },
+      text: "Die Halle war bis auf den letzten Platz besetzt. Zunächst stellte ein Vertreter des Unternehmens das Projekt vor. Er betonte, man habe den Standort sorgfältig ausgewählt: Der Abstand zu den nächsten Wohnhäusern betrage mehr als einen Kilometer, und ein Gutachten habe ergeben, dass die gesetzlichen Grenzwerte für Lärm eingehalten würden.",
+      en: "The hall was packed to the last seat. First a representative of the company presented the project. He stressed that the site had been chosen carefully: the distance to the nearest houses was more than one kilometre, and an expert report had found that the legal noise limits would be complied with.", voice: "M" },
+    { scene: { bg: "indoor", caption: "Kritische Stimmen", items: [["👩‍🦳", 36, 50, 3.2, "sway"], ["🦅", 64, 30, 2.4, "bob"], ["🌲", 74, 56, 3.4], ["❗", 38, 24, 2, "fade"]] },
+      text: "Dann meldete sich Gertrud Brandl zu Wort, die seit fünfzig Jahren im Dorf lebt. Sie fürchte, dass die Landschaft, die Wanderer aus der ganzen Region anziehe, dauerhaft verschandelt werde. Ein Mitglied des Naturschutzvereins ergänzte, auf dem Lindenberg brüteten seltene Greifvögel; bevor gebaut werde, müsse ein unabhängiges Gutachten klären, ob die Tiere gefährdet seien.",
+      en: "Then Gertrud Brandl, who has lived in the village for fifty years, spoke up. She feared that the landscape, which attracted hikers from the whole region, would be permanently spoiled. A member of the nature conservation society added that rare birds of prey nested on the Lindenberg; before anything was built, an independent report had to clarify whether the animals were endangered." },
+    { scene: { bg: "indoor", caption: "Die junge Generation", items: [["👩🏾", 40, 50, 3.2, "bob"], ["🌍", 60, 30, 2.4, "sway"], ["👏", 70, 60, 2.2, "fade"], ["👥", 24, 64, 3.4]] },
+      text: "Unter Applaus ergriff schließlich die 19-jährige Amara Diallo das Wort. Ihre Generation werde die Folgen des Klimawandels am stärksten zu spüren bekommen, sagte sie. Es sei zwar verständlich, dass niemand Windräder vor der eigenen Haustür wolle, doch irgendwo müsse der Strom ja herkommen. Sie schlug vor, die Einnahmen in eine neue Kita und den Busverkehr zu investieren, damit das ganze Dorf profitiere.",
+      en: "Finally, to applause, 19-year-old Amara Diallo took the floor. Her generation would feel the consequences of climate change most strongly, she said. It was understandable that nobody wanted wind turbines on their own doorstep, but the electricity had to come from somewhere. She suggested investing the income in a new nursery and bus services so that the whole village would benefit." },
+    { scene: { bg: "evening", caption: "Ein Kompromiss?", items: [["⛰️", 50, 32, 5.4], ["🌬️", 40, 20, 2, "sway"], ["🌬️", 58, 18, 2, "sway"], ["🗳️", 30, 60, 2.6], ["🦅", 74, 26, 2, "bob"]] },
+      text: "Nach drei Stunden hitziger Diskussion zeichnete sich ein Kompromiss ab: Statt fünf sollen nur drei Windräder gebaut werden, und zwar erst, nachdem ein unabhängiges Gutachten zum Vogelschutz vorliegt. Ein Teil der Einnahmen soll in einen Fonds für Gemeindeprojekte fließen. Endgültig entscheiden sollen die Bürgerinnen und Bürger im Herbst bei einem Bürgerentscheid. Ob alle mit dem Ergebnis leben können, bleibt abzuwarten.",
+      en: "After three hours of heated discussion, a compromise began to emerge: instead of five, only three wind turbines are to be built, and only after an independent report on bird protection is available. Part of the income is to go into a fund for community projects. The citizens are to make the final decision in a local referendum in the autumn. Whether everyone can live with the result remains to be seen." }
+  ],
+  glossary: { "errichten": "to erect, to build", "Pacht": "lease (payment)", "rechnerisch": "on paper, mathematically", "einbeziehen": "to involve", "Gutachten": "expert report", "Grenzwerte": "limit values", "eingehalten": "complied with (einhalten)", "verschandelt": "spoiled, disfigured", "brüteten": "were nesting (brüten)", "Greifvögel": "birds of prey", "ergriff das Wort": "took the floor", "zeichnete sich ab": "began to emerge (sich abzeichnen)", "Bürgerentscheid": "local referendum", "bleibt abzuwarten": "remains to be seen" },
+  quiz: [
+    { q: "Was plant das Energieunternehmen?", o: ["fünf Windräder auf dem Lindenberg", "drei Windräder im Dorf", "ein Solarfeld neben der Turnhalle", "eine neue Kita"] },
+    { q: "Welches Argument nannte der Vertreter des Unternehmens?", o: ["Die Lärmgrenzwerte würden eingehalten.", "Die Windräder seien leise wie ein Kühlschrank.", "Das Dorf bekomme kostenlosen Strom.", "Die Greifvögel würden nicht gestört."] },
+    { q: "Gertrud Brandl fürchtet vor allem um die Landschaft.", o: ["Richtig", "Falsch"], a: 0, keep: true },
+    { q: "Was fordert der Naturschutzverein?", o: ["ein unabhängiges Gutachten zum Schutz der Vögel", "den sofortigen Baubeginn", "mehr Windräder", "einen neuen Bürgermeister"] },
+    { q: "Wofür sollten die Einnahmen nach Amaras Vorschlag verwendet werden?", o: ["für eine Kita und den Busverkehr", "für das Energieunternehmen", "für neue Wanderwege", "für die Turnhalle"] },
+    { q: "Am Ende der Versammlung wurde endgültig entschieden.", o: ["Richtig", "Falsch"], a: 1, keep: true },
+    { q: "Wie sieht der Kompromiss aus?", o: ["drei Windräder, erst nach einem Vogelschutz-Gutachten", "fünf Windräder sofort", "kein Windrad", "drei Windräder sofort, zwei später"] }
+  ]
+}
+);

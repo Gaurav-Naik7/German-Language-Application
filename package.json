@@ -1,9 +1,12 @@
-﻿{
+{
   "name": "schnell-deutsch",
   "private": true,
-  "description": "Schnell Deutsch: plain HTML/JS app. package.json only exists for the test suite; the site has no build step.",
+  "description": "Schnell Deutsch: plain HTML/JS app. package.json only exists for the checks and tests (npm run check); the site has no build step.",
   "scripts": {
-    "test": "node --test --test-reporter=spec \"tests/*.test.js\""
+    "test": "node --test --test-reporter=spec \"tests/*.test.js\"",
+    "check": "node scripts/check.js",
+    "verify-site": "node scripts/verify-site.js _site",
+    "prepare": "node scripts/setup-hooks.js"
   },
   "engines": {
     "node": ">=20"

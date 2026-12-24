@@ -20,10 +20,10 @@
   const DL = window.DL;
   const { $, $$, esc, h, button, linkBtn } = DL;
   const MODS = [
-    { id: 'lesen', de: 'Lesen', en: 'Reading', icon: '📰' },
-    { id: 'hoeren', de: 'Hören', en: 'Listening', icon: '🎧' },
-    { id: 'schreiben', de: 'Schreiben', en: 'Writing', icon: '✍️' },
-    { id: 'sprechen', de: 'Sprechen', en: 'Speaking', icon: '🗣️' }
+    { id: 'lesen', de: 'Lesen', en: 'Reading', icon: 'newspaper' },
+    { id: 'hoeren', de: 'Hören', en: 'Listening', icon: 'headphones' },
+    { id: 'schreiben', de: 'Schreiben', en: 'Writing', icon: 'pen-line' },
+    { id: 'sprechen', de: 'Sprechen', en: 'Speaking', icon: 'messages-square' }
   ];
   DL.EXAM_MODS = MODS;
   const L = 'abcdefghij';
@@ -74,10 +74,10 @@
     const keys = DL.examSets(lvl);
     const main = $('#main');
     const scoreChip = v => v == null ? '<span class="chip">–</span>' : `<span class="chip">${v}%</span>`;
-    main.innerHTML = DL.pageHead('🎓', 'Exam Center',
+    main.innerHTML = DL.pageHead(DL.icon('graduation-cap'), 'Exam Center',
       `Original practice tests for ${lvl}: four modules, an optional timer and a score for every module.`, '', 'Exam Center') +
       DL.levelTabs(lvl, '#/prep') +
-      (DL.isProExamLevel(lvl) && !DL.isPro() ? `<div class="pro-banner"><span><b>⭐ Pro:</b> the ${lvl} mock exams open with a free account.</span><a class="btn primary" href="#/pro">Create account or sign in</a></div>` : '') +
+      (DL.isProExamLevel(lvl) && !DL.isPro() ? `<div class="pro-banner"><span><b>${DL.icon('star')} Pro:</b> the ${lvl} mock exams open with a free account.</span><a class="btn primary" href="#/pro">Create account or sign in</a></div>` : '') +
       `<div class="ec-layout">
         <section class="panel">
           <div class="panel-h"><h2>Full mock exams</h2><span class="muted small">score per module</span></div>
@@ -85,7 +85,7 @@
             const sc = DL.state.exams[k] || {}, tot = DL.examScore(k);
             return `<a class="mock-row" href="#/exam/${k}" style="--lc:${Lv.color}">
               <span class="mock-n">${DL.examSetNo(k)}</span>
-              <span class="mock-t"><b>${esc(DL.examLabel(k))} ${DL.proPill(DL.isProExam(k))}</b><span class="mock-mods">${MODS.map(m => `<span title="${m.en}">${m.icon} ${sc[m.id] == null ? '–' : sc[m.id] + '%'}</span>`).join('')}</span></span>
+              <span class="mock-t"><b>${esc(DL.examLabel(k))} ${DL.proPill(DL.isProExam(k))}</b><span class="mock-mods">${MODS.map(m => `<span title="${m.en}">${DL.ico(m.icon)} ${sc[m.id] == null ? '–' : sc[m.id] + '%'}</span>`).join('')}</span></span>
               ${scoreChip(tot)}<span class="go">›</span></a>`;
           }).join('')}
           <p class="muted small">Reading and listening are marked automatically, with explanations and transcripts. Writing and speaking come with a model answer, an automatic checklist and a self-assessment.</p>
@@ -94,7 +94,7 @@
           <div class="panel-h"><h2>Train one part</h2><span class="muted small">10–20 minute focused sessions</span></div>
           ${MODS.map(m => {
             const best = DL.examModBest(lvl, m.id);
-            return `<details class="part-acc"><summary><span>${m.icon} <b>${m.de}</b> <span class="muted">· ${m.en}</span></span>${scoreChip(best)}</summary>
+            return `<details class="part-acc"><summary><span>${DL.ico(m.icon)} <b>${m.de}</b> <span class="muted">· ${m.en}</span></span>${scoreChip(best)}</summary>
               ${keys.map(k => {
                 const mod = DL.EXAMS[k].modules[m.id];
                 if (!mod) return '';
@@ -114,18 +114,18 @@
     const total = DL.examScore(lvl);
     const others = DL.examSets(DL.examLevel(lvl)).filter(k => k !== lvl);
     const lv = DL.examLevel(lvl);
-    $('#main').innerHTML = DL.pageHead('🎓', esc(DL.examLabel(lvl)), ex.intro || '', `${DL.gradeBadge(total, 'big')}<small>${total == null ? 'not started' : 'average ' + total + '%'}</small>`, `<a href="#/prep/${lv}">Exam Center ${lv}</a>`) +
+    $('#main').innerHTML = DL.pageHead(DL.icon('graduation-cap'), esc(DL.examLabel(lvl)), ex.intro || '', `${DL.gradeBadge(total, 'big')}<small>${total == null ? 'not started' : 'average ' + total + '%'}</small>`, `<a href="#/prep/${lv}">Exam Center ${lv}</a>`) +
       (others.length ? `<p class="muted">Also available: ${others.map(k => `<a href="#/exam/${k}">${esc(DL.examLabel(k))}</a>`).join(' · ')}</p>` : '') +
       `<section class="mod-grid">${MODS.map(m => {
         const mod = ex.modules[m.id];
         if (!mod) return '';
         const v = sc[m.id];
         return `<a class="mod-card" href="#/exam/${lvl}/${m.id}">
-          <div class="mod-ico">${m.icon}</div><div><div class="tc-title">${m.de} <span class="muted">· ${m.en}</span></div>
+          <div class="mod-ico">${DL.ico(m.icon)}</div><div><div class="tc-title">${m.de} <span class="muted">· ${m.en}</span></div>
           <div class="muted small">${mod.parts.length} part${mod.parts.length > 1 ? 's' : ''} · ${mod.time} min</div></div>
           <div class="mod-score">${v == null ? '<span class="muted">–</span>' : `<b>${v}%</b><small>your score</small>`}</div></a>`;
       }).join('')}</section>
-      ${ex.tips ? `<div class="card"><h3>💡 Tips for ${lvl}</h3><ul>${ex.tips.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}`;
+      ${ex.tips ? `<div class="card"><h3>${DL.icon('lightbulb')} Tips for ${lvl}</h3><ul>${ex.tips.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}`;
   };
 
   /* ---------------- run a module ---------------- */
@@ -150,10 +150,10 @@
         ${pIdx == null && mod.intro ? `<p>${mod.intro}</p>` : ''}
         ${pIdx != null ? `<p><b>${esc(parts[0].title || '')}</b></p><p class="muted">Focused training of one part. Your result counts towards your skill score, but not as a full mock exam.</p>` : ''}
         ${pIdx == null
-          ? `<p class="exam-timenote">⏱️ <b>Timer: ${time} minutes.</b> When the time is up, the module ends and you see your score. You can end earlier at any time.</p>
-             ${modId === 'hoeren' ? '<label class="toggle"><input type="checkbox" id="cond"> 🔁 Play each recording only as often as the part says</label>' : ''}`
-          : `<label class="toggle"><input type="checkbox" id="cond"> ⏱️ Timer (${time} minutes)${modId === 'hoeren' ? ' and play each recording only as often as the part says' : ''}</label>`}
-        <div class="actions"><button class="btn primary big" id="go">▶ Start ${pIdx == null ? M.de : 'part'}</button></div>
+          ? `<p class="exam-timenote">${DL.icon('timer')} <b>Timer: ${time} minutes.</b> When the time is up, the module ends and you see your score. You can end earlier at any time.</p>
+             ${modId === 'hoeren' ? '<label class="toggle"><input type="checkbox" id="cond"> ' + DL.icon('repeat') + ' Play each recording only as often as the part says</label>' : ''}`
+          : `<label class="toggle"><input type="checkbox" id="cond"> ${DL.icon('timer')} Timer (${time} minutes)${modId === 'hoeren' ? ' and play each recording only as often as the part says' : ''}</label>`}
+        <div class="actions"><button class="btn primary big" id="go">${DL.icon('play')} Start ${pIdx == null ? M.de : 'part'}</button></div>
         ${pIdx == null && mod.parts.length > 1 ? `<div class="part-pick"><span class="muted small">Or train only one part:</span> ${mod.parts.map((p, i) => `<a class="chip link" href="#/exam/${lvl}/${modId}/${i + 1}">Teil ${i + 1}</a>`).join('')}</div>` : ''}
       </div>`;
     // full mock module: the timer always runs; part training: timer only if chosen
@@ -167,8 +167,8 @@
       const players = [];
       main.innerHTML = DL.pageHead(M.icon, title, '', '', crumbs) +
         `<div class="exam-bar" id="ebar">
-          <span class="exam-clock">${timed ? `⏱️ <b class="exam-timer" id="etimer">${fmt(time * 60)}</b> <small>left</small>` : '<small>Practice mode · no timer</small>'}</span>
-          <button class="btn" id="eend">⏹ End now and see my score</button>
+          <span class="exam-clock">${timed ? `${DL.icon('timer')} <b class="exam-timer" id="etimer">${fmt(time * 60)}</b> <small>left</small>` : '<small>Practice mode · no timer</small>'}</span>
+          <button class="btn" id="eend">${DL.icon('square')} End now and see my score</button>
         </div>` +
         '<div id="parts"></div><div class="actions exam-submit"></div><div id="eres"></div>';
       $('#eend').onclick = () => {
@@ -176,10 +176,10 @@
       };
       let timeUp = false;
       const wrap = $('#parts', main);
-      parts.forEach((p, i) => wrap.appendChild(renderPart(p, realIdx(i), strict, players)));
-      const sub = button('✔ Submit and check', 'primary big', () => grade());
+      parts.forEach((p, i) => wrap.appendChild(renderPart(p, realIdx(i), strict, players, lvl)));
+      const sub = button(DL.icon('check') + ' Submit and check', 'primary big', () => grade());
       if (modId !== 'schreiben' && modId !== 'sprechen') $('.exam-submit', main).appendChild(sub);
-      else $('.exam-submit', main).appendChild(button('✔ Finish and score myself', 'primary big', () => grade()));
+      else $('.exam-submit', main).appendChild(button(DL.icon('check') + ' Finish and score myself', 'primary big', () => grade()));
       if (timed) {
         const end = Date.now() + time * 60 * 1000;
         DL.every(() => {
@@ -199,7 +199,7 @@
         players.forEach(p => p.stop && p.stop());
         const bar = $('#ebar', main);
         if (bar) {
-          bar.innerHTML = `<span class="exam-clock"><small>${timeUp ? '⏰ Time is up. This section has ended.' : 'Finished.'}</small></span>`;
+          bar.innerHTML = `<span class="exam-clock"><small>${timeUp ? DL.icon('alarm-clock') + ' Time is up. This section has ended.' : 'Finished.'}</small></span>`;
           bar.appendChild(button('See my score ↓', '', () => $('#eres', main).scrollIntoView({ behavior: 'smooth' })));
         }
         const results = $$('.epart', wrap).map(el => el._grade());
@@ -231,13 +231,13 @@
             if (DL.onProgress) DL.onProgress();
           } else info = DL.recordBest('exams', lvl, modId, pct);
           if (!xpGiven) { xpGiven = true; DL.addXP(Math.round(pct / 4)); }
-          res.innerHTML = `<div class="card">${timeUp ? '<p class="exam-timeup">⏰ Time is up. Your answers so far have been scored; unanswered questions count as wrong.</p>' : ''}<h2>${pIdx != null ? 'Your score for this part' : 'Your score for this module'}</h2>
+          res.innerHTML = `<div class="card">${timeUp ? '<p class="exam-timeup">' + DL.icon('alarm-clock') + ' Time is up. Your answers so far have been scored; unanswered questions count as wrong.</p>' : ''}<h2>${pIdx != null ? 'Your score for this part' : 'Your score for this module'}</h2>
             ${DL.resultHTML(pct, info, `${got} of ${max} points`)}
             <table class="mini-table"><tr><th>Part</th><th>Points</th><th></th></tr>${rows.join('')}</table>
             <p class="muted">${selfRated ? 'Scroll up to compare with the model answers. Change your self-ratings there and this score updates.' :
               `Scroll up: correct answers are marked green, wrong ones red, with explanations${modId === 'hoeren' ? ' and transcripts' : ''}.`}</p></div>`;
           const a = h('<div class="actions"></div>');
-          a.appendChild(button('↻ Try again', '', () => DL.showExamModule(lvl, modId, partNo)));
+          a.appendChild(button(DL.icon('rotate-ccw') + ' Try again', '', () => DL.showExamModule(lvl, modId, partNo)));
           if (pIdx != null && mod.parts[pIdx + 1]) a.appendChild(linkBtn('Next part ›', `#/exam/${lvl}/${modId}/${pIdx + 2}`, ''));
           a.appendChild(linkBtn(pIdx == null ? 'Back to ' + label : 'Back to Exam Center', pIdx == null ? '#/exam/' + lvl : '#/prep/' + lv, 'primary'));
           $('.card', res).appendChild(a);
@@ -256,30 +256,30 @@
 
   /* audio player with a play counter */
   function audioBtn(lines, plays, strict, players, label) {
-    const el = h(`<div class="audio"><button class="btn play">▶ ${label || 'Play'}</button><span class="plays muted small"></span><div class="now muted small"></div></div>`);
+    const el = h(`<div class="audio"><button class="btn play">${DL.icon('play')} ${label || 'Play'}</button><span class="plays muted small"></span><div class="now muted small"></div></div>`);
     let count = 0, player = null;
     const max = strict ? (plays || 2) : 0;
     const b = $('.play', el), info = $('.plays', el), now = $('.now', el);
     const upd = () => { info.textContent = max ? `${Math.max(0, max - count)} of ${max} plays left` : (plays ? `(in the exam you hear this ${plays === 1 ? 'once' : 'twice'})` : ''); };
     upd();
     b.onclick = () => {
-      if (player) { player.stop(); player = null; b.textContent = '▶ ' + (label || 'Play'); now.textContent = ''; return; }
+      if (player) { player.stop(); player = null; b.innerHTML = DL.icon('play') + ' ' + (label || 'Play'); now.innerHTML = ''; return; }
       if (max && count >= max) return;
       count++;
       upd();
-      b.textContent = '⏹ Stop';
+      b.innerHTML = DL.icon('square') + ' Stop';
       players.forEach(p => p.stop && p.stop());
       player = DL.speakLines(lines, {
-        onLine: (i, ln) => { now.textContent = '🔈 ' + ({ N: 'Ansage', F: 'Frau', M: 'Mann', K: 'Kind' }[ln.who] || '') + ' …'; },
-        onDone: () => { player = null; b.textContent = '▶ ' + (label || 'Play'); now.textContent = ''; if (max && count >= max) b.disabled = true; }
+        onLine: (i, ln) => { now.innerHTML = DL.icon('volume-1') + ' ' + ({ N: 'Ansage', F: 'Frau', M: 'Mann', K: 'Kind' }[ln.who] || '') + ' …'; },
+        onDone: () => { player = null; b.innerHTML = DL.icon('play') + ' ' + (label || 'Play'); now.innerHTML = ''; if (max && count >= max) b.disabled = true; }
       });
       players.push(player);
     };
     return el;
   }
-  const transcript = lines => `<details class="transcript"><summary>📜 Transcript</summary>${lines.map(l => `<p><b>${{ N: 'Ansage', F: 'Frau', M: 'Mann', K: 'Kind' }[l.who] || ''}:</b> ${esc(l.t)}</p>`).join('')}</details>`;
+  const transcript = lines => `<details class="transcript"><summary>${DL.icon('scroll-text')} Transcript</summary>${lines.map(l => `<p><b>${{ N: 'Ansage', F: 'Frau', M: 'Mann', K: 'Kind' }[l.who] || ''}:</b> ${esc(l.t)}</p>`).join('')}</details>`;
 
-  function renderPart(p, pi, strict, players) {
+  function renderPart(p, pi, strict, players, examKey) {
     const el = h(`<section class="card epart"><h2>${esc(p.title || 'Teil ' + (pi + 1))}</h2>
       ${p.instr ? `<p class="instr">${p.instr}</p>` : ''}</section>`);
     if (p.audio) el.appendChild(audioBtn(p.audio, p.plays, strict, players, 'Play the recording'));
@@ -317,7 +317,7 @@
           const ok = val === right;
           $$('input', li).forEach(x => { x.disabled = true; const lab = x.parentElement; if (x.value === right) lab.classList.add('ok'); else if (x.checked) lab.classList.add('bad'); });
           li.classList.add(ok ? 'is-ok' : 'is-bad');
-          if (it.e) li.appendChild(h(`<div class="expl">💡 ${esc(it.e)}</div>`));
+          if (it.e) li.appendChild(h(`<div class="expl">${DL.icon('lightbulb')} ${esc(it.e)}</div>`));
           if (it.audio) li.appendChild(h(transcript(it.audio)));
           return ok;
         };
@@ -327,7 +327,7 @@
         let got = 0;
         $$('.eitem', list).forEach(li => { if (li._check()) got++; });
         if (p.audio) el.appendChild(h(transcript(p.audio)));
-        if (p.e) el.appendChild(h(`<div class="expl">💡 ${p.e}</div>`));
+        if (p.e) el.appendChild(h(`<div class="expl">${DL.icon('lightbulb')} ${p.e}</div>`));
         return { got, max: p.items.length };
       };
     }
@@ -341,7 +341,7 @@
           inp.disabled = true;
           inp.classList.add(ok ? 'ok' : 'bad');
           li.classList.add(ok ? 'is-ok' : 'is-bad');
-          li.appendChild(h(`<div class="expl">${ok ? '✔' : '✘ Correct:'} ${esc(f.a[0])}${f.e ? ' · ' + esc(f.e) : ''}</div>`));
+          li.appendChild(h(`<div class="expl">${ok ? DL.icon('check') : DL.icon('x') + ' Correct:'} ${esc(f.a[0])}${f.e ? ' · ' + esc(f.e) : ''}</div>`));
           return ok;
         };
         list.appendChild(li);
@@ -368,26 +368,26 @@
         const n = (ta.value.match(/[A-Za-zÄÖÜäöüß0-9]+/g) || []).length;
         meter.innerHTML = `<b>${n}</b> words · target ≈ ${p.words} <span class="mini-bar inline"><span style="width:${Math.min(100, n / target * 100)}%;background:${n < target * 0.7 ? 'var(--g4)' : n > target * 1.4 ? 'var(--g4)' : 'var(--ok)'}"></span></span>`;
       };
-      el._grade = () => writeGrade(el, p, ta, target);
+      el._grade = () => writeGrade(el, p, ta, target, examKey, pi);
     }
 
     else if (t === 'speak') {
       list.remove();
       el.appendChild(h(`<div class="etask">${p.task}${p.points ? `<ul class="epoints">${p.points.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`));
-      if (p.phrases) el.appendChild(h(`<details class="phrases"><summary>🧰 Useful phrases (Redemittel)</summary><ul>${p.phrases.map(x => `<li>${esc(x)} <button class="speak" data-say="${esc(x)}">🔊</button></li>`).join('')}</ul></details>`));
-      const tools = h(`<div class="speak-tools"><button class="btn prep">⏳ Preparation ${p.prep || 1} min</button><button class="btn talk">🗣️ Speaking ${p.talk || 1} min</button><span class="stimer"></span></div>`);
+      if (p.phrases) el.appendChild(h(`<details class="phrases"><summary>${DL.icon('briefcase')} Useful phrases (Redemittel)</summary><ul>${p.phrases.map(x => `<li>${esc(x)} <button class="speak" data-say="${esc(x)}">${DL.icon('volume-2')}</button></li>`).join('')}</ul></details>`));
+      const tools = h(`<div class="speak-tools"><button class="btn prep">${DL.icon('hourglass')} Preparation ${p.prep || 1} min</button><button class="btn talk">${DL.icon('messages-square')} Speaking ${p.talk || 1} min</button><span class="stimer"></span></div>`);
       el.appendChild(tools);
       const recRow = h('<div class="listen-row"></div>');
       el.appendChild(recRow);
       const R = DL.recorder();
       if (R.supported) {
-        const rb = button('⏺ Record my answer', '', async () => {
+        const rb = button(DL.icon('circle-dot') + ' Record my answer', '', async () => {
           if (rb.dataset.on) {
             const url = await R.stop();
-            rb.dataset.on = ''; rb.textContent = '⏺ Record again';
+            rb.dataset.on = ''; rb.innerHTML = DL.icon('circle-dot') + ' Record again';
             if (url) recRow.appendChild(h(`<audio controls src="${url}"></audio>`));
           } else {
-            try { await R.start(); rb.dataset.on = '1'; rb.textContent = '⏹ Stop recording'; } catch (e) { rb.textContent = 'Microphone not available'; }
+            try { await R.start(); rb.dataset.on = '1'; rb.innerHTML = DL.icon('square') + ' Stop recording'; } catch (e) { rb.innerHTML = 'Microphone not available'; }
           }
         });
         recRow.appendChild(rb);
@@ -398,7 +398,7 @@
       const countdown = mins => {
         if (sid) clearInterval(sid);
         const end = Date.now() + mins * 60000;
-        sid = DL.every(() => { const l = Math.max(0, Math.round((end - Date.now()) / 1000)); st.textContent = fmt(l); if (!l) { clearInterval(sid); sid = null; st.textContent = '⏰ Zeit!'; } }, 250);
+        sid = DL.every(() => { const l = Math.max(0, Math.round((end - Date.now()) / 1000)); st.innerHTML = fmt(l); if (!l) { clearInterval(sid); sid = null; st.innerHTML = DL.icon('alarm-clock') + ' Zeit!'; } }, 250);
       };
       $('.prep', tools).onclick = () => countdown(p.prep || 1);
       $('.talk', tools).onclick = () => countdown(p.talk || 1);
@@ -413,7 +413,7 @@
   }
 
   /* writing: automatic checks + model + self-assessment */
-  function writeGrade(el, p, ta, target) {
+  function writeGrade(el, p, ta, target, examKey, pi) {
     const text = ta.value;
     ta.disabled = true;
     const n = (text.match(/[A-Za-zÄÖÜäöüß0-9]+/g) || []).length;
@@ -432,9 +432,75 @@
     if (target >= 30) checks.push([conn.length >= Math.round(target / 30), `Connectors: ${conn.length} (${[...new Set(conn.map(c => c.toLowerCase()))].slice(0, 8).join(', ') || 'none'}). Linking words make a text coherent.`]);
     if (p.formal) checks.push([/\b(Sie|Ihnen|Ihr|Ihre)\b/.test(text) && !/\b(du|dich|dir)\b/i.test(text), 'Formal register: “Sie” and no “du”']);
     if (p.informal) checks.push([/\b(du|dich|dir|dein|deine)\b/i.test(text), 'Informal register: “du” to a friend']);
-    el.appendChild(h(`<div class="autocheck"><h3>🔎 Automatic checks</h3><ul>${checks.map(([ok, t]) => `<li class="${ok ? 'ok-t' : 'bad-t'}">${ok ? '✔' : '✘'} ${esc(t)}</li>`).join('')}</ul>
+    el.appendChild(h(`<div class="autocheck"><h3>${DL.icon('search')} Automatic checks</h3><ul>${checks.map(([ok, t]) => `<li class="${ok ? 'ok-t' : 'bad-t'}">${ok ? DL.icon('check') : DL.icon('x')} ${esc(t)}</li>`).join('')}</ul>
       <p class="muted small">The app cannot judge grammar offline. Compare carefully with the model answer, then rate yourself.</p></div>`));
+    examinerFeedback(el, examKey, pi, text);
     return selfRubric(el, p, 'write', checks);
+  }
+
+  /* Examiner feedback from an AI model: mistakes with reasons, recommendations and an improved
+     version, a score from 1 to 10 per criterion and overall. Only where a feedback server is
+     configured (window.AI_FEEDBACK, see scripts/dev-server.js and server/schreiben.js); the API
+     key stays on that server. Needs a sign-in: the server counts the evaluations per account
+     (server/quota.js) and answers with how many are used. Shown next to the self-rating; it does
+     not change the module score. Everything the model returns is shown escaped. */
+  function examinerFeedback(el, examKey, pi, text) {
+    const cfg = window.AI_FEEDBACK;
+    if (!cfg || typeof cfg.url !== 'string') return;
+    const box = h(`<div class="ai-fb"><h3>${DL.icon('graduation-cap')} Examiner feedback</h3><div class="ai-body"></div></div>`);
+    el.appendChild(box);
+    const body = $('.ai-body', box);
+    if ((text.match(/[A-Za-zÄÖÜäöüß0-9]+/g) || []).length < 3) {
+      body.innerHTML = '<p class="muted">Write a few sentences to get examiner feedback.</p>';
+      return;
+    }
+    const signIn = msg => {
+      body.innerHTML = `<p class="muted">${esc(msg)}</p>`;
+      body.appendChild(linkBtn(DL.icon('log-in') + ' Sign in or create a free account', '#/pro', 'primary'));
+    };
+    if (!DL.isPro || !DL.isPro()) return signIn('Sign in to get examiner feedback on your text.');
+    const load = async () => {
+      body.innerHTML = '<p class="ai-wait muted"><span class="spinner" aria-hidden="true"></span> The examiner is reading your text. This takes about 20 seconds.</p>';
+      try {
+        const token = DL.authToken ? await DL.authToken() : null;
+        if (!token) return signIn('Sign in to get examiner feedback on your text.');
+        const r = await fetch(cfg.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ exam: examKey, part: pi, text })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (j && j.code === 'signin') return signIn(j.error);
+        if (j && j.code === 'limit') {
+          body.innerHTML = `<p class="ai-limit">${DL.icon('lock')} ${esc(j.error)}</p>`;
+          return;
+        }
+        if (!r.ok || !j || typeof j.score !== 'number') throw new Error((j && j.error) || 'Feedback is not available right now.');
+        body.innerHTML = feedbackHTML(j);
+        const imp = $('.ai-improved h4', body);
+        if (imp && j.improved) imp.appendChild(DL.speakBtn(j.improved.replace(/\n+/g, ' '), 'Listen'));
+      } catch (e) {
+        body.innerHTML = `<p class="bad-t">${DL.icon('x')} ${esc(e.message && e.message !== 'Failed to fetch' ? e.message : 'Feedback is not available right now.')}</p>`;
+        body.appendChild(button(DL.icon('rotate-ccw') + ' Try again', '', load));
+      }
+    };
+    load();
+  }
+
+  function feedbackHTML(f) {
+    const n = v => Math.min(10, Math.max(1, Math.round(+v) || 1));
+    const nl = s => esc(s).replace(/\n/g, '<br>');
+    const crit = (f.criteria || []).map(c => `<div class="ai-crit-row"><div class="ai-crit-head"><b>${esc(c.label)}</b><span>${n(c.score)} / 10</span></div>
+      <span class="mini-bar"><span style="width:${n(c.score) * 10}%"></span></span>${c.comment ? `<div class="muted small">${esc(c.comment)}</div>` : ''}</div>`).join('');
+    const mistakes = f.mistakes || [];
+    return `<div class="ai-head"><div class="ai-total"><b>${n(f.score)}</b><small>/ 10</small></div><p>${esc(f.summary || '')}</p></div>
+      <div class="ai-crit">${crit}</div>
+      <h4>${DL.icon('pen-line')} Mistakes${mistakes.length ? ` (${mistakes.length})` : ''}</h4>
+      ${mistakes.length ? `<ol class="ai-mistakes">${mistakes.map(m => `<li><div><span class="ai-orig">${esc(m.original)}</span> ${DL.icon('arrow-right')} <span class="ai-corr">${esc(m.correction)}</span> <span class="ai-cat">${esc(m.category)}</span></div>
+        <div class="muted small">${esc(m.explanation)}</div></li>`).join('')}</ol>` : '<p class="muted">No mistakes found.</p>'}
+      ${(f.recommendations || []).length ? `<h4>${DL.icon('lightbulb')} Recommendations</h4><ul class="ai-recs">${f.recommendations.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+      ${f.improved ? `<div class="ai-improved"><h4>${DL.icon('sparkles')} Improved version</h4><div class="model-text">${nl(f.improved)}</div></div>` : ''}
+      ${f.quota && f.quota.limit ? `<p class="ai-quota muted small">Examiner evaluations used: ${+f.quota.used || 0} of ${+f.quota.limit}.</p>` : ''}`;
   }
 
   /* self-assessment with the four official criteria, 0–2 points each (live) */
@@ -442,11 +508,11 @@
     const crit = kind === 'write'
       ? [['Task', 'All content points covered, in a suitable order'], ['Coherence', 'Linked sentences, greeting/closing, paragraphs'], ['Vocabulary', 'Varied, fitting words for the topic'], ['Grammar', 'Sentence structure, endings, verb forms']]
       : [['Task', 'Completed the task, all points covered'], ['Fluency', 'Speaking without long pauses'], ['Vocabulary', 'Words fitting the topic, varied'], ['Grammar & pronunciation', 'Mostly correct, easy to understand']];
-    if (p.model) el.appendChild(h(`<div class="model-ans"><h3>📄 Model answer</h3><div class="model-text">${esc(p.model).replace(/\n/g, '<br>')}</div></div>`));
+    if (p.model) el.appendChild(h(`<div class="model-ans"><h3>${DL.icon('file-text')} Model answer</h3><div class="model-text">${esc(p.model).replace(/\n/g, '<br>')}</div></div>`));
     const mb = $('.model-ans h3', el);
     if (mb && p.model) mb.appendChild(DL.speakBtn(p.model.replace(/\n/g, ' '), 'Listen to the model'));
-    const box = h(`<div class="rubric"><h3>⭐ Rate yourself honestly</h3>${crit.map(([k, d], i) => `<div class="rub-row"><div><b>${k}</b><div class="muted small">${d}</div></div>
-      <div class="rub-opts">${[0, 1, 2].map(v => `<label><input type="radio" name="rub${i}_${Math.random().toString(36).slice(2, 6)}" value="${v}" ${v === 1 ? 'checked' : ''}> ${['✘ not yet', '◐ partly', '✔ yes'][v]}</label>`).join('')}</div></div>`).join('')}
+    const box = h(`<div class="rubric"><h3>${DL.icon('star')} Rate yourself honestly</h3>${crit.map(([k, d], i) => `<div class="rub-row"><div><b>${k}</b><div class="muted small">${d}</div></div>
+      <div class="rub-opts">${[0, 1, 2].map(v => `<label><input type="radio" name="rub${i}_${Math.random().toString(36).slice(2, 6)}" value="${v}" ${v === 1 ? 'checked' : ''}> ${[DL.icon('x') + ' not yet', '◐ partly', DL.icon('check') + ' yes'][v]}</label>`).join('')}</div></div>`).join('')}
       <p class="muted small">Your rating is counted when you change it. Default is “partly”.</p></div>`);
     el.appendChild(box);
     let auto = 0;

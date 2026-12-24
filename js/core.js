@@ -26,10 +26,11 @@
     { id: 'B1', name: 'B1 · Mittelstufe', en: 'Intermediate', color: '#e08a00' },
     { id: 'B2', name: 'B2 · Gute Mittelstufe', en: 'Upper intermediate', color: '#c92a2a' }
   ];
+  DL.levelColor = id => (DL.LEVELS.find(L => L.id === id) || {}).color || '';
   DL.DIFFS = [
-    { d: 1, key: 'easy', de: 'Leicht', en: 'Easy', icon: '🟢', xp: 5 },
-    { d: 2, key: 'medium', de: 'Mittel', en: 'Medium', icon: '🟡', xp: 10 },
-    { d: 3, key: 'hard', de: 'Schwer', en: 'Hard', icon: '🔴', xp: 15 }
+    { d: 1, key: 'easy', de: 'Leicht', en: 'Easy', icon: 'level-1', xp: 5 },
+    { d: 2, key: 'medium', de: 'Mittel', en: 'Medium', icon: 'level-2', xp: 10 },
+    { d: 3, key: 'hard', de: 'Schwer', en: 'Hard', icon: 'level-3', xp: 15 }
   ];
   DL.MASTERED_AT = 80;
 
@@ -294,7 +295,7 @@
     return { stop() { stopped = true; DL.stopSpeech(); } };
   };
   DL.speakBtn = (text, title) => {
-    const b = DL.h(`<button class="speak" type="button" title="${DL.esc(title || 'Listen')}">🔊</button>`);
+    const b = DL.h(`<button class="speak" type="button" title="${DL.esc(title || 'Listen')}">${DL.icon('volume-2')}</button>`);
     b.onclick = e => { e.stopPropagation(); DL.speak(text); };
     return b;
   };
@@ -390,7 +391,7 @@
     let best = '';
     if (info && info.prev != null) {
       best = info.best && pct > info.prev
-        ? `<div class="newbest">🏆 New personal best! (before: ${info.prev}%)</div>`
+        ? `<div class="newbest">${DL.icon('trophy')} New personal best! (before: ${info.prev}%)</div>`
         : `<div class="muted">Your best score: ${Math.max(info.prev, pct)}%</div>`;
     }
     return `<div class="result ${g.c}">

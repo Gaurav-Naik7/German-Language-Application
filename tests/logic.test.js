@@ -33,7 +33,8 @@ describe('exercise items (engines.js)', () => {
   });
 
   test('itemPrompt', () => {
-    assert.equal(DL.itemPrompt({ order: 'x', en: 'Today' }), '🧩 Today');
+    assert.equal(DL.itemPrompt({ order: 'x', en: 'Today' }), 'Today');
+    assert.equal(DL.itemPrompt({ order: 'x' }), 'Build the sentence');
     assert.equal(DL.itemPrompt({ q: 'Frage?', o: ['a'] }), 'Frage?');
   });
 });

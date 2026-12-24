@@ -60,20 +60,20 @@
   };
   DL.itemPrompt = it => {
     const k = DL.kindOf(it);
-    if (k === 'order') return it.en ? '🧩 ' + it.en : '🧩 Build the sentence';
-    if (k === 'dict') return '🎧 Dictation';
+    if (k === 'order') return it.en ? it.en : 'Build the sentence';
+    if (k === 'dict') return 'Dictation';
     return it.q;
   };
 
   /* =========================================================
      runSession(box, items, opts)
      opts: title, intro (html), lives, timer (seconds), noXP,
-           hints (true: a 💡 Hint button per question; a correct answer after a hint gives half XP),
+           hints (true: a Hint button per question; a correct answer after a hint gives half XP),
            onFinish(pct, stats, resBox) → must fill resBox
      ========================================================= */
   /* the topic's rule section, collapsed: shown in hints and after a wrong answer */
   const rulePeek = (t, label) => t && t.rules
-    ? `<details class="rule-peek"><summary>📘 ${label} <span class="muted">· ${esc(t.title)}</span></summary><div class="rules rule-peek-body">${t.rules}</div></details>` : '';
+    ? `<details class="rule-peek"><summary>${DL.icon('book-open')} ${label} <span class="muted">· ${esc(t.title)}</span></summary><div class="rules rule-peek-body">${t.rules}</div></details>` : '';
   /* a hint that helps without giving the answer away, built from the answer itself */
   const gapHint = ans => {
     const a = String(ans).trim();
@@ -90,13 +90,13 @@
 
     function header(it) {
       const D = DL.DIFFS[(it.d || 1) - 1];
-      const topic = it._topic && opts.showTopic ? `<span class="pill">${it._topic.icon} ${esc(it._topic.title)}</span>` : '';
-      const tag = it.tag ? `<span class="pill">${esc(it.tag)}</span>` : '';
-      const diff = it.d ? `<span class="pill diff d${it.d}">${D.icon} ${D.de}</span>` : '';
-      const hearts = opts.lives ? `<span class="hearts">${'❤️'.repeat(lives)}${'🤍'.repeat(opts.lives - lives)}</span>` : '';
+      const topic = it._topic && opts.showTopic ? `<span class="pill">${DL.ico(it._topic.icon)} ${esc(it._topic.title)}</span>` : '';
+      const tag = it.tag ? `<span class="pill">${it.tagIcon ? DL.icon(it.tagIcon) + ' ' : ''}${esc(it.tag)}</span>` : '';
+      const diff = it.d ? `<span class="pill diff d${it.d}">${DL.ico(D.icon)} ${D.de}</span>` : '';
+      const hearts = opts.lives ? `<span class="hearts">${DL.icon('heart', 'heart-on').repeat(lives)}${DL.icon('heart', 'heart-off').repeat(opts.lives - lives)}</span>` : '';
       return `<div class="panel-head"><h2>${opts.title || 'Practice'}</h2></div>
         <div class="quiz-meta"><span>Question <b>${i + 1}</b> / ${total}</span>${topic}${tag}${diff}
-          <span class="streak">${streak >= 3 ? '🔥 ' + streak : ''}</span>${hearts}<span>✔ ${correct}</span></div>
+          <span class="streak">${streak >= 3 ? DL.icon('flame') + ' ' + streak : ''}</span>${hearts}<span>${DL.icon('check')} ${correct}</span></div>
         <div class="bar"><span style="width:${i / total * 100}%"></span></div>
         ${opts.timer ? '<div class="timer"><span></span></div>' : ''}`;
     }
@@ -113,7 +113,7 @@
       /* insert the 💡 Hint button after the question; onHint returns the hint html */
       function hintRow(afterEl, onHint) {
         if (!opts.hints) return;
-        const row = h(`<div class="hint-row"><button class="btn ghost small-btn hint-btn" type="button">💡 Hint</button><div class="hint-box hidden"></div></div>`);
+        const row = h(`<div class="hint-row"><button class="btn ghost small-btn hint-btn" type="button">${DL.icon('lightbulb')} Hint</button><div class="hint-box hidden"></div></div>`);
         const b = $('.hint-btn', row), hb = $('.hint-box', row);
         b.onclick = () => {
           if (answered || hinted) return;
@@ -142,10 +142,10 @@
         const fb = $('.q-fb', box);
         $$('.hint-btn', body).forEach(b => { b.disabled = true; });
         fb.innerHTML = `<div class="fbbox ${ok ? 'ok' : 'bad'}">${fbHTML}${ok && hinted ? ' <span class="muted small">(with hint · half XP)</span>' : ''}
-          ${it.e ? `<div class="expl">💡 <b>Why:</b> ${esc(it.e)}</div>` : ''}
+          ${it.e ? `<div class="expl">${DL.icon('lightbulb')} <b>Why:</b> ${esc(it.e)}</div>` : ''}
           ${!ok && !hinted ? rulePeek(it._topic, 'Review the rule') : ''}</div>`;
         if (sayText) $('.fbbox', fb).appendChild(DL.speakBtn(sayText));
-        if (opts.lives) $('.hearts', box).innerHTML = '❤️'.repeat(lives) + '🤍'.repeat(opts.lives - lives);
+        if (opts.lives) $('.hearts', box).innerHTML = DL.icon('heart', 'heart-on').repeat(lives) + DL.icon('heart', 'heart-off').repeat(opts.lives - lives);
         const a = h('<div class="actions"></div>');
         const last = i + 1 >= total || (opts.lives && lives <= 0);
         const nb = button(last ? 'See results' : 'Next →', 'primary', () => { i++; show(); });
@@ -164,7 +164,7 @@
           bar.classList.toggle('low', left < 0.3);
           if (left <= 0) {
             $$('button.opt, input, .tile', body).forEach(x => { x.disabled = true; });
-            finish(false, `⏰ <b>Time's up!</b> Answer: <b>${esc(DL.itemSolution(it))}</b>`, DL.itemSolution(it));
+            finish(false, `${DL.icon('alarm-clock')} <b>Time's up!</b> Answer: <b>${esc(DL.itemSolution(it))}</b>`, DL.itemSolution(it));
           }
         }, 100);
       }
@@ -174,7 +174,7 @@
         const ci = correctIndex(it);
         const mapped = it.o.map((o, k) => ({ o, ok: k === ci }));
         const opts2 = it.keep ? mapped : shuffle(mapped);
-        body.innerHTML = `${it.say ? '<div class="listen-row"><button class="btn play">▶ Listen</button><button class="btn ghost slow">🐢 Slowly</button></div>' : ''}
+        body.innerHTML = `${it.say ? '<div class="listen-row"><button class="btn play">' + DL.icon('play') + ' Listen</button><button class="btn ghost slow">' + DL.icon('snail') + ' Slowly</button></div>' : ''}
           ${it.scene ? DL.sceneHTML(it.scene, 'small') : ''}
           <div class="mcq-q">${fmtGap(it.q)}</div>
           <div class="mcq-opts">${opts2.map((op, k) => `<button class="opt" data-k="${k}"><span class="key">${k + 1}</span><span>${esc(op.o)}</span></button>`).join('')}</div>
@@ -197,7 +197,7 @@
           const ok = opts2[k].ok;
           if (!ok) btns[k].classList.add('bad');
           const sol = DL.itemSolution(it);
-          finish(ok, ok ? '<b>✔ Richtig!</b>' : `<b>✘ Leider falsch.</b> The answer is <b>${esc(it.o[ci])}</b>.`,
+          finish(ok, ok ? '<b>' + DL.icon('check') + ' Richtig!</b>' : `<b>${DL.icon('x')} Leider falsch.</b> The answer is <b>${esc(it.o[ci])}</b>.`,
             it.say || (it.q.split('___').length === 2 ? sol : null));
         };
         btns.forEach((b, k) => { b.onclick = () => choose(k); });
@@ -223,7 +223,7 @@
         body.appendChild(DL.umlautBar());
         body.appendChild(h(`<div class="fill-q big">${html}</div>`));
         const a = h('<div class="actions"></div>');
-        const chk = button('Check ✓', 'primary', check);
+        const chk = button('Check ' + DL.icon('check'), 'primary', check);
         a.appendChild(chk);
         body.appendChild(a);
         const inputs = $$('input.blank', body);
@@ -251,7 +251,7 @@
           const alts = it.a.some(x => Array.isArray(x) && x.length > 1)
             ? `<div class="muted small">Accepted: ${it.a.map(x => [].concat(x).map(esc).join(' / ')).join(' · ')}</div>` : '';
           const typed = inputs.map(x => x.value.trim() || '—').join(' · ');
-          finish(allOk, allOk ? `<b>✔ Richtig!</b> ${esc(full)}` : `<b>✘ Correct:</b> ${esc(full)}${alts}<div class="muted small">You wrote: ${esc(typed)}</div>`, full);
+          finish(allOk, allOk ? `<b>${DL.icon('check')} Richtig!</b> ${esc(full)}` : `<b>${DL.icon('x')} Correct:</b> ${esc(full)}${alts}<div class="muted small">You wrote: ${esc(typed)}</div>`, full);
         }
       }
 
@@ -265,10 +265,10 @@
           if (pool.map(x => x.w).join(' ') !== tokens.join(' ')) break;
         }
         const answer = [];
-        body.innerHTML = `${it.en ? `<div class="en-prompt">🇬🇧 ${esc(it.en)}</div>` : '<div class="en-prompt">Put the words in the correct order.</div>'}
+        body.innerHTML = `${it.en ? `<div class="en-prompt">${DL.icon('languages')} ${esc(it.en)}</div>` : '<div class="en-prompt">Put the words in the correct order.</div>'}
           <div class="answer-line"><div class="answer"></div><span class="endmark">${esc(end)}</span></div>
           <div class="tiles"></div>
-          <div class="actions"><button class="btn b-reset">↺ Reset</button><button class="btn primary b-check" disabled>Check ✓</button></div>`;
+          <div class="actions"><button class="btn b-reset">${DL.icon('rotate-ccw')} Reset</button><button class="btn primary b-check" disabled>Check ${DL.icon('check')}</button></div>`;
         const ans = $('.answer', body), tiles = $('.tiles', body), chk = $('.b-check', body);
         hintRow($('.en-prompt', body), () => `The sentence starts with <b>${esc(tokens[0])}</b>${tokens.length > 4 ? ` and ends with <b>${esc(tokens[tokens.length - 1])}</b>` : ''}.`);
         const draw = () => {
@@ -293,7 +293,7 @@
           ans.classList.add(ok ? 'ok' : 'bad');
           $('.actions', body).remove();
           DL.speak(it.order);
-          finish(ok, `<b>${ok ? '✔ Perfekt!' : '✘ Not quite.'}</b> ${esc(joinTokens(tokens) + end)}
+          finish(ok, `<b>${ok ? DL.icon('check') + ' Perfekt!' : DL.icon('x') + ' Not quite.'}</b> ${esc(joinTokens(tokens) + end)}
             ${it.alt && it.alt.length ? `<div class="muted small">Also correct: ${it.alt.map(esc).join(' / ')}</div>` : ''}`, it.order);
           draw();
         };
@@ -303,13 +303,13 @@
       /* ---- dictation: listen and type ---- */
       else if (kind === 'dict') {
         body.innerHTML = `<div class="dict-box">
-            <div class="listen-row"><button class="btn primary play">▶ Play</button><button class="btn slow">🐢 Slowly</button>
+            <div class="listen-row"><button class="btn primary play">${DL.icon('play')} Play</button><button class="btn slow">${DL.icon('snail')} Slowly</button>
             ${it.hint ? `<span class="muted small">Hint: ${esc(it.hint)}</span>` : ''}</div>
             <input class="dict-in" type="text" autocomplete="off" spellcheck="false" placeholder="Type what you hear…">
           </div>`;
         body.insertBefore(DL.umlautBar(), body.firstChild);
         const a = h('<div class="actions"></div>');
-        const chk = button('Check ✓', 'primary', check);
+        const chk = button('Check ' + DL.icon('check'), 'primary', check);
         a.appendChild(chk);
         body.appendChild(a);
         const inp = $('.dict-in', body);
@@ -324,13 +324,13 @@
           chk.remove();
           if (it.digits) {
             const ok = inp.value.replace(/\D/g, '') === String(it.ans).replace(/\D/g, '') && inp.value.replace(/\D/g, '') !== '';
-            finish(ok, ok ? `<b>✔ Richtig!</b> ${esc(it.ans)}` : `<b>✘ Correct:</b> ${esc(it.ans)} <span class="muted small">(you: ${esc(inp.value || '—')})</span>`, it.say);
+            finish(ok, ok ? `<b>${DL.icon('check')} Richtig!</b> ${esc(it.ans)}` : `<b>${DL.icon('x')} Correct:</b> ${esc(it.ans)} <span class="muted small">(you: ${esc(inp.value || '—')})</span>`, it.say);
             return;
           }
           const ok = norm(inp.value) === norm(it.say);
           const cmp = DL.compareWords(it.say, inp.value);
-          finish(ok, ok ? `<b>✔ Perfekt!</b> ${esc(it.say)}` :
-            `<b>✘ Compare:</b> <div class="diff-line">${cmp.html}</div><div class="muted small">You wrote: ${esc(inp.value || '—')}</div>`, it.say);
+          finish(ok, ok ? `<b>${DL.icon('check')} Perfekt!</b> ${esc(it.say)}` :
+            `<b>${DL.icon('x')} Compare:</b> <div class="diff-line">${cmp.html}</div><div class="muted small">You wrote: ${esc(inp.value || '—')}</div>`, it.say);
         }
       }
     }
@@ -347,10 +347,10 @@
       if (opts.onFinish) opts.onFinish(pct, stats, res);
       else res.innerHTML = DL.resultHTML(pct, null, `${correct} of ${total} correct`);
       if (wrong.length) {
-        box.appendChild(h(`<div class="review"><h3>📒 Review your mistakes <span class="muted small">(saved in your mistake notebook)</span></h3><ul>${wrong.map(w => `<li>
+        box.appendChild(h(`<div class="review"><h3>${DL.icon('notebook-pen')} Review your mistakes <span class="muted small">(saved in your mistake notebook)</span></h3><ul>${wrong.map(w => `<li>
           <div class="muted small">${esc(DL.itemPrompt(w))}</div>
           <div class="ok-t">${esc(DL.itemSolution(w))}</div>
-          ${w.e ? `<div class="muted small">💡 ${esc(w.e)}</div>` : ''}</li>`).join('')}</ul></div>`));
+          ${w.e ? `<div class="muted small">${DL.icon('lightbulb')} ${esc(w.e)}</div>` : ''}</li>`).join('')}</ul></div>`));
       }
       if (pct >= 92 && stats.survived) DL.confetti();
     }
@@ -358,7 +358,7 @@
     if (opts.intro) {
       box.innerHTML = `<div class="panel-head"><h2>${opts.title || 'Practice'}</h2></div>${opts.intro}`;
       const a = h('<div class="actions center"></div>');
-      const sb = button('▶ Start', 'primary big', show);
+      const sb = button(DL.icon('play') + ' Start', 'primary big', show);
       a.appendChild(sb);
       box.appendChild(a);
       sb.focus();
@@ -370,7 +370,7 @@
      ========================================================= */
   DL.games = {};
   DL.GAME_KIND = { sort: 'Sorting game', match: 'Matching game', builder: 'Sentence builder', speed: 'Speed round', memory: 'Memory' };
-  DL.gameHead = (g, extra) => `<div class="panel-head"><h2>🎮 ${esc(g.title)} <span class="pill">${DL.GAME_KIND[g.type] || ''}</span></h2>
+  DL.gameHead = (g, extra) => `<div class="panel-head"><h2>${DL.icon('gamepad-2')} ${esc(g.title)} <span class="pill">${DL.GAME_KIND[g.type] || ''}</span></h2>
       <p class="instr">${esc(g.instr || '')}</p></div>${extra || ''}`;
 
   /* --- sort: put items into buckets --- */
@@ -382,7 +382,7 @@
     const pool = $('.pool', box), bw = $('.buckets', box);
     bw.style.gridTemplateColumns = `repeat(${Math.min(g.buckets.length, 4)}, minmax(0, 1fr))`;
     items.forEach(it => {
-      const c = h(`<div class="chip" draggable="true">${fmtGap(it.text)}</div>`);
+      const c = h(`<div class="sort-chip" draggable="true">${fmtGap(it.text)}</div>`);
       it.el = c;
       c.onclick = e => {
         e.stopPropagation();
@@ -419,7 +419,7 @@
         placed++;
         sel = null;
         if (placed === items.length) {
-          pool.innerHTML = '<div class="muted center">All sorted! 🎉</div>';
+          pool.innerHTML = '<div class="muted center">All sorted! ' + DL.icon('party-popper') + '</div>';
           onEnd(DL.pctOf(Math.max(0, items.length - mistakes), items.length), `${items.length} items sorted with ${mistakes} mistake${mistakes === 1 ? '' : 's'}`);
         }
       } else {
@@ -472,7 +472,7 @@
   DL.games.builder = (box, g, onEnd) => {
     const items = shuffle(g.sentences).map(s => ({ order: s.de, en: s.en, alt: s.alt }));
     DL.runSession(box, items, {
-      title: '🎮 ' + esc(g.title), noXP: false,
+      title: DL.icon('gamepad-2') + ' ' + esc(g.title), noXP: false,
       onFinish(pct, st, res) { onEnd(pct, `${st.correct} of ${st.total} sentences built correctly`, res); }
     });
   };
@@ -480,10 +480,10 @@
   /* --- speed: timed multiple choice with streaks --- */
   DL.games.speed = (box, g, onEnd) => {
     const T = g.time || 10;
-    box.innerHTML = DL.gameHead(g, `<div class="speed-start"><div class="big-emoji">⏱️</div>
-      <p><b>${g.items.length} questions</b> · <b>${T} seconds</b> each. Build a streak 🔥</p></div>`);
+    box.innerHTML = DL.gameHead(g, `<div class="speed-start"><div class="big-emoji">${DL.icon('timer')}</div>
+      <p><b>${g.items.length} questions</b> · <b>${T} seconds</b> each. Build a streak ${DL.icon('flame')}</p></div>`);
     const a = h('<div class="actions center"></div>');
-    const sb = button('▶ Start', 'primary big', run);
+    const sb = button(DL.icon('play') + ' Start', 'primary big', run);
     a.appendChild(sb);
     box.appendChild(a);
     sb.focus();
@@ -497,7 +497,7 @@
         const [q, right, ...wrongs] = items[i];
         const opts = shuffle([right].concat(wrongs));
         box.innerHTML = DL.gameHead(g, `<div class="quiz-meta"><span>Question <b>${i + 1}</b> / ${items.length}</span>
-          <span class="streak">${streak >= 2 ? '🔥 Streak ' + streak : ''}</span><span>✔ ${correct}</span></div>
+          <span class="streak">${streak >= 2 ? DL.icon('flame') + ' Streak ' + streak : ''}</span><span>${DL.icon('check')} ${correct}</span></div>
           <div class="timer"><span></span></div>
           <div class="mcq-q speed-q">${fmtGap(q)}</div>
           <div class="mcq-opts speed-opts">${opts.map((o, k) => `<button class="opt"><span class="key">${k + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
@@ -519,8 +519,8 @@
           const ok = k >= 0 && opts[k] === right;
           btns.forEach((b, j) => { b.disabled = true; if (opts[j] === right) b.classList.add('ok'); });
           if (ok) { correct++; streak++; bestStreak = Math.max(bestStreak, streak); DL.addXP(3); }
-          else { streak = 0; if (k >= 0) btns[k].classList.add('bad'); missed.push({ q, right, chosen: k >= 0 ? opts[k] : '⏰ time up' }); }
-          $('.mcq-fb', box).innerHTML = `<div class="fbbox ${ok ? 'ok' : 'bad'}">${ok ? '✔ Richtig!' : (k < 0 ? '⏰ Time\'s up! ' : '✘ ') + 'Answer: <b>' + esc(right) + '</b>'}</div>`;
+          else { streak = 0; if (k >= 0) btns[k].classList.add('bad'); missed.push({ q, right, chosen: k >= 0 ? opts[k] : 'time up' }); }
+          $('.mcq-fb', box).innerHTML = `<div class="fbbox ${ok ? 'ok' : 'bad'}">${ok ? DL.icon('check') + ' Richtig!' : (k < 0 ? DL.icon('alarm-clock') + ' Time\'s up! ' : DL.icon('x') + ' ') + 'Answer: <b>' + esc(right) + '</b>'}</div>`;
           DL.later(() => { i++; show(); }, ok ? 700 : 1600);
         }
         btns.forEach((b, k) => { b.onclick = () => answer(k); });
@@ -535,7 +535,7 @@
         if (missed.length) {
           box.appendChild(h(`<div class="review"><h3>Review your mistakes</h3><ul>${missed.map(m => `<li>${fmtGap(m.q)} → <span class="ok-t"><b>${esc(m.right)}</b></span> <span class="bad-t">(you: ${esc(m.chosen)})</span></li>`).join('')}</ul></div>`));
         }
-        onEnd(DL.pctOf(correct, items.length), `${correct} of ${items.length} correct · best streak ${bestStreak} 🔥`);
+        onEnd(DL.pctOf(correct, items.length), `${correct} of ${items.length} correct · best streak ${bestStreak} ${DL.icon('flame')}`);
       }
       show();
     }
@@ -590,7 +590,7 @@
       const end = resBox || h('<div class="game-end"></div>');
       end.innerHTML = DL.resultHTML(pct, info, detail);
       const a = h('<div class="actions"></div>');
-      a.appendChild(button('↻ Play again', '', again));
+      a.appendChild(button(DL.icon('rotate-ccw') + ' Play again', '', again));
       end.appendChild(a);
       if (!resBox) box.appendChild(end);
       end.scrollIntoView({ behavior: 'smooth', block: 'center' });
