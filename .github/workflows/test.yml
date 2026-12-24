@@ -1,9 +1,11 @@
 name: Tests
 
-# Runs the unit tests:
+# Runs all checks (npm run check = scripts/check.js: syntax of every JavaScript file + the
+# whole test suite, including the security checks and the Firestore rules tests):
 #  - on every pull request to master (make "Unit tests" a required check in the
-#    branch protection rule so a PR can only be merged when the tests pass);
+#    branch protection rule so a PR can only be merged when the checks pass);
 #  - before every deploy: deploy-pages.yml calls this workflow and deploys only if it passes.
+# The same checks run locally before every commit (.githooks/pre-commit).
 on:
   pull_request:
     branches: [master]
@@ -13,18 +15,28 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   unit-tests:
     name: Unit tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      # --ignore-scripts: installing the test tools never runs code from packages
+      - run: npm ci --ignore-scripts
 
-      - run: npm test
+      - run: npm run check
+        env:
+          CI: true

@@ -14,6 +14,9 @@ js/firebase-config.js
 *service-account*.json
 *firebase-adminsdk*.json
 
+# Local test data (scripts/dev-server.js: feedback counts per account)
+.data/
+
 # Editor and OS files
 .vscode/
 .idea/

@@ -120,7 +120,7 @@ describe('Pro content after sign-in', () => {
     assert.deepEqual(ids(loadApp({ pro: false })), ids(loadApp()));
   });
 
-  test('scores, mastery, exam times and formats are the same with and without the content', () => {
+  test('scores, mastery, exam times and exam sets are the same with and without the content', () => {
     const out = loadApp({ pro: false }).DL, inn = loadApp().DL;
     inn.TOPICS.forEach(t => assert.deepEqual(plain(out.topicParts(out.findTopic(t.id))), plain(inn.topicParts(t)), t.id));
     Object.keys(inn.EXAMS).forEach(k => Object.keys(inn.EXAMS[k].modules).forEach(m => {
@@ -128,7 +128,6 @@ describe('Pro content after sign-in', () => {
         assert.equal(out.partMinutes(out.EXAMS[k].modules[m], i), inn.partMinutes(inn.EXAMS[k].modules[m], i), `${k} ${m} ${i + 1}`));
     }));
     inn.LEVELS.forEach(L => {
-      assert.deepEqual(plain(out.examFormat(L.id)), plain(inn.examFormat(L.id)), L.id);
       assert.deepEqual(plain(out.examSets(L.id)), plain(inn.examSets(L.id)), L.id);
     });
   });

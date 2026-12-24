@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Privacy Policy – Schnell Deutsch</title>
+  <meta name="description" content="What personal data Schnell Deutsch collects, why, and your rights.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="legal-body">
+  <!-- Contains only what Indian law requires (IT Act SPDI Rules 2011; DPDP Act 2023 and Rules 2025).
+       The operator details (__OPERATOR_NAME__, __OPERATOR_ADDRESS__, __CONTACT_EMAIL__) are filled in
+       at deploy time from repository variables: see scripts/inject-legal.js.
+       Update this page whenever the app starts collecting new data or uses a new service. -->
+  <header class="topbar">
+    <a href="index.html#/" class="logo"><span class="flag"><i></i><i></i><i></i></span><span class="logo-t">Schnell&nbsp;Deutsch<small>A1–B2 · with exam prep</small></span></a>
+  </header>
+  <main class="legal-page">
+    <p class="legal-back"><a href="index.html#/">← Back to the app</a></p>
+    <h1>Privacy Policy</h1>
+    <p>Schnell Deutsch is operated by <b>__OPERATOR_NAME__</b>, __OPERATOR_ADDRESS__. This policy explains what personal data we collect, why, and your rights.</p>
+
+    <h2>What we collect and why</h2>
+    <table class="mini-table">
+      <tr><th>Data</th><th>Purpose</th><th>Processed by</th></tr>
+      <tr><td>Account: name, email address, contact number</td><td>to run your account, sign you in and contact you about it</td><td>Google Firebase</td></tr>
+      <tr><td>Account: password</td><td>to sign you in. It is stored only in encrypted form; we cannot see it.</td><td>Google Firebase</td></tr>
+      <tr><td>Account: date of sign-up and your consent</td><td>to record that you agreed</td><td>Google Firebase</td></tr>
+      <tr><td>Browser and device information when you sign in or create an account</td><td>to block automated abuse</td><td>Google reCAPTCHA</td></tr>
+      <tr><td>Contact form: email address and message</td><td>to answer you</td><td>Web3Forms (forwards it to our email)</td></tr>
+      <tr><td>Website visits: IP address, browser and pages opened</td><td>to deliver the website and count visits</td><td>GitHub Pages, Cloudflare Web Analytics</td></tr>
+    </table>
+    <p>Accounts are only for people aged 18 or over.</p>
+
+    <h2>Your rights</h2>
+    <ul>
+      <li>Get a summary of your personal data and how we use it.</li>
+      <li>Correct, complete or update it.</li>
+      <li>Have it erased and withdraw your consent: delete your account yourself (open your account at the top of the page and choose <i>Delete my account</i>), or write to us.</li>
+      <li>Nominate a person to use these rights for you in case of your death or incapacity.</li>
+      <li>Complain to us about how your data is handled.</li>
+    </ul>
+    <p>Write to <a href="mailto:__CONTACT_EMAIL__">__CONTACT_EMAIL__</a>. We answer within 30 days. If you are not satisfied with our answer, you can complain to the Data Protection Board of India.</p>
+
+    <h2>Security</h2>
+    <p>Data is sent over encrypted connections (HTTPS), passwords are stored only in encrypted form, and each user can read only their own account data.</p>
+
+    <h2>Grievance Officer and contact</h2>
+    <p>__OPERATOR_NAME__<br>__OPERATOR_ADDRESS__<br>Email: <a href="mailto:__CONTACT_EMAIL__">__CONTACT_EMAIL__</a></p>
+  </main>
+</body>
+</html>

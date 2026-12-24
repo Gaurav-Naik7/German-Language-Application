@@ -1,0 +1,11 @@
+# Shell scripts and git hooks must keep LF line endings, or they fail on Linux/macOS (and in CI).
+*.sh            text eol=lf
+.githooks/*     text eol=lf
+*.yml           text eol=lf
+
+# Binary files: never change line endings.
+*.png   binary
+*.jpg   binary
+*.ico   binary
+*.pdf   binary
+*.woff2 binary

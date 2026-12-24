@@ -132,17 +132,18 @@ window.TOPICS.push(
 <tr><td><b>sich lassen</b> + infinitive</td><td>can be done</td><td>Das Problem <b>lässt sich</b> leicht <b>lösen</b>.</td><td>… kann leicht gelöst werden.</td></tr>
 <tr><td><b>sein + zu</b> + infinitive</td><td>can <i>or</i> must be done</td><td>Das Formular <b>ist</b> bis Freitag <b>abzugeben</b>.<br>Der Text <b>ist</b> leicht <b>zu verstehen</b>.</td><td>… muss abgegeben werden.<br>… kann leicht verstanden werden.</td></tr>
 <tr><td>adjective in <b>-bar</b></td><td>can be done</td><td>Das Wasser ist nicht <b>trinkbar</b>.</td><td>… kann nicht getrunken werden.</td></tr>
-<tr><td>adjective in <b>-lich</b></td><td>can be done</td><td>Seine Schrift ist kaum <b>lesbar</b> / <b>leserlich</b>. · Das ist <b>unverständlich</b>.</td><td>… kann kaum gelesen / nicht verstanden werden.</td></tr>
-<tr><td><b>gehören</b> + participle (spoken)</td><td>should / must be done</td><td>Das <b>gehört</b> verboten!</td><td>… müsste verboten werden.</td></tr>
+<tr><td>some adjectives in <b>-lich</b></td><td>can be done</td><td>Seine Schrift ist kaum <b>lesbar</b> / <b>leserlich</b>. · Das ist <b>unverständlich</b>.</td><td>… kann kaum gelesen / nicht verstanden werden.</td></tr>
+<tr><td><b>gehören</b> + participle (colloquial)</td><td>should / must be done</td><td>Das <b>gehört</b> verboten!</td><td>… müsste verboten werden.</td></tr>
 </table>
 <h3>-bar adjectives worth knowing</h3>
 <table>
 <tr><th>Adjective</th><th>Meaning</th><th>Adjective</th><th>Meaning</th></tr>
 <tr><td>machbar</td><td>feasible</td><td>(un)vermeidbar</td><td>(un)avoidable</td></tr>
 <tr><td>erreichbar</td><td>reachable</td><td>(un)lösbar</td><td>(in)soluble</td></tr>
-<tr><td>essbar / trinkbar</td><td>edible / drinkable</td><td>(un)zerbrechlich</td><td>(un)breakable</td></tr>
+<tr><td>essbar / trinkbar</td><td>edible / drinkable</td><td>(un)verzichtbar</td><td>(in)dispensable</td></tr>
 <tr><td>(un)bezahlbar</td><td>(un)affordable</td><td>waschbar</td><td>washable</td></tr>
 </table>
+<p class="small">Not every adjective in -bar or -lich has this meaning: <i>dankbar</i> (grateful), <i>freundlich</i> (friendly).</p>
 <div class="tip">The participle of the Zustandspassiv can also be an adjective before a noun: <i>die <b>geschlossene</b> Tür, das <b>renovierte</b> Haus</i> → see Participles.</div>
 `,
   examples: [
@@ -229,7 +230,7 @@ window.TOPICS.push(
 <tr><td>weder … noch</td><td>connects words or clauses; noch in a clause: position 1</td><td>Er hat <b>weder</b> angerufen <b>noch</b> hat er geschrieben.</td></tr>
 <tr><td>sowohl … als auch / nicht nur … sondern auch</td><td>usually connect words or phrases</td><td><b>Sowohl</b> die Kinder <b>als auch</b> die Eltern waren begeistert.</td></tr>
 </table>
-<div class="tip">The verb agrees with the nearer subject with <i>weder … noch / entweder … oder</i>: <i>Weder ich noch meine Freunde <b>haben</b> Zeit.</i> With <i>sowohl … als auch</i> the verb is plural: <i>Sowohl Anna als auch Tom <b>kommen</b>.</i></div>
+<div class="tip">Verb agreement with <i>weder … noch</i> and <i>entweder … oder</i> is not fully fixed: agreement with the nearer subject and the plural are both common: <i>Weder ich noch meine Freunde <b>haben</b> Zeit. · Weder mein Bruder noch ich <b>können</b> kochen.</i> With <i>sowohl … als auch</i> the verb is usually plural: <i>Sowohl Anna als auch Tom <b>kommen</b>.</i></div>
 <div class="tip warn"><b>weder … noch</b> is already negative – no extra <i>nicht</i>/<i>kein</i>: <i>Ich trinke <b>weder</b> Kaffee <b>noch</b> Tee.</i> (not: *keinen Kaffee)</div>
 `,
   examples: [
@@ -413,9 +414,10 @@ window.TOPICS.push(
 <tr><th>Pattern</th><th>Examples</th></tr>
 <tr><td>verb stem + <b>-ung</b> (feminine)</td><td>entscheiden → die Entscheidung, bewerben → die Bewerbung, verbessern → die Verbesserung, erfahren → die Erfahrung</td></tr>
 <tr><td>infinitive as noun (neuter)</td><td>lesen → das Lesen, essen → das Essen, rauchen → das Rauchen</td></tr>
-<tr><td>verb stem (often with vowel change, masculine)</td><td>besuchen → der Besuch, anfangen → der Anfang, verlieren → der Verlust, beginnen → der Beginn, schlafen → der Schlaf</td></tr>
-<tr><td>-t / -e / other (often feminine)</td><td>ankommen → die Ankunft, abfahren → die Abfahrt, fliegen → der Flug, helfen → die Hilfe, sprechen → die Sprache</td></tr>
+<tr><td>verb stem (often with vowel change, masculine)</td><td>besuchen → der Besuch, anfangen → der Anfang, verlieren → der Verlust, beginnen → der Beginn, schlafen → der Schlaf, fliegen → der Flug</td></tr>
+<tr><td>-t / -e / other (often feminine)</td><td>ankommen → die Ankunft, abfahren → die Abfahrt, helfen → die Hilfe, sprechen → die Sprache</td></tr>
 </table>
+<p class="small">These are common patterns, not rules: which noun belongs to a verb (and its gender) cannot be predicted, so learn the noun together with the verb.</p>
 <p class="small">Subjects become genitive or possessives: <i>der Zug kommt an → <b>die Ankunft des Zuges</b></i>; <i>er kommt an → <b>seine Ankunft</b></i>. Objects become genitive or <i>von</i>: <i>Energie sparen → <b>das Sparen von Energie</b> / <b>die Einsparung der Energie</b></i>. Adverbs become adjectives: <i>es regnet stark → <b>der starke Regen</b></i>.</p>
 
 <h3>Noun-verb collocations (Nomen-Verb-Verbindungen)</h3>
@@ -530,6 +532,7 @@ window.TOPICS.push(
 <tr><td>≈ 50%</td><td><b>kann / könnte</b></td><td>Er <b>könnte</b> krank sein.</td><td>vielleicht, möglicherweise</td></tr>
 <tr><td>≈ 0%</td><td><b>kann nicht</b></td><td>Er <b>kann nicht</b> krank sein, ich habe ihn eben beim Joggen gesehen.</td><td>auf keinen Fall</td></tr>
 </table>
+<p class="small">The percentages are only a rough teaching aid to show the order from more to less certain. They are not exact values.</p>
 <h3>Assumptions about the past: modal + participle + haben/sein</h3>
 <table>
 <tr><th>Example</th><th>Meaning</th></tr>
@@ -542,9 +545,9 @@ window.TOPICS.push(
 <table>
 <tr><th>Verb</th><th>Meaning</th><th>Example</th></tr>
 <tr><td><b>sollen</b></td><td>it is said / reportedly (others say it)</td><td>Der Film <b>soll</b> sehr gut sein. · Er <b>soll</b> im Lotto gewonnen haben.</td></tr>
-<tr><td><b>wollen</b></td><td>claims (the person says it about himself – doubtful)</td><td>Er <b>will</b> perfekt Chinesisch sprechen. · Sie <b>will</b> nichts gesehen haben.</td></tr>
+<tr><td><b>wollen</b></td><td>claims (the person says it about themselves – doubtful)</td><td>Er <b>will</b> perfekt Chinesisch sprechen. · Sie <b>will</b> nichts gesehen haben.</td></tr>
 </table>
-<div class="tip warn">Careful: <i>Er <b>muss</b> zu Hause sein.</i> can mean “he has to be at home” (obligation) or “he must be at home” (assumption). The context decides. <i>Er <b>dürfte</b> zu Hause sein</i> is always an assumption.</div>
+<div class="tip warn">Careful: <i>Er <b>muss</b> zu Hause sein.</i> can mean “he has to be at home” (obligation) or “he must be at home” (assumption). The context decides. <i>Er <b>dürfte</b> zu Hause sein</i> is an assumption. (<i>dürfte</i> can also be the Konjunktiv II of dürfen, „would be allowed“: <i>Wenn er dürfte, käme er mit.</i>)</div>
 `,
   examples: [
     ["Ich <b>werde</b> dir nächste Woche <b>schreiben</b>.", "I'll write to you next week.", "future"],
@@ -610,9 +613,9 @@ window.TOPICS.push(
   summary: "da, zumal, sodass, indem, falls, wohingegen, obgleich – and their prepositional twins.",
   rules: `
 <h3>Connectors by meaning</h3>
-<p>At B2 you are expected to express relations precisely and vary your language. Each meaning can be expressed with a <b>conjunction</b> (verb at the end), an <b>adverb</b> (position 1, verb follows) or a <b>preposition</b> (+ noun).</p>
+<p>At B2 you are expected to express relations precisely and vary your language. Each meaning can be expressed with a <b>conjunction</b> (verb at the end), an <b>adverb</b> (if it is in position 1, the verb follows) or a <b>preposition</b> (+ noun).</p>
 <table>
-<tr><th>Meaning</th><th>Conjunction (verb at end)</th><th>Adverb (position 1)</th><th>Preposition + noun</th></tr>
+<tr><th>Meaning</th><th>Conjunction (verb at end)</th><th>Adverb (position 1 or middle)</th><th>Preposition + noun</th></tr>
 <tr><td><b>cause</b> (kausal)</td><td>weil, da, zumal</td><td>nämlich (middle), denn (pos. 0)</td><td>wegen, aufgrund (Gen.), aus (Dat.: aus Angst), vor (Dat.: vor Freude)</td></tr>
 <tr><td><b>consequence</b> (konsekutiv)</td><td>sodass, so … dass</td><td>deshalb, daher, folglich, infolgedessen</td><td>infolge (Gen.)</td></tr>
 <tr><td><b>concession</b> (konzessiv)</td><td>obwohl, obgleich, auch wenn, wenngleich</td><td>trotzdem, dennoch, allerdings</td><td>trotz (Gen.), ungeachtet (Gen.)</td></tr>
@@ -624,12 +627,12 @@ window.TOPICS.push(
 <h3>Key differences</h3>
 <table>
 <tr><th>Pair</th><th>Difference</th><th>Example</th></tr>
-<tr><td>weil / da</td><td><b>da</b>: the reason is known; often at the beginning</td><td><b>Da</b> du ja schon Bescheid weißt, muss ich nichts erklären.</td></tr>
+<tr><td>weil / da</td><td><b>da</b>: often for a reason the listener already knows; often at the beginning (a tendency – in many sentences both are possible)</td><td><b>Da</b> du ja schon Bescheid weißt, muss ich nichts erklären.</td></tr>
 <tr><td>zumal</td><td>adds a further, stronger reason (especially since)</td><td>Ich bleibe zu Hause, <b>zumal</b> es auch noch regnet.</td></tr>
 <tr><td>sodass / so … dass</td><td>consequence; <i>so</i> stands before the adjective</td><td>Es regnete stark, <b>sodass</b> das Spiel ausfiel. · Es war <b>so</b> laut, <b>dass</b> ich nichts hörte.</td></tr>
 <tr><td>indem</td><td>answers <b>Wie?</b> (by doing)</td><td>Man lernt eine Sprache am besten, <b>indem</b> man sie spricht.</td></tr>
 <tr><td>falls / sofern</td><td>falls = in case; sofern = provided that</td><td><b>Falls</b> du Hilfe brauchst, ruf mich an. · <b>Sofern</b> das Wetter mitspielt, grillen wir.</td></tr>
-<tr><td>während / wohingegen</td><td>contrast (not time!)</td><td>Mein Bruder liebt Sport, <b>während</b> ich lieber lese.</td></tr>
+<tr><td>während / wohingegen</td><td>here: contrast, not time</td><td>Mein Bruder liebt Sport, <b>während</b> ich lieber lese.</td></tr>
 <tr><td>trotzdem / dennoch</td><td>same meaning, dennoch is more formal</td><td>Das Risiko war groß. <b>Dennoch</b> wagten sie es.</td></tr>
 </table>
 <h3>Typical transformations (exam!)</h3>
@@ -642,7 +645,7 @@ window.TOPICS.push(
 <tr><td><b>Falls</b> es <b>brennt</b>, …</td><td><b>Im Falle eines</b> Brandes … / <b>Bei</b> Feuer …</td></tr>
 <tr><td><b>Wenn</b> man keine Hilfe <b>hat</b>, …</td><td><b>Ohne</b> Hilfe …</td></tr>
 </table>
-<div class="tip">Writing tip for B2: use 2–3 different connectors per paragraph (<i>zudem, darüber hinaus, allerdings, folglich, im Gegensatz dazu</i>). Examiners explicitly rate how well sentences are linked.</div>
+<div class="tip">Writing tip: vary your connectors (<i>zudem, darüber hinaus, allerdings, folglich, im Gegensatz dazu</i>) instead of repeating the same one. Precise links make an argument easier to follow.</div>
 `,
   examples: [
     ["<b>Da</b> ich kein Auto habe, fahre ich mit dem Rad zur Arbeit.", "As I don't have a car, I cycle to work."],

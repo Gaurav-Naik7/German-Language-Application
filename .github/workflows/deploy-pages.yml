@@ -1,18 +1,20 @@
 name: Deploy to GitHub Pages
 
+# Order: all checks (test.yml) → build the site folder → fill in keys and details from
+# repository secrets/variables → check the finished site (scripts/verify-site.js) →
+# upload Pro content to Firestore → publish. If any step fails, nothing is published.
 on:
   push:
     branches: [master]
   workflow_dispatch:
 
+# Least privilege: read-only by default; only the deploy job may publish to Pages.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false # never stop a deploy half-way (Pro content uploaded, site not yet)
 
 jobs:
   test:
@@ -21,28 +23,41 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      # Pro content (pro-content/) is never part of the site: it goes to Firestore,
-      # where only signed-in users can read it. Uploaded before the site is deployed,
-      # so the new site never asks for content that is not there yet.
-      - name: Upload Pro content to Firestore
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: node scripts/upload-pro-content.js
-
+      # Only the public files. Pro content (pro-content/) is never part of the site: it goes
+      # to Firestore, where the security rules let only signed-in users read it.
       - name: Build site folder
         run: |
           mkdir _site
           cp -r index.html css js _site/
+          rm -f _site/js/firebase-config.js
+
+      # Privacy Policy: the operator details come from repository variables
+      # (not secrets: they are public on the page). See scripts/inject-legal.js.
+      - name: Add Privacy Policy
+        env:
+          OPERATOR_NAME: ${{ vars.OPERATOR_NAME }}
+          OPERATOR_ADDRESS: ${{ vars.OPERATOR_ADDRESS }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+        run: |
+          cp privacy.html _site/
+          node scripts/inject-legal.js _site
 
       - name: Inject Cloudflare Analytics token
         env:
@@ -52,6 +67,7 @@ jobs:
             echo "::error::Repository secret CF_ANALYTICS_TOKEN is not set"
             exit 1
           fi
+          case "$CF_ANALYTICS_TOKEN" in *[!A-Za-z0-9]*) echo "::error::CF_ANALYTICS_TOKEN has unexpected characters"; exit 1;; esac
           sed -i "s/__CF_ANALYTICS_TOKEN__/${CF_ANALYTICS_TOKEN}/" _site/index.html
           grep -q "$CF_ANALYTICS_TOKEN" _site/index.html
 
@@ -76,8 +92,18 @@ jobs:
             exit 1
           fi
           printf 'window.FIREBASE_CONFIG = %s;\n' "$FIREBASE_CONFIG" > _site/js/firebase-config.js
-          node -e "global.window={};require('./_site/js/firebase-config.js');if(!window.FIREBASE_CONFIG||!window.FIREBASE_CONFIG.apiKey)process.exit(1)" \
-            || { echo "::error::FIREBASE_CONFIG is not a valid config object"; exit 1; }
+
+      # Last check of exactly what will be published: only public files, no Pro content,
+      # every placeholder filled in, valid Firebase config, no keys. Fails the deploy otherwise.
+      - name: Check the built site
+        run: node scripts/verify-site.js _site
+
+      # Uploaded before the site is published, so the new site never asks for content
+      # that is not there yet.
+      - name: Upload Pro content to Firestore
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/upload-pro-content.js
 
       - uses: actions/configure-pages@v5
 

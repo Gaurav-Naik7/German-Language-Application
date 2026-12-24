@@ -256,7 +256,7 @@ window.TOPICS.push(
 <table>
 <tr><th>Situation</th><th>Tense</th><th>Example</th></tr>
 <tr><td>Written texts: stories, reports, newspapers, books</td><td>Präteritum</td><td>Der Prinz <b>ritt</b> in den Wald und <b>fand</b> ein Schloss.</td></tr>
-<tr><td>Speaking, e-mails, messages</td><td>Perfekt</td><td>Ich <b>habe</b> gestern einen Film <b>gesehen</b>.</td></tr>
+<tr><td>Speaking, e-mails, messages</td><td>mostly Perfekt (in northern Germany the Präteritum is also common in speech)</td><td>Ich <b>habe</b> gestern einen Film <b>gesehen</b>.</td></tr>
 <tr><td>sein, haben, modal verbs, es gibt – also in speech</td><td>Präteritum</td><td>Ich <b>war</b> müde. Er <b>hatte</b> Zeit. Wir <b>mussten</b> warten. Es <b>gab</b> keine Tickets.</td></tr>
 </table>
 <h3>Regular verbs: stem + -te</h3>
@@ -269,7 +269,7 @@ window.TOPICS.push(
 <tr><td>ihr</td><td>-tet</td><td>machtet</td><td>arbeitetet</td><td>wohntet</td></tr>
 <tr><td>sie/Sie</td><td>-ten</td><td>machten</td><td>arbeiteten</td><td>wohnten</td></tr>
 </table>
-<p class="small">Stems ending in -t / -d add <b>-e-</b>: arbeit<b>e</b>te, red<b>e</b>te. <b>ich and er/sie/es are always identical</b> in the Präteritum.</p>
+<p class="small">Stems ending in -t / -d, or in a consonant + m/n, add <b>-e-</b>: arbeit<b>e</b>te, red<b>e</b>te, öffn<b>e</b>te, regn<b>e</b>te. <b>ich and er/sie/es are always identical</b> in the Präteritum.</p>
 <h3>Irregular verbs: new stem, no -te</h3>
 <table>
 <tr><th></th><th>Ending</th><th>gehen → ging</th><th>sein → war</th><th>haben → hatte</th></tr>
@@ -378,7 +378,7 @@ window.TOPICS.push(
 <h3>The noun gets -s or -es (masculine and neuter only)</h3>
 <table>
 <tr><th>Ending</th><th>When</th><th>Examples</th></tr>
-<tr><td>-es</td><td>one-syllable nouns, nouns ending in -s, -ß, -x, -z, -sch</td><td>des Mann<b>es</b>, des Hauses, des Fußes, des Tisch<b>es</b></td></tr>
+<tr><td>-es</td><td>after -s, -ß, -x, -z always; after -sch and in one-syllable nouns usually (-s is also possible: des Tischs)</td><td>des Mann<b>es</b>, des Hauses, des Fußes, des Tisch<b>es</b></td></tr>
 <tr><td>-s</td><td>nouns with several syllables, nouns ending in a vowel</td><td>des Lehrer<b>s</b>, des Computer<b>s</b>, des Auto<b>s</b>, des Zimmer<b>s</b></td></tr>
 <tr><td>-(e)n</td><td>n-nouns</td><td>des Student<b>en</b>, des Kollege<b>n</b>, des Herr<b>n</b>, des Name<b>ns</b></td></tr>
 <tr><td>no ending</td><td>feminine nouns and plurals</td><td>der Frau, der Stadt, der Kinder</td></tr>
@@ -602,7 +602,7 @@ window.TOPICS.push(
 <tr><td>ihr</td><td>wär(e)t</td><td>hättet</td><td>könntet</td><td>müsstet</td><td>dürftet</td><td>solltet</td><td>wolltet</td></tr>
 <tr><td>sie/Sie</td><td>wären</td><td>hätten</td><td>könnten</td><td>müssten</td><td>dürften</td><td>sollten</td><td>wollten</td></tr>
 </table>
-<p class="small">Formation: Präteritum + umlaut (war → wäre, hatte → hätte, konnte → könnte). <i>sollen</i> and <i>wollen</i> have no umlaut. Common in written German: <i>käme</i> (kommen), <i>ginge</i> (gehen), <i>wüsste</i> (wissen), <i>gäbe</i> (geben), <i>bräuchte</i> (brauchen).</p>
+<p class="small">Formation: Präteritum + umlaut (war → wäre, hatte → hätte, konnte → könnte). <i>sollen</i> and <i>wollen</i> have no umlaut. Some other verbs have their own forms too: <i>wüsste</i> (wissen) and <i>gäbe</i> (geben) are used in all styles; <i>käme</i> (kommen) and <i>ginge</i> (gehen) mostly in writing. <i>bräuchte</i> (brauchen) is very common in speech but counts as colloquial.</p>
 
 <h3>Unreal conditions with wenn</h3>
 <table>
@@ -684,7 +684,7 @@ window.TOPICS.push(
 <tr><th>Active (who does it?)</th><th>Passive (what happens?)</th></tr>
 <tr><td><u>Der Mechaniker</u> repariert <u>das Auto</u>.</td><td><u>Das Auto</u> <b>wird</b> (vom Mechaniker) <b>repariert</b>.</td></tr>
 </table>
-<p>The <b>accusative object</b> of the active sentence becomes the <b>subject</b> (nominative) of the passive sentence. The person who acts is often not mentioned; if needed: <b>von + dative</b> (persons), <b>durch + accusative</b> (means, causes).</p>
+<p>The <b>accusative object</b> of the active sentence becomes the <b>subject</b> (nominative) of the passive sentence. The person who acts is often not mentioned; if needed: <b>von + dative</b> for the doer (usually a person or an organisation), <b>durch + accusative</b> for a means or a cause. With natural forces both are used: <i>vom Sturm / durch den Sturm zerstört</i>.</p>
 <h3>Forms in all tenses (werden + participle)</h3>
 <table>
 <tr><th>Tense</th><th>Form</th><th>Example</th></tr>
@@ -730,7 +730,7 @@ window.TOPICS.push(
     ["Amerika <b>wurde</b> 1492 von Kolumbus <b>entdeckt</b>.", "America was discovered by Columbus in 1492.", "von + Dativ"],
     ["Bei dem Unfall <b>wurden</b> drei Menschen <b>verletzt</b>.", "Three people were injured in the accident."],
     ["Zuerst <b>werden</b> die Zwiebeln <b>geschnitten</b>.", "First the onions are chopped.", "recipe"],
-    ["Am Sonntag <b>wird</b> in Deutschland nicht <b>gearbeitet</b>.", "People don't work on Sundays in Germany.", "impersonal passive"],
+    ["Am Sonntag <b>wird</b> in unserer Firma nicht <b>gearbeitet</b>.", "Nobody works at our company on Sundays.", "impersonal passive"],
     ["Der Patient <b>ist</b> gestern <b>operiert worden</b>.", "The patient was operated on yesterday."],
     ["Die Straße <b>wurde</b> durch den Sturm <b>zerstört</b>.", "The road was destroyed by the storm.", "durch + Akk. (cause)"]
   ],
@@ -785,7 +785,7 @@ window.TOPICS.push(
   summary: "Ich habe keine Lust, zu kochen. Ich lerne, um in Wien zu studieren.",
   rules: `
 <h3>Infinitive clauses with zu</h3>
-<p>Many verbs, adjectives and nouns are followed by an infinitive clause with <b>zu</b>. The infinitive with <i>zu</i> goes to the <b>end</b>. The subject is the same as in the main clause (or general).</p>
+<p>Many verbs, adjectives and nouns are followed by an infinitive clause with <b>zu</b>. The infinitive with <i>zu</i> goes to the <b>end</b>. The infinitive has no subject of its own: the doer is usually the subject of the main clause (<i>Ich versuche, … zu …</i>); with verbs like <i>bitten, erlauben, raten, empfehlen</i> it is the object (<i>Ich bitte <b>dich</b>, pünktlich zu sein.</i>); after <i>es ist + adjective</i> it is often people in general.</p>
 <table>
 <tr><th>After …</th><th>Typical words</th><th>Example</th></tr>
 <tr><td>verbs</td><td>anfangen, aufhören, beginnen, vergessen, versuchen, vorhaben, planen, sich freuen, hoffen, empfehlen, erlauben, verbieten, bitten, raten</td><td>Ich <b>versuche</b>, jeden Tag Deutsch <b>zu sprechen</b>.</td></tr>
@@ -799,7 +799,7 @@ window.TOPICS.push(
 <tr><td>separable</td><td>prefix + <b>zu</b> + verb (one word)</td><td>Vergiss nicht, das Licht <b>auszumachen</b>. · Ich habe vor, früh <b>aufzustehen</b>.</td></tr>
 <tr><td>with modal / Perfekt (B2)</td><td>… zu + modal / haben</td><td>Ich hoffe, dich bald sehen <b>zu können</b>. · Er behauptet, das nicht gewusst <b>zu haben</b>.</td></tr>
 </table>
-<div class="tip warn">No <b>zu</b> after modal verbs, <i>werden, lassen</i>, and verbs of perception (<i>sehen, hören</i>) or <i>gehen, lernen, bleiben</i> + infinitive: <i>Ich <b>kann</b> schwimmen. Ich <b>gehe</b> einkaufen. Ich <b>lasse</b> mein Auto reparieren.</i></div>
+<div class="tip warn">No <b>zu</b> after modal verbs, <i>werden, lassen</i>, and verbs of perception (<i>sehen, hören</i>) or <i>gehen, bleiben</i> + infinitive, and <i>lernen</i> with a short infinitive (but: <i>Ich lerne, mich besser zu konzentrieren.</i>): <i>Ich <b>kann</b> schwimmen. Ich <b>gehe</b> einkaufen. Ich <b>lasse</b> mein Auto reparieren.</i></div>
 <h3>Purpose: um … zu and damit</h3>
 <table>
 <tr><th>Structure</th><th>When</th><th>Example</th></tr>

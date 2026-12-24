@@ -33,7 +33,8 @@ describe('exercise items (engines.js)', () => {
   });
 
   test('itemPrompt', () => {
-    assert.equal(DL.itemPrompt({ order: 'x', en: 'Today' }), '🧩 Today');
+    assert.equal(DL.itemPrompt({ order: 'x', en: 'Today' }), 'Today');
+    assert.equal(DL.itemPrompt({ order: 'x' }), 'Build the sentence');
     assert.equal(DL.itemPrompt({ q: 'Frage?', o: ['a'] }), 'Frage?');
   });
 });
@@ -162,13 +163,6 @@ describe('exam scores (exam.js)', () => {
     }
   });
 
-  test('examFormat describes all four modules of each level', () => {
-    const { DL } = loadApp();
-    for (const L of DL.LEVELS) {
-      assert.deepEqual(plain(DL.examFormat(L.id).map(f => f.m.id)), ['lesen', 'hoeren', 'schreiben', 'sprechen']);
-    }
-    assert.deepEqual(plain(DL.examFormat('C2')), []);
-  });
 });
 
 describe('readiness and today\'s plan (plan.js)', () => {

@@ -7,7 +7,7 @@ window.EXAMS.A1 = {
   level: "A1", set: 1,
   title: "Übungstest A1 · Satz 1",
   pass: 60,
-  intro: "Four modules like the real A1 exam: Hören (~20 min), Lesen (25 min), Schreiben (20 min), Sprechen (~15 min, in a group). Topics: everyday life, family, shopping, time, travel, housing.",
+  intro: "Four modules: Hören (~20 min), Lesen (25 min), Schreiben (20 min), Sprechen (~15 min, in a group). Topics: everyday life, family, shopping, time, travel, housing.",
   tips: [
     "<b>Hören:</b> read the questions <i>before</i> you listen. In Teil 2 you hear each text only <b>once</b>.",
     "<b>Lesen:</b> you don't need to understand every word. Look for the key information (time, place, price).",
@@ -137,7 +137,7 @@ window.EXAMS.A1 = {
   /* ---------------------------------------------------------- SPRECHEN */
   sprechen: {
     title: "Sprechen", time: 15,
-    intro: "In the real exam you speak in a small group. Here you practise alone: prepare, speak, record yourself, then compare with the model.",
+    intro: "You practise alone: prepare, speak, record yourself, then compare with the model.",
     parts: [
       { title: "Teil 1 · Sich vorstellen", type: "speak", prep: 1, talk: 1,
         task: "Stellen Sie sich vor. Sprechen Sie über diese Punkte. Danach buchstabieren Sie Ihren Namen und sagen Ihre Telefonnummer.",

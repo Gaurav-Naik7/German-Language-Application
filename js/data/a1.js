@@ -23,7 +23,7 @@ window.TOPICS.push(
 {
   id: "articles", level: "A1", icon: "📦",
   title: "Nouns, Gender & Articles",
-  summary: "der, die, das: every German noun has a gender. Learn the patterns that give it away.",
+  summary: "der, die, das: every German noun has a gender. Learn the endings that often give it away.",
   rules: `
 <h3>Three genders, capital letters</h3>
 <p>Every German noun is <b>masculine</b>, <b>feminine</b> or <b>neuter</b> and is written with a <b>capital letter</b>, also in the middle of a sentence: <i>Ich trinke einen Kaffee.</i> The gender belongs to the word, not to the thing. A table is masculine (<i>der Tisch</i>), a lamp feminine (<i>die Lampe</i>), a girl neuter (<i>das Mädchen</i>). So: <b>always learn a noun together with its article and plural</b>.</p>
@@ -34,7 +34,7 @@ window.TOPICS.push(
 <tr><td><b>Negative</b> (no / not a)</td><td>kein Mann</td><td>keine Frau</td><td>kein Kind</td><td>keine Kinder</td></tr>
 <tr><td><b>Pronoun</b> (he/she/it)</td><td>er</td><td>sie</td><td>es</td><td>sie (they)</td></tr>
 </table>
-<div class="tip">Use the <b>definite article</b> for something known or unique (<i>Die Sonne scheint.</i>), the <b>indefinite article</b> for something new or one of many (<i>Da ist ein Café.</i>). Professions, nationalities and many uncountable things need <b>no article</b>: <i>Ich bin Lehrerin. Er ist Spanier. Ich trinke Wasser.</i></div>
+<div class="tip">Use the <b>definite article</b> for something known or unique (<i>Die Sonne scheint.</i>), the <b>indefinite article</b> for something new or one of many (<i>Da ist ein Café.</i>). Professions and nationalities after <i>sein / werden</i>, and many uncountable things, need <b>no article</b>: <i>Ich bin Lehrerin. Er ist Spanier. Ich trinke Wasser.</i> With an adjective the article comes back: <i>Sie ist eine gute Lehrerin.</i></div>
 
 <h3>The pronoun follows the grammatical gender</h3>
 <p>When you replace a noun with a pronoun, use <b>er / sie / es</b> according to the article, not according to the thing:</p>
@@ -46,17 +46,25 @@ window.TOPICS.push(
 <tr><td>die Bücher</td><td>sie</td><td>Die Bücher sind teuer. <b>Sie</b> kosten 30 Euro.</td></tr>
 </table>
 
-<h3>Endings that reveal the gender</h3>
+<h3>Endings that point to the gender</h3>
+<p>Some endings are <b>almost always</b> right. Others are only <b>tendencies</b>: right more often than not, but with many exceptions. Use them to make a good guess, and still learn every noun with its article.</p>
 <table>
+<tr><th colspan="3">Almost always (very few exceptions)</th></tr>
 <tr><th>der (masculine)</th><th>die (feminine)</th><th>das (neuter)</th></tr>
-<tr><td>-er for people and tools: der Lehrer, der Computer</td><td>-ung: die Zeitung, die Wohnung</td><td>-chen, -lein (small things): das Mädchen, das Büchlein</td></tr>
-<tr><td>-ling: der Frühling, der Schmetterling</td><td>-heit, -keit: die Freiheit, die Möglichkeit</td><td>-ment: das Dokument, das Instrument</td></tr>
-<tr><td>-ismus: der Tourismus</td><td>-schaft: die Freundschaft</td><td>-um: das Museum, das Zentrum</td></tr>
-<tr><td>-ig, -or: der Honig, der Motor</td><td>-ion, -tät: die Nation, die Universität</td><td>-o (often): das Auto, das Kino, das Büro</td></tr>
-<tr><td>days, months, seasons: der Montag, der Mai, der Winter</td><td>-ie, -ik, -ei, -ur: die Energie, die Musik, die Bäckerei, die Natur</td><td>verbs used as nouns: das Essen, das Schwimmen</td></tr>
-<tr><td>weather, directions: der Regen, der Schnee, der Norden</td><td>most nouns ending in -e: die Lampe, die Straße, die Tasche</td><td>colours and languages as nouns: das Blau, das Deutsch</td></tr>
-<tr><td>male persons and animals: der Vater, der Hund</td><td>female persons: die Mutter, die Tochter</td><td>young beings: das Kind, das Baby, das Kalb</td></tr>
+<tr><td>-ling: der Frühling, der Schmetterling</td><td>-ung: die Zeitung, die Wohnung</td><td>-chen, -lein: das Mädchen, das Büchlein</td></tr>
+<tr><td>-ismus: der Tourismus</td><td>-heit, -keit, -schaft: die Freiheit, die Möglichkeit, die Freundschaft</td><td>verbs used as nouns: das Essen, das Schwimmen</td></tr>
+<tr><td>days, months, seasons: der Montag, der Mai, der Winter</td><td>-tät, -tion, -sion: die Universität, die Nation, die Diskussion</td><td>colours and languages as nouns: das Blau, das Deutsch</td></tr>
+<tr><td>compass points: der Norden, der Süden</td><td>-ei as a suffix: die Bäckerei, die Polizei</td><td></td></tr>
 </table>
+<table>
+<tr><th colspan="3">Often (helpful tendencies with many exceptions)</th></tr>
+<tr><th>der (masculine)</th><th>die (feminine)</th><th>das (neuter)</th></tr>
+<tr><td>-er for people and tools: der Lehrer, der Computer <small>(but: die Mutter, die Butter, das Fenster, das Zimmer)</small></td><td>most nouns ending in -e: die Lampe, die Straße <small>(but: der Junge, der Name, der Käse, das Auge, das Ende)</small></td><td>-ment: das Dokument, das Instrument <small>(but: der Moment, der Zement)</small></td></tr>
+<tr><td>-ig, -or: der Honig, der Motor <small>(but: das Labor, das Tor)</small></td><td>-ie, -ik, -ur: die Energie, die Musik, die Natur <small>(but: das Genie, das Abitur)</small></td><td>-um: das Museum, das Zentrum <small>(but: der Irrtum, der Reichtum)</small></td></tr>
+<tr><td>weather words: der Regen, der Schnee, der Wind <small>(but: das Wetter, das Gewitter, die Wolke)</small></td><td>female persons: die Mutter, die Tochter <small>(but: das Mädchen)</small></td><td>-o: das Auto, das Kino, das Büro <small>(but: der Euro, die Disco)</small></td></tr>
+<tr><td>male persons: der Vater, der Onkel</td><td></td><td>young beings: das Kind, das Baby, das Kalb <small>(but: der Säugling)</small></td></tr>
+</table>
+<p class="small">Animals usually have one fixed gender for the whole species, whatever the sex of the animal: <i>der Hund, die Katze, das Pferd</i>.</p>
 
 <h3>Compound nouns</h3>
 <p>German builds long words by joining nouns. The <b>last word decides the gender</b> (and the plural):</p>
@@ -73,7 +81,7 @@ window.TOPICS.push(
 `,
   examples: [
     ["<b>Der</b> Kaffee ist heiß.", "The coffee is hot."],
-    ["<b>Die</b> Wohnung hat drei Zimmer.", "The flat has three rooms.", "-ung → always feminine"],
+    ["<b>Die</b> Wohnung hat drei Zimmer.", "The flat has three rooms.", "-ung → feminine"],
     ["<b>Das</b> Mädchen heißt Lena.", "The girl is called Lena.", "-chen → always neuter"],
     ["Da ist <b>ein</b> Park. <b>Der</b> Park ist sehr groß.", "There is a park. The park is very big.", "first mention: ein · after that: der"],
     ["Ich habe <b>eine</b> Idee!", "I have an idea!"],
@@ -93,7 +101,7 @@ window.TOPICS.push(
     { q: "Das ist ___ Buch.", o: ["ein", "eine", "einer"], e: "das Buch → ein Buch." },
     { q: "Which article do ALL plural nouns use (nominative)?", o: ["die", "der", "das", "den"], e: "In the nominative plural every gender uses die." },
     { q: "Der Tisch ist neu. ___ ist sehr schön.", o: ["Er", "Sie", "Es"], e: "der Tisch → er." },
-    { q: "___ Museum ist heute geschlossen.", o: ["Das", "Der", "Die"], e: "-um → neuter." }
+    { q: "___ Museum ist heute geschlossen.", o: ["Das", "Der", "Die"], e: "-um usually → neuter: das Museum." }
   ],
   medium: [
     { q: "___ Universität ist sehr groß.", a: ["Die"], e: "-tät → feminine." },
@@ -155,9 +163,9 @@ window.TOPICS.push(
 <tr><td>ihr</td><td>-t</td><td>macht</td><td>wohnt</td><td>arbeit<b>e</b>t</td><td>heißt</td></tr>
 <tr><td>sie/Sie</td><td>-en</td><td>machen</td><td>wohnen</td><td>arbeiten</td><td>heißen</td></tr>
 </table>
-<p class="small">* Stems ending in <b>-t, -d</b> or consonant + <b>m/n</b> add an extra <b>-e-</b>: du arbeitest, er findet, es regnet, du öffnest (but not after l/r: du lernst, du filmst).<br>
+<p class="small">* Stems ending in <b>-t, -d</b> or consonant + <b>m/n</b> add an extra <b>-e-</b>: du arbeitest, er findet, es regnet, du öffnest (but not after l/r: du lernst, du filmst). Verbs with a vowel change in du/er add no -e-: halten → du hältst, er hält.<br>
 ** Stems ending in <b>-s, -ß, -z, -x</b> only add <b>-t</b> for du: du heißt, du tanzt, du reist.<br>
-Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wandern; ich samm<b>le</b> (the e drops).</p>
+Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wandern. With ich, -eln verbs drop the e: ich samm<b>le</b> (-ern verbs usually keep it: ich wandere).</p>
 
 <h3>Stem-changing verbs: only du and er/sie/es change!</h3>
 <table>
@@ -275,7 +283,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
   summary: "The verb is always in position 2 – and how to ask W-questions and yes/no questions.",
   rules: `
 <h3>Statements: the verb is in position 2</h3>
-<p>In a German main clause the <b>conjugated verb is always the second element</b>. Position 1 can be the subject, a time, a place or an object. If something other than the subject comes first, the <b>subject moves behind the verb</b> (inversion).</p>
+<p>In a German main clause the <b>conjugated verb is always the second element</b>. Position 1 can be the subject, a time, a place or an object. If something other than the subject comes first, the <b>subject moves behind the verb</b> (inversion), usually directly after it.</p>
 <table>
 <tr><th>Position 1</th><th>Position 2 (verb)</th><th>Subject</th><th>Rest</th></tr>
 <tr><td>Ich</td><td><b>fahre</b></td><td>–</td><td>morgen nach Berlin.</td></tr>
@@ -297,6 +305,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 <h3>Order in the middle: Time – Manner – Place (TeKaMoLo)</h3>
 <p>In the middle field information usually comes in this order: <b>te</b>mporal (when?) – <b>ka</b>usal (why?) – <b>mo</b>dal (how?) – <b>lo</b>kal (where?).</p>
 <p class="formula">Ich fahre <u>morgen</u> (when) <u>wegen der Arbeit</u> (why) <u>mit dem Zug</u> (how) <u>nach Hamburg</u> (where).</p>
+<div class="tip"><b>A guideline, not a rule:</b> TeKaMoLo describes the most neutral order. Speakers change it to stress something (what comes later gets more weight), and pronouns usually come before all of these parts.</div>
 
 <h3>Yes/no questions: verb first</h3>
 <table>
@@ -421,12 +430,12 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 <tr><th>Position of nicht</th><th>Example</th></tr>
 <tr><td>at the end of the clause (negating the whole action)</td><td>Ich komme heute <b>nicht</b>. · Ich kenne den Mann <b>nicht</b>.</td></tr>
 <tr><td>before adjectives and adverbs</td><td>Das Essen ist <b>nicht</b> gut. · Er fährt <b>nicht</b> schnell.</td></tr>
-<tr><td>before prepositional phrases and places</td><td>Ich wohne <b>nicht</b> in Berlin. · Er denkt <b>nicht</b> an mich.</td></tr>
+<tr><td>before places, directions and prepositional objects (wohnen in, fahren nach, denken an)</td><td>Ich wohne <b>nicht</b> in Berlin. · Er denkt <b>nicht</b> an mich.</td></tr>
 <tr><td>before the second part of the verb (bracket)</td><td>Ich habe das <b>nicht</b> gesehen. · Ich rufe dich <b>nicht</b> an. · Ich kann <b>nicht</b> kommen.</td></tr>
 <tr><td>before a specific word (contrast, with sondern)</td><td><b>Nicht</b> ich, sondern du! · Ich trinke <b>nicht</b> Tee, sondern Kaffee.</td></tr>
-<tr><td>after definite time expressions</td><td>Ich arbeite morgen <b>nicht</b>.</td></tr>
+<tr><td>after definite time expressions</td><td>Ich arbeite morgen <b>nicht</b>. · Ich arbeite am Montag <b>nicht</b>.</td></tr>
 </table>
-<div class="tip">Quick test: could you say <b>ein</b> or nothing before the noun? → <b>kein</b>. Is there <b>der/die/das, mein…</b> or no noun at all? → <b>nicht</b>.</div>
+<div class="tip"><b>Quick check (works in most cases):</b> could you say <b>ein</b> or nothing before the noun? → <b>kein</b>. Is there <b>der/die/das, mein…</b> or no noun at all? → <b>nicht</b>. To correct one word with <i>sondern</i>, <b>nicht</b> is also possible before a noun without article: <i>Ich trinke nicht Tee, sondern Kaffee.</i></div>
 
 <h3>Other negative words</h3>
 <table>
@@ -513,7 +522,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 <h3>Nominative and accusative</h3>
 <p>The <b>nominative</b> is the subject: who or what <i>does</i> something (<b>Wer? Was?</b>). The <b>accusative</b> is the direct object: who or what the action is done <i>to</i> (<b>Wen? Was?</b>).</p>
 <p class="formula"><u>Der Mann</u> (Nom.) kauft <u>einen Apfel</u> (Akk.). – Wer kauft? Der Mann. Was kauft er? Einen Apfel.</p>
-<h3>Only the masculine changes!</h3>
+<h3>Articles: only the masculine changes</h3>
 <table>
 <tr><th></th><th>Masculine</th><th>Feminine</th><th>Neuter</th><th>Plural</th></tr>
 <tr><td>Nominative</td><td>der / ein / kein / mein</td><td>die / eine</td><td>das / ein</td><td>die / – / keine</td></tr>
@@ -626,10 +635,10 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 <table>
 <tr><th>Pattern</th><th>Dictionary</th><th>Typical for</th><th>Examples</th></tr>
 <tr><td>-e (often with umlaut)</td><td>-e / ¨-e</td><td>many masculine and one-syllable nouns</td><td>der Tisch → die Tisch<b>e</b>, der Stuhl → die St<b>ü</b>hl<b>e</b>, die Stadt → die St<b>ä</b>dt<b>e</b></td></tr>
-<tr><td>-(e)n</td><td>-n / -en</td><td>almost all feminine nouns; n-nouns</td><td>die Lampe → die Lampe<b>n</b>, die Frau → die Frau<b>en</b>, die Zeitung → die Zeitung<b>en</b></td></tr>
+<tr><td>-(e)n</td><td>-n / -en</td><td>most feminine nouns (but: die Stadt → die Städte, die Hand → die Hände); n-nouns</td><td>die Lampe → die Lampe<b>n</b>, die Frau → die Frau<b>en</b>, die Zeitung → die Zeitung<b>en</b></td></tr>
 <tr><td>-er (with umlaut if possible)</td><td>¨-er</td><td>many neuter one-syllable nouns</td><td>das Kind → die Kind<b>er</b>, das Buch → die B<b>ü</b>ch<b>er</b>, das Haus → die H<b>ä</b>us<b>er</b></td></tr>
 <tr><td>no ending (sometimes umlaut)</td><td>- / ¨-</td><td>masculine/neuter in -er, -el, -en, -chen, -lein</td><td>der Lehrer → die Lehrer, das Zimmer → die Zimmer, der Vater → die V<b>ä</b>ter, das Mädchen → die Mädchen</td></tr>
-<tr><td>-s</td><td>-s</td><td>words from English/French, abbreviations, words ending in a vowel (not -e)</td><td>das Auto → die Auto<b>s</b>, das Handy → die Handy<b>s</b>, das Hotel → die Hotel<b>s</b>, der Opa → die Opa<b>s</b></td></tr>
+<tr><td>-s</td><td>-s</td><td>words from English/French, abbreviations, many words ending in a vowel other than -e (but: das Thema → die Themen)</td><td>das Auto → die Auto<b>s</b>, das Handy → die Handy<b>s</b>, das Hotel → die Hotel<b>s</b>, der Opa → die Opa<b>s</b></td></tr>
 </table>
 <h3>Helpful tendencies</h3>
 <ul>
@@ -645,7 +654,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 <h3>Nouns that are usually singular or usually plural</h3>
 <table>
 <tr><th>Only singular (uncountable)</th><th>Only plural</th></tr>
-<tr><td>die Milch, das Obst, das Gemüse, das Geld, die Butter, das Fleisch, der Zucker</td><td>die Eltern, die Geschwister, die Leute, die Ferien, die Lebensmittel, die Kosten</td></tr>
+<tr><td>die Milch, das Obst, das Gemüse, das Geld, die Butter, das Fleisch, der Zucker</td><td>die Eltern, die Geschwister, die Leute, die Ferien, die Kosten</td></tr>
 </table>
 <div class="tip warn">Two plurals, two meanings: <i>die Bank → die Bänke</i> (benches) / <i>die Banken</i> (banks, money). <i>das Wort → die Wörter</i> (single words) / <i>die Worte</i> (words of a speech).</div>
 `,
@@ -666,7 +675,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
     { q: "das Kind → die ___", o: ["Kinder", "Kinde", "Kinds", "Kindern"] },
     { q: "die Lampe → die ___", o: ["Lampen", "Lampes", "Lämpe", "Lampe"] },
     { q: "das Auto → die ___", o: ["Autos", "Auten", "Autoen", "Auto"] },
-    { q: "der Lehrer → die ___", o: ["Lehrer", "Lehrers", "Lehreren", "Lehrern"], e: "-er nouns: no ending." },
+    { q: "der Lehrer → die ___", o: ["Lehrer", "Lehrers", "Lehreren", "Lehrern"], e: "Masculine nouns in -er usually have no plural ending: der Lehrer → die Lehrer." },
     { q: "What is the plural article (nominative)?", o: ["die", "der", "den", "das"] },
     { q: "Ich habe zwei ___. (die Katze)", a: ["Katzen"] },
     { q: "Wir haben drei ___. (das Kind)", a: ["Kinder"] },
@@ -744,7 +753,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 <h3>Possessives standing alone</h3>
 <p>Without a noun, the possessive shows the gender with a strong ending: <i>Ist das dein Stift? – Ja, das ist <b>meiner</b>.</i> (der Stift) · <i>Das ist nicht mein Auto, <b>meins</b> ist blau.</i> (das Auto) · <i>Ist das deine Tasche? – Nein, <b>meine</b> ist rot.</i></p>
 <h3>Ownership with names</h3>
-<p>Names get an <b>-s</b> without apostrophe: <i><b>Peters</b> Auto, <b>Annas</b> Wohnung</i>. In spoken German people often say <i>das Auto <b>von</b> Peter</i>.</p>
+<p>Names get an <b>-s</b> without apostrophe: <i><b>Peters</b> Auto, <b>Annas</b> Wohnung</i>. Names ending in -s, -ß, -x or -z only get an apostrophe: <i>Hans' Auto</i>. In spoken German people often say <i>das Auto <b>von</b> Peter</i>.</p>
 `,
   examples: [
     ["Das ist <b>mein</b> Bruder und das ist <b>meine</b> Schwester.", "This is my brother and this is my sister."],
@@ -913,7 +922,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
   summary: "aufstehen, einkaufen, anrufen: the prefix jumps to the end of the sentence.",
   rules: `
 <h3>The prefix goes to the end</h3>
-<p>Many verbs have a <b>prefix</b> that separates in the present tense (and simple past) of main clauses. The prefix goes to the <b>end of the clause</b>; it is <b>stressed</b> when you speak: <i><b>AUF</b>stehen, <b>EIN</b>kaufen</i>.</p>
+<p>Many verbs have a <b>prefix</b> that separates in main clauses in the present tense, the simple past and the imperative. The prefix goes to the <b>end of the clause</b>; it is <b>stressed</b> when you speak: <i><b>AUF</b>stehen, <b>EIN</b>kaufen</i>.</p>
 <table>
 <tr><th>Infinitive</th><th>Meaning</th><th>Main clause</th></tr>
 <tr><td>aufstehen</td><td>get up</td><td>Ich <b>stehe</b> um 7 Uhr <b>auf</b>.</td></tr>
@@ -927,7 +936,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 </table>
 <h3>Common separable prefixes</h3>
 <table>
-<tr><th>Prefix</th><th>Idea</th><th>Verbs</th></tr>
+<tr><th>Prefix</th><th>Typical idea (not always)</th><th>Verbs</th></tr>
 <tr><td>ab-</td><td>away, off</td><td>abfahren, abholen, abwaschen</td></tr>
 <tr><td>an-</td><td>on, at</td><td>anrufen, anfangen, ankommen, anziehen</td></tr>
 <tr><td>auf-</td><td>up, open</td><td>aufstehen, aufmachen, aufräumen, aufhören</td></tr>
@@ -939,8 +948,10 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 <tr><td>zurück-</td><td>back</td><td>zurückkommen, zurückrufen, zurückgeben</td></tr>
 <tr><td>fern-, los-, weg-, statt-</td><td>various</td><td>fernsehen, losgehen, weggehen, stattfinden</td></tr>
 </table>
+<p class="small">The idea of a prefix helps, but it is not a rule: <i>aufhören</i> (stop) and <i>vorhaben</i> (plan) have little to do with „up“ or „before“. Learn each verb with its meaning.</p>
 <h3>Inseparable prefixes – they never separate</h3>
 <p><b>be-, emp-, ent-, er-, ge-, miss-, ver-, zer-</b> stay attached and are not stressed: <i>Ich <b>be</b>suche dich. Ich <b>ver</b>stehe das. Das Konzert <b>ge</b>fällt mir. Ich <b>er</b>zähle eine Geschichte.</i></p>
+<p>A few prefixes can be either, with different meanings: <b>durch-, über-, um-, unter-, wieder-</b>. <i>Er <b>zieht</b> nächste Woche <b>um</b>.</i> (moves house) – <i>Der Bus <b>umfährt</b> die Baustelle.</i> (drives around). Check the dictionary.</p>
 <h3>When the verb stays together</h3>
 <table>
 <tr><th>Situation</th><th>Example</th></tr>
@@ -1022,7 +1033,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 <h3>Three forms</h3>
 <table>
 <tr><th>Who?</th><th>How to build it</th><th>kommen</th><th>machen</th><th>warten</th></tr>
-<tr><td><b>du</b></td><td>du-form without <i>du</i> and without <i>-st</i></td><td>Komm!</td><td>Mach!</td><td>Warte!</td></tr>
+<tr><td><b>du</b></td><td>du-form without <i>du</i> and without the ending <i>-(e)st</i> (after s, ß, z only drop <i>-t</i>: du liest → Lies!)</td><td>Komm!</td><td>Mach!</td><td>Warte!</td></tr>
 <tr><td><b>ihr</b></td><td>ihr-form without <i>ihr</i></td><td>Kommt!</td><td>Macht!</td><td>Wartet!</td></tr>
 <tr><td><b>Sie</b></td><td>verb first + <i>Sie</i></td><td>Kommen Sie!</td><td>Machen Sie!</td><td>Warten Sie!</td></tr>
 <tr><td><b>wir</b> (let's)</td><td>verb first + <i>wir</i></td><td>Kommen wir!</td><td>Machen wir!</td><td>Warten wir!</td></tr>
@@ -1030,7 +1041,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 <h3>The du-form in detail</h3>
 <table>
 <tr><th>Rule</th><th>du-form</th><th>Imperative</th></tr>
-<tr><td>normal</td><td>du trinkst</td><td><b>Trink!</b> (Trinke! is old-fashioned)</td></tr>
+<tr><td>normal</td><td>du trinkst</td><td><b>Trink!</b> (Trinke! also exists but sounds formal or old-fashioned)</td></tr>
 <tr><td>stem ends in -t, -d, -ig, consonant + n</td><td>du wartest, du öffnest</td><td><b>Warte!</b> <b>Öffne!</b> (with -e)</td></tr>
 <tr><td>e → i / ie changes stay</td><td>du gibst, du nimmst, du liest</td><td><b>Gib!</b> <b>Nimm!</b> <b>Lies!</b></td></tr>
 <tr><td>a → ä changes are dropped</td><td>du fährst, du schläfst</td><td><b>Fahr!</b> <b>Schlaf!</b> (no umlaut)</td></tr>
@@ -1113,7 +1124,7 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 {
   id: "zeit", level: "A1", icon: "🕒",
   title: "Numbers, Time & Dates",
-  summary: "Numbers, prices, clock times, days, months and dates – essential for the A1 listening test.",
+  summary: "Numbers, prices, clock times, days, months and dates – essential for everyday conversations and listening.",
   rules: `
 <h3>Numbers</h3>
 <table>
@@ -1161,11 +1172,11 @@ Verbs in <b>-eln / -ern</b> have the ending -n for wir/sie: wir sammeln, sie wan
 <h3>Dates: ordinal numbers</h3>
 <table>
 <tr><th>Rule</th><th>Examples</th></tr>
-<tr><td>1–19: number + <b>-te</b></td><td>der zwei<b>te</b>, der vier<b>te</b>, der neunzehn<b>te</b> – irregular: der <b>erste</b>, der <b>dritte</b>, der <b>siebte</b>, der <b>achte</b></td></tr>
+<tr><td>1–19: number + <b>-te</b></td><td>der zwei<b>te</b>, der vier<b>te</b>, der neunzehn<b>te</b> – special forms: der <b>erste</b>, der <b>dritte</b>, der <b>siebte</b>, der <b>achte</b> (one t)</td></tr>
 <tr><td>from 20: number + <b>-ste</b></td><td>der zwanzig<b>ste</b>, der einunddreißig<b>ste</b></td></tr>
 <tr><td>Which date is it? (nominative)</td><td>Heute ist <b>der dritte</b> Mai. (3.5.)</td></tr>
 <tr><td>When? <b>am</b> + ordinal <b>-ten / -sten</b></td><td>Ich habe <b>am</b> zwölf<b>ten</b> März Geburtstag. · <b>am</b> ersten Januar</td></tr>
-<tr><td>Years</td><td>1998 = neunzehnhundertachtundneunzig · 2024 = zweitausendvierundzwanzig · <i>im Jahr 2024</i> or just <i>2024</i> (never *in 2024)</td></tr>
+<tr><td>Years</td><td>1998 = neunzehnhundertachtundneunzig · 2024 = zweitausendvierundzwanzig · <i>im Jahr 2024</i> or just <i>2024</i> (not *in 2024: that is an English pattern, not standard German)</td></tr>
 </table>
 `,
   examples: [

@@ -173,7 +173,7 @@ window.EXAMS['A2-2'] = {
   /* ---------------------------------------------------------- SPRECHEN */
   sprechen: {
     title: "Sprechen", time: 15,
-    intro: "In the real exam you speak with a partner. Here you practise both roles: prepare, speak, record and compare.",
+    intro: "You practise both roles: prepare, speak, record and compare.",
     parts: [
       { title: "Teil 1 · Fragen zur Person", type: "speak", prep: 1, talk: 2,
         task: "Sie bekommen vier Karten <b>„Fragen zur Person“</b> und stellen mit diesen Karten vier Fragen. Ihr Partner / Ihre Partnerin antwortet. Dann stellt Ihr Partner / Ihre Partnerin vier Fragen und Sie antworten.",

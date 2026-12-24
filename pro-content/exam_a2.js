@@ -7,7 +7,7 @@ window.EXAMS.A2 = {
   level: "A2", set: 1,
   title: "Übungstest A2 · Satz 1",
   pass: 60,
-  intro: "Four modules like the real A2 exam: Lesen (30 min), Hören (~30 min), Schreiben (30 min), Sprechen (~15 min, with a partner). Topics: work, free time, health, travel, living, media.",
+  intro: "Four modules: Lesen (30 min), Hören (~30 min), Schreiben (30 min), Sprechen (~15 min, with a partner). Topics: work, free time, health, travel, living, media.",
   tips: [
     "<b>Lesen Teil 4:</b> read the 5 situations first and underline the key words (Wer? Was? Wann? Wie viel?). One person has <b>no</b> matching ad.",
     "<b>Hören:</b> distractors are common: the first time/price mentioned is often <i>not</i> the right one. Listen for <i>aber, doch, nein, sondern</i>.",
@@ -170,7 +170,7 @@ window.EXAMS.A2 = {
   /* ---------------------------------------------------------- SPRECHEN */
   sprechen: {
     title: "Sprechen", time: 15,
-    intro: "In the real exam you speak with a partner. Here you practise both roles: prepare, speak, record and compare.",
+    intro: "You practise both roles: prepare, speak, record and compare.",
     parts: [
       { title: "Teil 1 · Fragen zur Person", type: "speak", prep: 1, talk: 2,
         task: "Sie bekommen vier Karten <b>„Fragen zur Person“</b> und stellen mit diesen Karten vier Fragen. Ihr Partner / Ihre Partnerin antwortet. Dann stellt Ihr Partner / Ihre Partnerin vier Fragen und Sie antworten.",

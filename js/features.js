@@ -1,5 +1,5 @@
 /* =========================================================
-   Deutsch Unlocked – learning features
+   Schnell Deutsch – learning features
    vocabulary (spaced repetition), stories, listening,
    speaking, daily mix, mistake notebook, boss challenges
    ========================================================= */
@@ -10,7 +10,7 @@
 
   DL.pageHead = (icon, title, sub, right, crumbs) => `
     <div class="crumbs"><a href="#/">Home</a>${crumbs ? ' › ' + crumbs : ''}</div>
-    <div class="topic-title"><span class="topic-ico">${icon}</span>
+    <div class="topic-title"><span class="topic-ico">${DL.ico(icon)}</span>
       <div class="topic-title-text"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
       ${right ? `<div class="topic-grade">${right}</div>` : ''}</div>`;
   DL.levelTabs = (active, base, extraAll) => `<nav class="lvl-tabs">${extraAll ? `<a href="${base}/all" class="${active === 'all' ? 'active' : ''}">All</a>` : ''}${DL.LEVELS.map(L =>
@@ -43,8 +43,8 @@
   DL.wodHTML = (level, compact) => {
     const w = DL.wordOfDay(level);
     if (!w) return '';
-    return `<div class="card wod ${compact ? 'compact' : ''}"><div class="wod-h">✨ Wort des Tages · ${w.level}</div>
-      <div class="wod-w">${esc(w.de)} <button class="speak" data-say="${esc(DL.bareWord(w.de) + '. ' + w.ex)}" title="Listen">🔊</button></div>
+    return `<div class="card wod ${compact ? 'compact' : ''}"><div class="wod-h">${DL.icon('sparkles')} Wort des Tages · ${w.level}</div>
+      <div class="wod-w">${esc(w.de)} <button class="speak" data-say="${esc(DL.bareWord(w.de) + '. ' + w.ex)}" title="Listen">${DL.icon('volume-2')}</button></div>
       <div class="muted">${esc(w.en)}</div>
       <div class="wod-ex">„${esc(w.ex)}“<div class="muted small">${esc(w.exEn)}</div></div></div>`;
   };
@@ -79,24 +79,24 @@
     const totalLearned = DL.allWords().filter(isLearned).length;
     if (!theme) {
       const decks = DL.VOCAB.filter(d => d.level === level);
-      main.innerHTML = DL.pageHead('🃏', 'Wortschatz · Vocabulary',
+      main.innerHTML = DL.pageHead(DL.icon('layers'), 'Wortschatz · Vocabulary',
         'Flashcards with <b>spaced repetition</b>: words you know come back after longer and longer breaks; words you forget come back soon. A few minutes every day beats one long session.',
         `<div class="big-num">${totalLearned}</div><small>words learned<br>(box 3+)</small>`, 'Vocabulary') +
         `<div class="today-row">${DL.wodHTML(level)}<div class="card due-card">
-          <div><b>🔁 ${dueAll} card${dueAll === 1 ? '' : 's'} due today</b><div class="muted small">Reviewing on time is what moves words into long-term memory.</div></div>
+          <div><b>${DL.icon('repeat')} ${dueAll} card${dueAll === 1 ? '' : 's'} due today</b><div class="muted small">Reviewing on time is what moves words into long-term memory.</div></div>
           <div class="due-actions"></div></div></div>
          ${DL.levelTabs(level, '#/vocab')}
          <section class="deck-grid">${decks.map(d => {
           const ws = DL.deckWords(level, d.theme);
           const learned = ws.filter(isLearned).length, seen = ws.filter(w => srs(w)).length, due = ws.filter(isDue).length;
           return `<a class="deck" href="#/vocab/${level}/${encodeURIComponent(d.theme)}">
-            <div class="deck-ico">${d.icon}</div><div class="deck-t">${esc(d.theme)}</div>
+            <div class="deck-ico" style="--tc:${DL.levelColor(d.level)}">${DL.ico(d.icon)}</div><div class="deck-t">${esc(d.theme)}</div>
             <div class="muted small">${ws.length} words · ${seen} seen${due ? ` · <b class="due">${due} due</b>` : ''}</div>
             <span class="mini-bar"><span style="width:${DL.pctOf(learned, ws.length)}%"></span></span></a>`;
         }).join('')}</section>`;
       DL.wireSay(main);
       const da = $('.due-actions', main);
-      const rb = button(`▶ Review all due (${dueAll})`, 'primary', () => flashcards(DL.dueWords(), 'All due cards', () => DL.showVocab(level)));
+      const rb = button(`${DL.icon('play')} Review all due (${dueAll})`, 'primary', () => flashcards(DL.dueWords(), 'All due cards', () => DL.showVocab(level)));
       rb.disabled = !dueAll;
       da.appendChild(rb);
       return;
@@ -106,18 +106,18 @@
     const nouns = ws.filter(w => DL.articleOf(w.de));
     main.innerHTML = DL.pageHead(deck.icon, esc(theme), `${level} · ${ws.length} words`, '', `<a href="#/vocab/${level}">Vocabulary</a> › ${level}`) +
       `<div class="mode-grid">
-        <button class="mode" data-m="cards"><span>🃏</span><b>Flashcards</b><small>Spaced repetition: due + new cards</small></button>
-        <button class="mode" data-m="rev"><span>🔄</span><b>Reverse cards</b><small>English → German (harder: you produce the word)</small></button>
-        <button class="mode" data-m="quiz"><span>✅</span><b>Quick quiz</b><small>Choose the right meaning</small></button>
-        <button class="mode" data-m="type"><span>⌨️</span><b>Spell it</b><small>Hear the word and type it</small></button>
-        <button class="mode" data-m="memory"><span>🧠</span><b>Memory</b><small>Find the pairs</small></button>
-        ${nouns.length >= 6 ? '<button class="mode" data-m="art"><span>📦</span><b>Article sort</b><small>der, die or das?</small></button>' : ''}
+        <button class="mode" data-m="cards"><span>${DL.icon('layers')}</span><b>Flashcards</b><small>Spaced repetition: due + new cards</small></button>
+        <button class="mode" data-m="rev"><span>${DL.icon('refresh-cw')}</span><b>Reverse cards</b><small>English → German (harder: you produce the word)</small></button>
+        <button class="mode" data-m="quiz"><span>${DL.icon('circle-check')}</span><b>Quick quiz</b><small>Choose the right meaning</small></button>
+        <button class="mode" data-m="type"><span>${DL.icon('keyboard')}</span><b>Spell it</b><small>Hear the word and type it</small></button>
+        <button class="mode" data-m="memory"><span>${DL.icon('brain')}</span><b>Memory</b><small>Find the pairs</small></button>
+        ${nouns.length >= 6 ? '<button class="mode" data-m="art"><span>' + DL.icon('package') + '</span><b>Article sort</b><small>der, die or das?</small></button>' : ''}
       </div>
-      <div class="card word-list"><h3>Word list <span class="muted small">(click 🔊 to listen)</span></h3>
+      <div class="card word-list"><h3>Word list <span class="muted small">(click ${DL.icon('volume-2')} to listen)</span></h3>
         <table class="wl"><tr><th>German</th><th>English</th><th>Example</th><th>Box</th></tr>
-        ${ws.map(w => `<tr><td><b>${esc(w.de)}</b> <button class="speak" data-say="${esc(sayWord(w.de))}">🔊</button></td><td>${esc(w.en)}</td>
-          <td class="small">${w.ex ? `${esc(w.ex)} <button class="speak" data-say="${esc(w.ex)}">🔊</button><br><span class="muted">${esc(w.exEn)}</span>` : ''}</td>
-          <td>${srs(w) ? '📦' + srs(w).box : '<span class="muted">new</span>'}</td></tr>`).join('')}</table></div>
+        ${ws.map(w => `<tr><td><b>${esc(w.de)}</b> <button class="speak" data-say="${esc(sayWord(w.de))}">${DL.icon('volume-2')}</button></td><td>${esc(w.en)}</td>
+          <td class="small">${w.ex ? `${esc(w.ex)} <button class="speak" data-say="${esc(w.ex)}">${DL.icon('volume-2')}</button><br><span class="muted">${esc(w.exEn)}</span>` : ''}</td>
+          <td>${srs(w) ? DL.icon('package') + srs(w).box : '<span class="muted">new</span>'}</td></tr>`).join('')}</table></div>
       <div id="panel" class="card panel hidden"></div>`;
     $$('.wl .speak', main).forEach(b => { b.onclick = () => DL.speak(b.dataset.say); });
     const panel = $('#panel', main);
@@ -135,7 +135,7 @@
         if (m === 'quiz') vocabQuiz(panel, ws, theme);
         if (m === 'type') {
           const items = pick(ws, 10).map(w => ({ kind: 'dict', say: sayWord(w.de), hint: w.en, e: w.de + ' – ' + w.en, d: 2 }));
-          DL.runSession(panel, items, { title: '⌨️ Spell it' });
+          DL.runSession(panel, items, { title: DL.icon('keyboard') + ' Spell it' });
         }
         if (m === 'memory') {
           const g = { type: 'memory', title: 'Memory: ' + theme, instr: 'Flip two cards at a time and find each German word with its English meaning.', pairs: pick(ws, 8).map(w => [sayWord(w.de), w.en]) };
@@ -163,7 +163,7 @@
         ? { q: `What is “${w.en}” in German?`, o: [sayWord(w.de)].concat(wrong), d: 2, e: w.ex ? w.ex + ' – ' + w.exEn : '' }
         : { q: sayWord(w.de), o: [w.en].concat(wrong), d: 1, say: sayWord(w.de), e: w.ex ? w.ex + ' – ' + w.exEn : '' };
     });
-    DL.runSession(box, items, { title: '✅ Quick quiz: ' + esc(theme) });
+    DL.runSession(box, items, { title: DL.icon('circle-check') + ' Quick quiz: ' + esc(theme) });
   }
 
   /* flashcard session (full page) */
@@ -174,8 +174,8 @@
     function show() {
       DL.keyHandler = null;
       if (!queue.length) {
-        main.innerHTML = DL.pageHead('🃏', 'Session complete', esc(title), '', 'Vocabulary') +
-          `<div class="card center"><div class="big-emoji">🎉</div><h2>Gut gemacht!</h2>
+        main.innerHTML = DL.pageHead(DL.icon('layers'), 'Session complete', esc(title), '', 'Vocabulary') +
+          `<div class="card center"><div class="big-emoji">${DL.icon('party-popper')}</div><h2>Gut gemacht!</h2>
            <p>${known} remembered · ${again} to practise again. Due cards will come back at the right time.</p><div class="actions center"></div></div>`;
         const a = $('.actions', main);
         a.appendChild(button('← Back', 'primary', onDone));
@@ -185,14 +185,14 @@
       const w = queue[0];
       const box = srs(w) ? srs(w).box : 0;
       const front = reverse ? esc(w.en) : esc(w.de);
-      main.innerHTML = DL.pageHead('🃏', esc(title), `${queue.length} card${queue.length === 1 ? '' : 's'} left · ✅ ${known} · 🔁 ${again}`, '', 'Vocabulary') +
+      main.innerHTML = DL.pageHead(DL.icon('layers'), esc(title), `${queue.length} card${queue.length === 1 ? '' : 's'} left · ${DL.icon('circle-check')} ${known} · ${DL.icon('repeat')} ${again}`, '', 'Vocabulary') +
         `<div class="flash-wrap"><div class="flash">
-          <div class="flash-face front-face"><div class="flash-box">📦 ${box ? 'Box ' + box : 'New'}</div>
+          <div class="flash-face front-face"><div class="flash-box">${DL.icon('package')} ${box ? 'Box ' + box : 'New'}</div>
             <div class="flash-word">${front}</div>${reverse ? '<div class="muted">Say the German word (with article), then flip.</div>' : ''}</div>
           <div class="flash-face back-face hidden">
-            <div class="flash-word">${esc(w.de)} <button class="speak">🔊</button></div>
+            <div class="flash-word">${esc(w.de)} <button class="speak">${DL.icon('volume-2')}</button></div>
             <div class="flash-en">${esc(w.en)}</div>
-            ${w.ex ? `<div class="flash-ex">${esc(w.ex)} <button class="speak ex">🔊</button><div class="muted">${esc(w.exEn)}</div></div>` : ''}
+            ${w.ex ? `<div class="flash-ex">${esc(w.ex)} <button class="speak ex">${DL.icon('volume-2')}</button><div class="muted">${esc(w.exEn)}</div></div>` : ''}
           </div></div>
           <div class="actions center flash-actions"><button class="btn primary big flip">Show answer <kbd>Space</kbd></button></div>
           <p class="muted small center">Be honest with yourself: the system only works if “I knew it” means you really knew it.</p></div>`;
@@ -206,8 +206,8 @@
         const exb = $('.back-face .speak.ex', main);
         if (exb) exb.onclick = () => DL.speak(w.ex);
         acts.innerHTML = '';
-        const no = button('❌ Again <kbd>1</kbd>', 'big bad-btn', () => answer(false));
-        const yes = button('✅ I knew it <kbd>2</kbd>', 'big ok-btn', () => answer(true));
+        const no = button(DL.icon('x') + ' Again <kbd>1</kbd>', 'big bad-btn', () => answer(false));
+        const yes = button(DL.icon('circle-check') + ' I knew it <kbd>2</kbd>', 'big ok-btn', () => answer(true));
         acts.appendChild(no); acts.appendChild(yes);
         DL.keyHandler = e => { if (e.key === '1') answer(false); if (e.key === '2') answer(true); };
       };
@@ -239,7 +239,7 @@
     level = level || 'all';
     if (DL.proLevelGate(level, () => DL.showStories(level))) return;
     const list = DL.STORIES.filter(s => level === 'all' || s.level === level);
-    $('#main').innerHTML = DL.pageHead('📖', 'Geschichten · Stories',
+    $('#main').innerHTML = DL.pageHead(DL.icon('book-open'), 'Geschichten · Stories',
       'Short illustrated stories at your level. Read (or just listen), tap underlined words for help, then answer a few questions. Lots of easy, interesting input is one of the best-researched ways to grow vocabulary and feel for grammar.', '', 'Stories') +
       DL.levelTabs(level, '#/stories', true) +
       `<section class="story-grid">${list.map(s => {
@@ -247,7 +247,7 @@
         return `<a class="story-card" href="#/story/${s.id}">
           ${DL.sceneHTML(s.pages[0].scene, 'thumb')}
           <div class="story-meta"><span class="pill lvl-${s.level}">${s.level}</span>${DL.proPill(DL.isProLevel(s.level))}${sc != null ? DL.gradeBadge(sc, 'sm') : ''}</div>
-          <div class="tc-title">${s.icon} ${esc(s.title)}</div><div class="tc-sum">${esc(s.summary)}</div></a>`;
+          <div class="tc-title">${DL.ico(s.icon)} ${esc(s.title)}</div><div class="tc-sum">${esc(s.summary)}</div></a>`;
       }).join('')}</section>`;
   };
 
@@ -278,9 +278,9 @@
         `<div class="card story">
           ${DL.sceneHTML(p.scene)}
           <div class="story-tools">
-            <button class="btn read">🔊 Read aloud</button>
-            <button class="btn ghost tr">🇬🇧 Translation</button>
-            <label class="toggle"><input type="checkbox" class="lo" ${listenOnly ? 'checked' : ''}> 🎧 Listen only (hide text)</label>
+            <button class="btn read">${DL.icon('volume-2')} Read aloud</button>
+            <button class="btn ghost tr">${DL.icon('languages')} Translation</button>
+            <label class="toggle"><input type="checkbox" class="lo" ${listenOnly ? 'checked' : ''}> ${DL.icon('headphones')} Listen only (hide text)</label>
           </div>
           <div class="story-text ${listenOnly ? 'blurred' : ''}">${markup(p.text)}</div>
           <div class="story-en hidden">${esc(p.en || '')}</div>
@@ -288,9 +288,9 @@
           <div class="story-nav">
             <button class="btn prev" ${page ? '' : 'disabled'}>← Back</button>
             <span class="dots">${s.pages.map((_, k) => `<i class="${k === page ? 'on' : ''}"></i>`).join('')}</span>
-            ${page < s.pages.length - 1 ? '<button class="btn primary next">Next page →</button>' : '<button class="btn primary quiz">Quiz time ✅</button>'}
+            ${page < s.pages.length - 1 ? '<button class="btn primary next">Next page →</button>' : '<button class="btn primary quiz">Quiz time ' + DL.icon('circle-check') + '</button>'}
           </div></div>
-          ${s.glossary ? `<details class="card gloss-list"><summary><b>📚 Word help for this story</b></summary><div class="gl-grid">${Object.entries(s.glossary).map(([k, v]) => `<span><b>${esc(k)}</b> – ${esc(v)}</span>`).join('')}</div></details>` : ''}`;
+          ${s.glossary ? `<details class="card gloss-list"><summary><b>${DL.icon('book-open-text')} Word help for this story</b></summary><div class="gl-grid">${Object.entries(s.glossary).map(([k, v]) => `<span><b>${esc(k)}</b> – ${esc(v)}</span>`).join('')}</div></details>` : ''}`;
       const pop = $('.gloss-pop', main);
       $$('.gl', main).forEach(g => {
         g.onclick = e => {
@@ -304,8 +304,8 @@
       });
       $$('.sen', main).forEach(x => { x.title = 'Click to hear this sentence'; x.ondblclick = () => DL.speak(x.textContent); });
       $('.read', main).onclick = () => {
-        if (player) { player.stop(); player = null; $('.read', main).textContent = '🔊 Read aloud'; $$('.sen', main).forEach(x => x.classList.remove('reading')); return; }
-        $('.read', main).textContent = '⏹ Stop';
+        if (player) { player.stop(); player = null; $('.read', main).innerHTML = DL.icon('volume-2') + ' Read aloud'; $$('.sen', main).forEach(x => x.classList.remove('reading')); return; }
+        $('.read', main).innerHTML = DL.icon('square') + ' Stop';
         const lines = sentencesOf(p.text).map(t => {
           const m = t.match(/^[„"]|^–/); // dialogue lines get a different voice
           return { t, who: m ? (p.voice || 'F') : 'N' };
@@ -313,7 +313,7 @@
         player = DL.speakLines(lines, {
           gap: 250,
           onLine: k => { $$('.sen', main).forEach((x, j) => x.classList.toggle('reading', j === k)); },
-          onDone: () => { player = null; const rb = $('.read', main); if (rb) rb.textContent = '🔊 Read aloud'; $$('.sen', main).forEach(x => x.classList.remove('reading')); }
+          onDone: () => { player = null; const rb = $('.read', main); if (rb) rb.innerHTML = DL.icon('volume-2') + ' Read aloud'; $$('.sen', main).forEach(x => x.classList.remove('reading')); }
         });
       };
       $('.tr', main).onclick = () => $('.story-en', main).classList.toggle('hidden');
@@ -335,15 +335,15 @@
       const panel = $('#panel', main);
       const items = s.quiz.map(q => Object.assign({ d: 2 }, q));
       DL.runSession(panel, items, {
-        title: '✅ Story quiz',
+        title: DL.icon('circle-check') + ' Story quiz',
         onFinish(pct, st, res) {
           const info = DL.recordBest('stories', s.id, null, pct);
           DL.addXP(10);
           res.innerHTML = DL.resultHTML(pct, info, `${st.correct} of ${st.total} correct`);
           const a = h('<div class="actions"></div>');
-          a.appendChild(button('📖 Read again', '', () => { page = 0; render(); }));
+          a.appendChild(button(DL.icon('book-open') + ' Read again', '', () => { page = 0; render(); }));
           const next = DL.STORIES[DL.STORIES.indexOf(s) + 1];
-          if (next) a.appendChild(linkBtn(`Next story: ${next.icon} ${esc(next.title)} →`, '#/story/' + next.id, 'primary'));
+          if (next) a.appendChild(linkBtn(`Next story: ${DL.ico(next.icon)} ${esc(next.title)} →`, '#/story/' + next.id, 'primary'));
           else a.appendChild(linkBtn('All stories', '#/stories', 'primary'));
           res.appendChild(a);
         }
@@ -426,17 +426,17 @@
     if (DL.proLevelGate(level, () => DL.showListening(level))) return;
     const main = $('#main');
     const L = DL.state.listen;
-    main.innerHTML = DL.pageHead('🎧', 'Hörtraining · Listening',
+    main.innerHTML = DL.pageHead(DL.icon('headphones'), 'Hörtraining · Listening',
       'Train your ear in small, focused steps. Numbers, prices and times come up in every exam\'s listening part, so practise them until they are automatic.', '', 'Listening') +
       DL.levelTabs(level, '#/listen') +
       `<div class="mode-grid">
-        <button class="mode" data-m="num"><span>🔢</span><b>Numbers, prices & times</b><small>Hear it, write it in digits. Best: ${L.num == null ? '–' : L.num + '%'}</small></button>
-        <button class="mode" data-m="clock"><span>🕒</span><b>Wie spät ist es?</b><small>Informal clock times (halb, Viertel …). Best: ${L.clock == null ? '–' : L.clock + '%'}</small></button>
-        <button class="mode" data-m="dict"><span>✍️</span><b>Dictation ${level}</b><small>Listen to a sentence and type it. Best: ${L['dict' + level] == null ? '–' : L['dict' + level] + '%'}</small></button>
-        <button class="mode" data-m="story"><span>📖</span><b>Story listening</b><small>Open a story and tick “Listen only”.</small></button>
-        <button class="mode" data-m="exam"><span>🎓</span><b>Exam listening</b><small>Hören parts of the ${level} mock exam.</small></button>
+        <button class="mode" data-m="num"><span>${DL.icon('hash')}</span><b>Numbers, prices & times</b><small>Hear it, write it in digits. Best: ${L.num == null ? '–' : L.num + '%'}</small></button>
+        <button class="mode" data-m="clock"><span>${DL.icon('clock')}</span><b>Wie spät ist es?</b><small>Informal clock times (halb, Viertel …). Best: ${L.clock == null ? '–' : L.clock + '%'}</small></button>
+        <button class="mode" data-m="dict"><span>${DL.icon('pen-line')}</span><b>Dictation ${level}</b><small>Listen to a sentence and type it. Best: ${L['dict' + level] == null ? '–' : L['dict' + level] + '%'}</small></button>
+        <button class="mode" data-m="story"><span>${DL.icon('book-open')}</span><b>Story listening</b><small>Open a story and tick “Listen only”.</small></button>
+        <button class="mode" data-m="exam"><span>${DL.icon('graduation-cap')}</span><b>Exam listening</b><small>Hören parts of the ${level} mock exam.</small></button>
       </div>
-      <div class="tip">🔊 <b>Voices:</b> ${DL.germanVoices().length ? `${DL.germanVoices().length} German voice(s) found on this computer.` : 'No German voice found. Install one in Windows: Settings → Time & language → Speech → Add voices → Deutsch.'}
+      <div class="tip">${DL.icon('volume-2')} <b>Voices:</b> ${DL.germanVoices().length ? `${DL.germanVoices().length} German voice(s) found on this computer.` : 'No German voice found. Install one in Windows: Settings → Time & language → Speech → Add voices → Deutsch.'}
       Speed can be changed in <a href="#/settings">Settings</a>.</div>
       <div id="panel" class="card panel hidden"></div>`;
     const panel = $('#panel', main);
@@ -449,13 +449,13 @@
         open();
         if (m === 'num') {
           DL.runSession(panel, DL.numberItems(12), {
-            title: '🔢 Numbers, prices & times',
+            title: DL.icon('hash') + ' Numbers, prices & times',
             onFinish(pct, st, res) { const info = DL.recordBest('listen', 'num', null, pct); res.innerHTML = DL.resultHTML(pct, info, `${st.correct} of ${st.total} correct`); }
           });
         }
         if (m === 'clock') {
           DL.runSession(panel, Array.from({ length: 10 }, timeItem), {
-            title: '🕒 Wie spät ist es?',
+            title: DL.icon('clock') + ' Wie spät ist es?',
             intro: `<table class="mini-table"><tr><th>Informal</th><th>Time</th></tr>
               <tr><td>Viertel nach drei</td><td>3:15</td></tr><tr><td>halb vier</td><td><b>3:30</b> (half <i>to</i> four!)</td></tr>
               <tr><td>Viertel vor vier</td><td>3:45</td></tr><tr><td>fünf vor halb vier</td><td>3:25</td></tr><tr><td>fünf nach halb vier</td><td>3:35</td></tr>
@@ -467,7 +467,7 @@
           const pool = DL.sentencesFor(level);
           const items = pick(pool, 8).map(x => ({ kind: 'dict', say: x.de, hint: x.en || '', d: 2, tag: x.src }));
           DL.runSession(panel, items, {
-            title: '✍️ Dictation ' + level,
+            title: DL.icon('pen-line') + ' Dictation ' + level,
             intro: '<p>You will hear 8 sentences. Play each one as often as you like. Capital letters and punctuation are not checked, but spelling and umlauts are (you may type ae/oe/ue/ss).</p>',
             onFinish(pct, st, res) { const info = DL.recordBest('listen', 'dict' + level, null, pct); res.innerHTML = DL.resultHTML(pct, info, `${st.correct} of ${st.total} sentences perfect`); }
           });
@@ -515,14 +515,14 @@
     if (DL.proLevelGate(level, () => DL.showSpeaking(level))) return;
     const main = $('#main');
     const canRec = DL.hasRecognition();
-    main.innerHTML = DL.pageHead('🎤', 'Sprechtraining · Speaking',
+    main.innerHTML = DL.pageHead(DL.icon('mic'), 'Sprechtraining · Speaking',
       '<b>Shadowing</b> means listening to a sentence and repeating it immediately, copying the melody and rhythm. It is a simple, well-tested way to improve pronunciation and fluency.', '', 'Speaking') +
       DL.levelTabs(level, '#/speak') +
-      `<div class="tip">${canRec ? '🎙️ Your browser can recognise speech: after you speak, the app shows which words it understood. (In Edge/Chrome this uses an online service.)' : '🎙️ Speech recognition is not available in this browser. You can still record yourself and compare with the model (works offline).'}</div>
+      `<div class="tip">${canRec ? DL.icon('mic') + ' Your browser can recognise speech: after you speak, the app shows which words it understood. (In Edge/Chrome this uses an online service.)' : DL.icon('mic') + ' Speech recognition is not available in this browser. You can still record yourself and compare with the model (works offline).'}</div>
       <div class="mode-grid">
-        <button class="mode" data-m="shadow"><span>🗣️</span><b>Shadowing</b><small>Listen, repeat, compare</small></button>
-        <button class="mode" data-m="qa"><span>💬</span><b>Answer questions</b><small>Typical exam questions with model answers</small></button>
-        <button class="mode" data-m="exam"><span>🎓</span><b>Exam speaking</b><small>Sprechen tasks of the ${level} mock exam</small></button>
+        <button class="mode" data-m="shadow"><span>${DL.icon('messages-square')}</span><b>Shadowing</b><small>Listen, repeat, compare</small></button>
+        <button class="mode" data-m="qa"><span>${DL.icon('message-circle')}</span><b>Answer questions</b><small>Typical exam questions with model answers</small></button>
+        <button class="mode" data-m="exam"><span>${DL.icon('graduation-cap')}</span><b>Exam speaking</b><small>Sprechen tasks of the ${level} mock exam</small></button>
       </div>
       <div id="panel" class="card panel hidden"></div>`;
     const panel = $('#panel', main);
@@ -544,24 +544,24 @@
       if (i >= list.length) {
         const pct = scored ? Math.round(sum / scored) : null;
         if (pct != null) DL.recordBest('speak', title, null, pct);
-        box.innerHTML = `<div class="panel-head"><h2>🎤 ${esc(title)}</h2></div><div class="center"><div class="big-emoji">👏</div>
+        box.innerHTML = `<div class="panel-head"><h2>${DL.icon('mic')} ${esc(title)}</h2></div><div class="center"><div class="big-emoji">${DL.icon('thumbs-up')}</div>
           <p>Done! ${pct != null ? `Average recognition score: <b>${pct}%</b>.` : ''} Speaking every day, even for 5 minutes, makes a big difference.</p></div>`;
         const a = h('<div class="actions center"></div>');
-        a.appendChild(button('↻ Again', 'primary', () => { i = 0; sum = 0; scored = 0; list = shuffle(list); show(); }));
+        a.appendChild(button(DL.icon('rotate-ccw') + ' Again', 'primary', () => { i = 0; sum = 0; scored = 0; list = shuffle(list); show(); }));
         box.appendChild(a);
         return;
       }
       const it = list[i];
-      box.innerHTML = `<div class="panel-head"><h2>🎤 ${esc(title)}</h2></div>
+      box.innerHTML = `<div class="panel-head"><h2>${DL.icon('mic')} ${esc(title)}</h2></div>
         <div class="quiz-meta"><span>${i + 1} / ${list.length}</span></div>
         <div class="bar"><span style="width:${i / list.length * 100}%"></span></div>
         <div class="speak-card">
-          <div class="speak-prompt">${it.ask ? '❓ ' : ''}${esc(it.prompt)}</div>
+          <div class="speak-prompt">${it.ask ? DL.icon('circle-help') + ' ' : ''}${esc(it.prompt)}</div>
           ${it.en ? `<div class="muted">${esc(it.en)}</div>` : ''}
-          <div class="listen-row"><button class="btn play">▶ Listen</button><button class="btn ghost slow">🐢 Slowly</button></div>
+          <div class="listen-row"><button class="btn play">${DL.icon('play')} Listen</button><button class="btn ghost slow">${DL.icon('snail')} Slowly</button></div>
           <div class="listen-row rec-row"></div>
           <div class="speak-out"></div>
-          ${it.ask ? `<details class="model"><summary>💡 Show a model answer</summary><p>${esc(it.model)}</p></details>` : ''}
+          ${it.ask ? `<details class="model"><summary>${DL.icon('lightbulb')} Show a model answer</summary><p>${esc(it.model)}</p></details>` : ''}
         </div>
         <div class="actions"><button class="btn primary nxt">Next →</button></div>`;
       $('.play', box).onclick = () => DL.speak(it.prompt);
@@ -571,10 +571,10 @@
       if (model) model.addEventListener('toggle', () => { if (model.open) DL.speak(it.model); });
       const row = $('.rec-row', box), out = $('.speak-out', box);
       if (DL.hasRecognition()) {
-        const mic = button('🎙️ Speak now', 'primary big', () => {
-          mic.disabled = true; mic.textContent = '🎙️ Listening…';
+        const mic = button(DL.icon('mic') + ' Speak now', 'primary big', () => {
+          mic.disabled = true; mic.innerHTML = DL.icon('mic') + ' Listening…';
           DL.listen(alts => {
-            mic.disabled = false; mic.textContent = '🎙️ Try again';
+            mic.disabled = false; mic.innerHTML = DL.icon('mic') + ' Try again';
             if (repeat) {
               const best = alts.map(a => DL.compareWords(it.model, a)).sort((a, b) => b.pct - a.pct)[0];
               out.innerHTML = `<div class="fbbox ${best.pct >= 80 ? 'ok' : 'bad'}"><b>${best.pct}%</b> of the words recognised:<div class="diff-line">${best.html}</div><div class="muted small">Heard: “${esc(alts[0])}”</div></div>`;
@@ -584,7 +584,7 @@
               if (!it._scored) { it._scored = true; DL.addXP(5); }
             }
           }, err => {
-            mic.disabled = false; mic.textContent = '🎙️ Speak now';
+            mic.disabled = false; mic.innerHTML = DL.icon('mic') + ' Speak now';
             out.innerHTML = `<div class="fbbox bad">Speech recognition did not work (${esc(err)}). Check the microphone permission or use “Record” instead.</div>`;
           });
         });
@@ -592,16 +592,16 @@
       }
       const R = DL.recorder();
       if (R.supported) {
-        const rb = button('⏺ Record myself', '', async () => {
+        const rb = button(DL.icon('circle-dot') + ' Record myself', '', async () => {
           if (rb.dataset.on) {
             const url = await R.stop();
-            rb.dataset.on = ''; rb.textContent = '⏺ Record again';
+            rb.dataset.on = ''; rb.innerHTML = DL.icon('circle-dot') + ' Record again';
             if (url) {
               out.appendChild(h(`<div class="rec-play"><span class="muted small">Your recording:</span> <audio controls src="${url}"></audio></div>`));
               if (!it._scored && !DL.hasRecognition()) { it._scored = true; DL.addXP(3); }
             }
           } else {
-            try { await R.start(); rb.dataset.on = '1'; rb.textContent = '⏹ Stop recording'; }
+            try { await R.start(); rb.dataset.on = '1'; rb.innerHTML = DL.icon('square') + ' Stop recording'; }
             catch (e) { out.innerHTML = '<div class="fbbox bad">Microphone not available.</div>'; }
           }
         });
@@ -636,11 +636,11 @@
     const allW = DL.allWords().filter(w => w.level === lvl);
     words.forEach(w => {
       const wrong = pick(allW.filter(x => x.en !== w.en), 3).map(x => x.en);
-      items.push({ q: sayWord(w.de), say: sayWord(w.de), o: [w.en].concat(wrong), d: 1, tag: '🃏 Vocabulary', e: w.ex ? w.ex + ' – ' + w.exEn : '', _word: w });
+      items.push({ q: sayWord(w.de), say: sayWord(w.de), o: [w.en].concat(wrong), d: 1, tag: 'Vocabulary', tagIcon: 'layers', e: w.ex ? w.ex + ' – ' + w.exEn : '', _word: w });
     });
     // 4. listening
     const sents = DL.sentencesFor(lvl);
-    pick(sents, 1).forEach(x => items.push({ kind: 'dict', say: x.de, hint: x.en, d: 2, tag: '🎧 Dictation' }));
+    pick(sents, 1).forEach(x => items.push({ kind: 'dict', say: x.de, hint: x.en, d: 2, tag: 'Dictation', tagIcon: 'headphones' }));
     items.push(pick([priceItem, timeItem, clockItem], 1)[0]());
     // interleave: shuffle, but keep it varied
     return shuffle(items).slice(0, 14);
@@ -649,12 +649,12 @@
     if (DL.proLevelGate(DL.state.settings.level || 'A1', DL.showDaily)) return;
     const main = $('#main');
     const done = DL.state.lastDaily === DL.today();
-    main.innerHTML = DL.pageHead('⚡', 'Tagesmix · Daily Mix',
+    main.innerHTML = DL.pageHead(DL.icon('zap'), 'Tagesmix · Daily Mix',
       'A short, mixed session: grammar from your weakest topics, words due for review, items from your mistake notebook and a bit of listening. Mixing topics (“interleaving”) feels harder but makes learning stick.',
-      done ? '<div class="big-num">✅</div><small>done today</small>' : '', 'Daily Mix') + '<div id="panel" class="card panel"></div>';
+      done ? '<div class="big-num">' + DL.icon('circle-check') + '</div><small>done today</small>' : '', 'Daily Mix') + '<div id="panel" class="card panel"></div>';
     const items = DL.buildDailyMix();
     DL.runSession($('#panel', main), items, {
-      title: '⚡ Daily Mix', showTopic: true,
+      title: DL.icon('zap') + ' Daily Mix', showTopic: true,
       intro: `<p>${items.length} questions · about 8 minutes · bonus <b>+25 XP</b> when you finish.</p>
         <p class="muted small">Level: <b>${DL.state.settings.level}</b> (change it in <a href="#/settings">Settings</a>).</p>`,
       onFinish(pct, st, res) {
@@ -666,7 +666,7 @@
         if (first) DL.addXP(25);
         res.innerHTML = DL.resultHTML(pct, null, `${st.correct} of ${st.total} correct${first ? ' · +25 XP bonus' : ''}`);
         const a = h('<div class="actions"></div>');
-        a.appendChild(button('↻ Another mix', '', DL.showDaily));
+        a.appendChild(button(DL.icon('rotate-ccw') + ' Another mix', '', DL.showDaily));
         a.appendChild(linkBtn('Back to start', '#/', 'primary'));
         res.appendChild(a);
       }
@@ -679,26 +679,26 @@
   DL.showMistakes = () => {
     const main = $('#main');
     const items = DL.state.mistakes.map(DL.itemByRef).filter(Boolean);
-    main.innerHTML = DL.pageHead('📒', 'Fehlerheft · Mistake notebook',
+    main.innerHTML = DL.pageHead(DL.icon('notebook-pen'), 'Fehlerheft · Mistake notebook',
       'Every question you get wrong lands here. Answer it correctly and it leaves the notebook. Going back to your own mistakes is one of the fastest ways to improve.',
       `<div class="big-num">${items.length}</div><small>open items</small>`, 'Mistakes') + '<div id="panel" class="card panel"></div>';
     const panel = $('#panel', main);
     if (!items.length) {
-      panel.innerHTML = '<div class="center"><div class="big-emoji">🌟</div><h2>Your notebook is empty.</h2><p>Practise some topics. Anything you get wrong will appear here.</p></div>';
+      panel.innerHTML = '<div class="center"><div class="big-emoji">' + DL.icon('star') + '</div><h2>Your notebook is empty.</h2><p>Practise some topics. Anything you get wrong will appear here.</p></div>';
       return;
     }
     const byTopic = {};
     items.forEach(it => { byTopic[it._topic.id] = (byTopic[it._topic.id] || 0) + 1; });
     panel.innerHTML = `<div class="panel-head"><h2>Open mistakes by topic</h2></div>
-      <div class="chips-row">${Object.entries(byTopic).sort((a, b) => b[1] - a[1]).map(([id, n]) => { const t = DL.findTopic(id); return `<a class="chip-link" href="#/topic/${id}">${t.icon} ${esc(t.title)} <b>${n}</b></a>`; }).join('')}</div>`;
+      <div class="chips-row">${Object.entries(byTopic).sort((a, b) => b[1] - a[1]).map(([id, n]) => { const t = DL.findTopic(id); return `<a class="chip-link" href="#/topic/${id}">${DL.ico(t.icon)} ${esc(t.title)} <b>${n}</b></a>`; }).join('')}</div>`;
     const a = h('<div class="actions"></div>');
-    a.appendChild(button(`▶ Practise ${Math.min(15, items.length)} mistakes`, 'primary big', () => {
+    a.appendChild(button(`${DL.icon('play')} Practise ${Math.min(15, items.length)} mistakes`, 'primary big', () => {
       DL.runSession(panel, shuffle(items).slice(0, 15), {
-        title: '📒 Mistake review', showTopic: true, hints: true,
+        title: DL.icon('notebook-pen') + ' Mistake review', showTopic: true, hints: true,
         onFinish(pct, st, res) {
           res.innerHTML = DL.resultHTML(pct, null, `${st.correct} fixed · ${DL.state.mistakes.length} still open`);
           const b = h('<div class="actions"></div>');
-          b.appendChild(button('↻ Continue', 'primary', DL.showMistakes));
+          b.appendChild(button(DL.icon('rotate-ccw') + ' Continue', 'primary', DL.showMistakes));
           res.appendChild(b);
         }
       });
@@ -712,18 +712,18 @@
      ========================================================= */
   DL.showChallenges = () => {
     const main = $('#main');
-    main.innerHTML = DL.pageHead('🏆', 'Challenges', 'Mixed questions from every topic of a level. Medium and hard only, 25 seconds each, 3 lives. Beat the boss with at least 70% to earn the level trophy.', '', 'Challenges') +
+    main.innerHTML = DL.pageHead(DL.icon('trophy'), 'Challenges', 'Mixed questions from every topic of a level. Medium and hard only, 25 seconds each, 3 lives. Beat the boss with at least 70% to earn the level trophy.', '', 'Challenges') +
       `<section class="boss-grid">${DL.LEVELS.map(L => {
         const b = DL.state.boss[L.id];
         const won = b != null && b >= 70;
         return `<div class="boss ${won ? 'won' : ''}" style="--lc:${L.color}">
-          <div class="boss-ico">${won ? '🏆' : ['🐉', '🦁', '🦅', '🐺'][DL.LEVELS.indexOf(L)]}</div>
+          <div class="boss-ico">${DL.icon(won ? 'trophy' : 'shield')}</div>
           <div class="boss-t">${L.name} ${DL.proPill(DL.isProTopic({ level: L.id }))}</div>
           <div class="muted small">${DL.TOPICS.filter(t => t.level === L.id).length} topics · best ${b == null ? '–' : b + '%'}</div>
-          <button class="btn primary" data-l="${L.id}">⚔️ Fight</button></div>`;
+          <button class="btn primary" data-l="${L.id}">${DL.icon('swords')} Fight</button></div>`;
       }).join('')}</section>
-      <div class="card"><h3>⏱️ Blitz: mixed review across all levels</h3><p class="muted">20 questions from all topics you have started, 15 seconds each, no lives.</p>
-        <button class="btn" id="blitz">▶ Start blitz</button></div>
+      <div class="card"><h3>${DL.icon('timer')} Blitz: mixed review across all levels</h3><p class="muted">20 questions from all topics you have started, 15 seconds each, no lives.</p>
+        <button class="btn" id="blitz">${DL.icon('play')} Start blitz</button></div>
       <div id="panel" class="card panel hidden"></div>`;
     const panel = $('#panel', main);
     const open = () => { panel.classList.remove('hidden'); panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -736,15 +736,15 @@
         const items = shuffle(ts.flatMap(t => DL.itemsOf(t, 2).concat(DL.itemsOf(t, 3)))).filter(x => DL.kindOf(x) !== 'order').slice(0, 15);
         open();
         DL.runSession(panel, items, {
-          title: `⚔️ Boss fight ${lv}`, lives: 3, timer: 25, showTopic: true,
+          title: `${DL.icon('swords')} Boss fight ${lv}`, lives: 3, timer: 25, showTopic: true,
           onFinish(pct, st, res) {
             const info = DL.recordBest('boss', lv, null, pct);
             const won = st.survived && pct >= 70;
             if (won) DL.addXP(50);
-            res.innerHTML = `<div class="boss-result">${won ? '🏆 <b>Boss defeated!</b> +50 XP' : st.survived ? '😤 Survived, but you need 70% to win.' : '💀 Out of lives. Review the topics and try again!'}</div>` +
+            res.innerHTML = `<div class="boss-result">${won ? DL.icon('trophy') + ' <b>Boss defeated!</b> +50 XP' : st.survived ? DL.icon('frown') + ' Survived, but you need 70% to win.' : DL.icon('skull') + ' Out of lives. Review the topics and try again!'}</div>` +
               DL.resultHTML(pct, info, `${st.correct} of ${st.total} correct`);
             const a = h('<div class="actions"></div>');
-            a.appendChild(button('↻ Fight again', 'primary', () => b.click()));
+            a.appendChild(button(DL.icon('rotate-ccw') + ' Fight again', 'primary', () => b.click()));
             res.appendChild(a);
           }
         });
@@ -755,7 +755,7 @@
       const src = ts.length ? ts : DL.TOPICS.filter(t => t.level === 'A1');
       const items = shuffle(src.flatMap(t => [1, 2, 3].flatMap(d => DL.itemsOf(t, d)))).filter(x => DL.kindOf(x) === 'mcq').slice(0, 20);
       open();
-      DL.runSession(panel, items, { title: '⏱️ Blitz', timer: 15, showTopic: true });
+      DL.runSession(panel, items, { title: DL.icon('timer') + ' Blitz', timer: 15, showTopic: true });
     };
   };
 })();

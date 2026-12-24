@@ -1,0 +1,33 @@
+#!/bin/sh
+# Runs all checks (scripts/check.js: syntax + the whole test suite) before every commit.
+# The commit is stopped if anything fails. Turned on by: node scripts/setup-hooks.js
+# (npm install does it automatically). The same checks run again on GitHub for every
+# pull request and before every deploy, so skipping this hook does not skip the checks.
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# Find Node: on the PATH, else the copy inside VS Code (ELECTRON_RUN_AS_NODE makes it act as Node).
+NODE=""
+if command -v node >/dev/null 2>&1; then
+  NODE="node"
+else
+  for c in \
+    "$LOCALAPPDATA/Programs/Microsoft VS Code/Code.exe" \
+    "$PROGRAMFILES/Microsoft VS Code/Code.exe" \
+    "/c/Program Files/Microsoft VS Code/Code.exe" \
+    "/Applications/Visual Studio Code.app/Contents/MacOS/Electron" \
+    "/usr/share/code/code"; do
+    if [ -n "$c" ] && [ -x "$c" ]; then NODE="$c"; export ELECTRON_RUN_AS_NODE=1; break; fi
+  done
+fi
+
+if [ -z "$NODE" ]; then
+  echo "pre-commit: Node.js not found, so the checks cannot run. Install Node.js (https://nodejs.org) and commit again." >&2
+  exit 1
+fi
+
+echo "pre-commit: running checks (scripts/check.js)..."
+"$NODE" scripts/check.js || {
+  echo "pre-commit: checks failed, nothing was committed." >&2
+  exit 1
+}

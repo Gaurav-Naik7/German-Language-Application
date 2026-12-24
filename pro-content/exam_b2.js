@@ -7,7 +7,7 @@ window.EXAMS.B2 = {
   level: "B2", set: 1,
   title: "Übungstest B2 · Satz 1",
   pass: 60,
-  intro: "Four modules like the real B2 exam: Lesen (65 min), Hören (~40 min), Schreiben (75 min), Sprechen (~15 min, with a partner). Topics: work and careers, society, science, media, environment, education.",
+  intro: "Four modules: Lesen (65 min), Hören (~40 min), Schreiben (75 min), Sprechen (~15 min, with a partner). Topics: work and careers, society, science, media, environment, education.",
   tips: [
     "<b>Lesen Teil 2 (gap text):</b> check the words <i>around</i> each gap: pronouns (dies, sie, dabei), connectors (jedoch, daher) and repeated nouns show which sentence fits.",
     "<b>Lesen Teil 3:</b> the answers follow the order of the text. Wrong options often use words from the text with a different meaning.",
